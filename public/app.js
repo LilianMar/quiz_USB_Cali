@@ -13,6 +13,7 @@ const QUESTIONS_PER_LEVEL = {
 
 const state = {
   studentName: "",
+  studentId: null,
   questions: [],
   currentIndex: 0,
   selectedOption: null,
@@ -23,10 +24,12 @@ const state = {
   violations: 0,
   events: [],
   explanationShown: false,
-  timerInterval: null
+  timerInterval: null,
+  approvalCheckInterval: null
 };
 
 const startCard = document.getElementById("startCard");
+const waitingCard = document.getElementById("waitingCard");
 const quizCard = document.getElementById("quizCard");
 const resultCard = document.getElementById("resultCard");
 const warningModal = document.getElementById("warningModal");
@@ -36,7 +39,12 @@ const startBtn = document.getElementById("startBtn");
 const closeModalBtn = document.getElementById("closeModalBtn");
 const nextBtn = document.getElementById("nextBtn");
 const nextBtnLabel = document.getElementById("nextBtnLabel");
-const restartBtn = document.getElementById("restartBtn");
+const backFromWaitingBtn = document.getElementById("backFromWaitingBtn");
+const startAfterApprovalBtn = document.getElementById("startAfterApprovalBtn");
+const waitingStudentName = document.getElementById("waitingStudentName");
+const waitingMessage = document.getElementById("waitingMessage");
+const approvalMessage = document.getElementById("approvalMessage");
+const declinedMessage = document.getElementById("declinedMessage");
 
 const questionCounter = document.getElementById("questionCounter");
 const questionText = document.getElementById("questionText");
@@ -314,6 +322,76 @@ function startQuiz() {
   }
 
   state.studentName = name;
+
+  registerArrival(name);
+}
+
+async function registerArrival(name) {
+  try {
+    const response = await fetch("/api/register-arrival", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.error || "No se pudo registrar la llegada.");
+      return;
+    }
+
+    state.studentId = data.approval.id;
+    waitingStudentName.textContent = name;
+
+    hide(startCard);
+    hide(resultCard);
+    show(waitingCard);
+    waitingMessage.style.display = "block";
+    approvalMessage.style.display = "none";
+    declinedMessage.style.display = "none";
+    backFromWaitingBtn.style.display = "inline-block";
+    startAfterApprovalBtn.style.display = "none";
+
+    state.approvalCheckInterval = setInterval(() => checkApprovalStatus(name), 2000);
+  } catch (error) {
+    alert("Error al registrar la llegada.");
+  }
+}
+
+async function checkApprovalStatus(name) {
+  try {
+    const response = await fetch("/api/check-approval", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name })
+    });
+
+    const data = await response.json();
+
+    if (data.status === "approved") {
+      clearInterval(state.approvalCheckInterval);
+      waitingMessage.style.display = "none";
+      approvalMessage.style.display = "block";
+      backFromWaitingBtn.style.display = "none";
+      startAfterApprovalBtn.style.display = "inline-block";
+    } else if (data.status === "declined") {
+      clearInterval(state.approvalCheckInterval);
+      waitingMessage.style.display = "none";
+      declinedMessage.style.display = "block";
+      backFromWaitingBtn.style.display = "inline-block";
+      startAfterApprovalBtn.style.display = "none";
+    }
+  } catch (error) {
+    // Error silencioso en polling
+  }
+}
+
+function startQuizAfterApproval() {
+  if (state.approvalCheckInterval) {
+    clearInterval(state.approvalCheckInterval);
+  }
+
   state.currentIndex = 0;
   state.correctAnswers = 0;
   state.timeLimitSeconds = QUIZ_DURATION_SECONDS;
@@ -326,7 +404,7 @@ function startQuiz() {
 
   initializeQuestions();
 
-  hide(startCard);
+  hide(waitingCard);
   hide(resultCard);
   show(quizCard);
 
@@ -334,6 +412,17 @@ function startQuiz() {
   requestFullscreen();
   updateTimer();
   state.timerInterval = setInterval(updateTimer, 1000);
+}
+
+function goBackFromWaiting() {
+  if (state.approvalCheckInterval) {
+    clearInterval(state.approvalCheckInterval);
+  }
+  hide(waitingCard);
+  show(startCard);
+  studentNameInput.value = "";
+  studentNameInput.focus();
+  updateStartButtonState();
 }
 
 function restartQuiz() {
@@ -347,10 +436,103 @@ function restartQuiz() {
   studentNameInput.focus();
 }
 
+/* ========== PROTECCIONES PARA DISPOSITIVOS MÓVILES ========== */
+
+const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+if (isMobile) {
+  let lastVolumeChangeTime = 0;
+  let volumeChangeCount = 0;
+
+  document.addEventListener("keydown", (evt) => {
+    if (evt.keyCode === 24 || evt.keyCode === 25) {
+      if (state.startedAt && !state.finished) {
+        const now = Date.now();
+        if (now - lastVolumeChangeTime < 500) {
+          volumeChangeCount++;
+        } else {
+          volumeChangeCount = 1;
+        }
+        lastVolumeChangeTime = now;
+
+        if (volumeChangeCount >= 2) {
+          registerViolation("volume_button_combo_mobile");
+          volumeChangeCount = 0;
+        }
+      }
+    }
+    if (evt.keyCode === 27) {
+      evt.preventDefault();
+    }
+  });
+
+  if (navigator.mediaSession) {
+    navigator.mediaSession.setActionHandler("play", () => {});
+    navigator.mediaSession.setActionHandler("pause", () => {});
+    navigator.mediaSession.setActionHandler("stop", () => {});
+  }
+}
+
+if (navigator.storage && navigator.storage.estimate) {
+  const originalEstimate = navigator.storage.estimate.bind(navigator.storage);
+  navigator.storage.estimate = function() {
+    if (state.startedAt && !state.finished) {
+      registerViolation("storage_access_attempt");
+    }
+    return originalEstimate();
+  };
+}
+
+if (window.RTCConnection) {
+  const originalRTCConnection = window.RTCConnection;
+  window.RTCConnection = function() {
+    if (state.startedAt && !state.finished) {
+      registerViolation("rtc_connection_attempt");
+    }
+    throw new Error("Conexiones RTC bloqueadas.");
+  };
+}
+
+document.addEventListener("touchstart", (event) => {
+  if (event.touches.length > 4 && state.startedAt && !state.finished) {
+    registerViolation("multi_touch_gesture");
+  }
+}, false);
+
+document.addEventListener("touchmove", (event) => {
+  if (state.startedAt && !state.finished && event.touches.length === 3) {
+    event.preventDefault();
+    registerViolation("three_finger_swipe");
+  }
+}, { passive: false });
+
+window.addEventListener("orientationchange", () => {
+  if (state.startedAt && !state.finished) {
+    registerViolation("device_rotation_detected");
+  }
+});
+
+if (window.DeviceOrientationEvent) {
+  window.addEventListener("deviceorientation", (event) => {
+    if (state.startedAt && !state.finished && Math.abs(event.beta) > 60) {
+      registerViolation("extreme_device_tilt");
+    }
+  }, true);
+}
+
+if (window.screen && window.screen.orientation) {
+  window.screen.orientation.onchange = () => {
+    if (state.startedAt && !state.finished) {
+      registerViolation("screen_orientation_changed");
+    }
+  };
+}
+
 startBtn.addEventListener("click", startQuiz);
 nextBtn.addEventListener("click", nextQuestion);
-restartBtn.addEventListener("click", restartQuiz);
 closeModalBtn.addEventListener("click", () => hide(warningModal));
+backFromWaitingBtn.addEventListener("click", goBackFromWaiting);
+startAfterApprovalBtn.addEventListener("click", startQuizAfterApproval);
 studentNameInput.addEventListener("input", updateStartButtonState);
 studentNameInput.addEventListener("change", updateStartButtonState);
 
@@ -375,14 +557,81 @@ document.addEventListener("copy", (event) => event.preventDefault());
 document.addEventListener("paste", (event) => event.preventDefault());
 
 document.addEventListener("keydown", (event) => {
-  const blocked = ["F12"];
+  const blocked = ["F12", "PrintScreen"];
   const ctrlBlocked = ["c", "v", "x", "u", "s", "p"];
+  const shiftAltBlocked = ["s"];
 
   if (blocked.includes(event.key)) {
     event.preventDefault();
+    if (event.key === "PrintScreen" && state.startedAt && !state.finished) {
+      registerViolation("screenshot_key_pressed");
+    }
   }
 
   if (event.ctrlKey && ctrlBlocked.includes(event.key.toLowerCase())) {
     event.preventDefault();
   }
+
+  if (event.shiftKey && event.altKey && shiftAltBlocked.includes(event.key.toLowerCase())) {
+    event.preventDefault();
+    if (state.startedAt && !state.finished) {
+      registerViolation("screenshot_shortcut");
+    }
+  }
+
+  if (event.key === "PrintScreen") {
+    event.preventDefault();
+    if (state.startedAt && !state.finished) {
+      registerViolation("screenshot_attempt");
+    }
+  }
+
+  if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "s") {
+    event.preventDefault();
+    if (state.startedAt && !state.finished) {
+      registerViolation("firefox_screenshot");
+    }
+  }
+
+  if (event.metaKey && event.shiftKey && event.key.toLowerCase() === "3") {
+    if (state.startedAt && !state.finished) {
+      registerViolation("macos_screenshot");
+    }
+  }
+
+  if (event.key === "Insert") {
+    event.preventDefault();
+  }
 });
+
+if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+  const originalGetDisplayMedia = navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);
+  navigator.mediaDevices.getDisplayMedia = function() {
+    if (state.startedAt && !state.finished) {
+      registerViolation("screen_capture_attempt");
+    }
+    return Promise.reject(new DOMException("Captura de pantalla bloqueada durante la evaluación.", "NotAllowedError"));
+  };
+}
+
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  const originalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+  navigator.mediaDevices.getUserMedia = function() {
+    if (state.startedAt && !state.finished) {
+      registerViolation("media_capture_attempt");
+    }
+    return Promise.reject(new DOMException("Acceso a cámara/micrófono bloqueado durante la evaluación.", "NotAllowedError"));
+  };
+}
+
+Object.defineProperty(window, 'onscreenchange', {
+  set: function() {},
+  get: function() { return null; }
+});
+
+if (document.documentElement.requestPointerLock) {
+  const originalRequestPointerLock = document.documentElement.requestPointerLock;
+  document.documentElement.requestPointerLock = function() {
+    return Promise.reject(new Error("Pointer lock bloqueado."));
+  };
+}

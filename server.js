@@ -1,13 +1,33 @@
 const express = require("express");
 const fs = require("fs");
 const path = require("path");
+const bcrypt = require("bcryptjs");
+const session = require("express-session");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = path.join(__dirname, "data");
 const RESULTS_FILE = path.join(DATA_DIR, "results.json");
+const APPROVALS_FILE = path.join(DATA_DIR, "approvals.json");
+const CONFIG_FILE = path.join(DATA_DIR, "admin-config.json");
+
+const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || "$2b$10$hbwyRIkWVCf5C1WR7ReF/ucBOXdHWSOWCDvr4cGATYLBK66.fJvx2"; // Hash de "admin123"
+const SESSION_SECRET = process.env.SESSION_SECRET || "your-secret-key-change-in-production";
 
 app.use(express.json({ limit: "1mb" }));
+app.use(express.urlencoded({ extended: true }));
+app.use(
+  session({
+    secret: SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: process.env.NODE_ENV === "production",
+      httpOnly: true,
+      maxAge: 6 * 60 * 60 * 1000
+    }
+  })
+);
 app.use(express.static(path.join(__dirname, "public")));
 
 function ensureDataFile() {
@@ -16,6 +36,9 @@ function ensureDataFile() {
   }
   if (!fs.existsSync(RESULTS_FILE)) {
     fs.writeFileSync(RESULTS_FILE, "[]", "utf8");
+  }
+  if (!fs.existsSync(APPROVALS_FILE)) {
+    fs.writeFileSync(APPROVALS_FILE, "[]", "utf8");
   }
 }
 
@@ -29,10 +52,70 @@ function writeResults(results) {
   fs.writeFileSync(RESULTS_FILE, JSON.stringify(results, null, 2), "utf8");
 }
 
+function readApprovals() {
+  ensureDataFile();
+  const content = fs.readFileSync(APPROVALS_FILE, "utf8");
+  return JSON.parse(content);
+}
+
+function writeApprovals(approvals) {
+  fs.writeFileSync(APPROVALS_FILE, JSON.stringify(approvals, null, 2), "utf8");
+}
+
 function sanitizeText(value, maxLength = 120) {
   if (typeof value !== "string") return "";
   return value.trim().slice(0, maxLength);
 }
+
+/* ========== MIDDLEWARE DE AUTENTICACIÓN ========== */
+
+function requireAdminAuth(req, res, next) {
+  if (req.session && req.session.adminAuthenticated) {
+    next();
+  } else {
+    res.status(401).json({ error: "No autorizado. Inicia sesión en el panel admin." });
+  }
+}
+
+function requireAdminAuthPage(req, res, next) {
+  if (req.session && req.session.adminAuthenticated) {
+    next();
+  } else {
+    res.redirect("/admin/login");
+  }
+}
+
+/* ========== ENDPOINTS DE AUTENTICACIÓN ========== */
+
+app.get("/admin/login", (_req, res) => {
+  res.sendFile(path.join(__dirname, "public", "admin-login.html"));
+});
+
+app.post("/api/admin-login", (req, res) => {
+  try {
+    const password = req.body.password || "";
+
+    bcrypt.compare(password, ADMIN_PASSWORD_HASH, (err, match) => {
+      if (err || !match) {
+        return res.status(401).json({ error: "Contraseña incorrecta." });
+      }
+
+      req.session.adminAuthenticated = true;
+      res.json({ ok: true, message: "Autenticación exitosa." });
+    });
+  } catch (error) {
+    res.status(500).json({ error: "Error en la autenticación." });
+  }
+});
+
+app.post("/api/admin-logout", (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      return res.status(500).json({ error: "Error al cerrar sesión." });
+    }
+    res.json({ ok: true, message: "Sesión cerrada." });
+  });
+});
 
 app.post("/api/submit", (req, res) => {
   try {
@@ -81,7 +164,7 @@ app.post("/api/submit", (req, res) => {
   }
 });
 
-app.get("/api/results", (_req, res) => {
+app.get("/api/results", requireAdminAuth, (_req, res) => {
   try {
     const results = readResults();
     res.json(results);
@@ -90,7 +173,7 @@ app.get("/api/results", (_req, res) => {
   }
 });
 
-app.get("/api/results.csv", (_req, res) => {
+app.get("/api/results.csv", requireAdminAuth, (_req, res) => {
   try {
     const results = readResults();
     const header = [
@@ -120,8 +203,119 @@ app.get("/api/results.csv", (_req, res) => {
   }
 });
 
-app.get("/admin", (_req, res) => {
+app.get("/admin", requireAdminAuthPage, (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin.html"));
+});
+
+/* ========== ENDPOINTS DE APROBACIÓN ========== */
+
+app.post("/api/register-arrival", (req, res) => {
+  try {
+    const name = sanitizeText(req.body.name, 80);
+    if (!name) {
+      return res.status(400).json({ error: "El nombre es obligatorio." });
+    }
+
+    const approvals = readApprovals();
+    const existing = approvals.find((a) => a.name.toLowerCase() === name.toLowerCase());
+
+    if (existing) {
+      return res.status(400).json({ error: "Este nombre ya está registrado en la lista de llegada." });
+    }
+
+    const approval = {
+      id: Date.now().toString(36),
+      name,
+      registeredAt: new Date().toISOString(),
+      status: "pending",
+      approvedAt: null,
+      declinedAt: null
+    };
+
+    approvals.push(approval);
+    writeApprovals(approvals);
+
+    res.json({ ok: true, approval });
+  } catch (error) {
+    res.status(500).json({ error: "No se pudo registrar la llegada." });
+  }
+});
+
+app.get("/api/pending-students", requireAdminAuth, (_req, res) => {
+  try {
+    const approvals = readApprovals();
+    res.json(approvals);
+  } catch (error) {
+    res.status(500).json({ error: "No se pudieron cargar los estudiantes." });
+  }
+});
+
+app.post("/api/approve-student", requireAdminAuth, (req, res) => {
+  try {
+    const studentId = sanitizeText(req.body.id, 50);
+    if (!studentId) {
+      return res.status(400).json({ error: "ID del estudiante requerido." });
+    }
+
+    const approvals = readApprovals();
+    const student = approvals.find((a) => a.id === studentId);
+
+    if (!student) {
+      return res.status(404).json({ error: "Estudiante no encontrado." });
+    }
+
+    student.status = "approved";
+    student.approvedAt = new Date().toISOString();
+    writeApprovals(approvals);
+
+    res.json({ ok: true, student });
+  } catch (error) {
+    res.status(500).json({ error: "No se pudo aprobar al estudiante." });
+  }
+});
+
+app.post("/api/decline-student", requireAdminAuth, (req, res) => {
+  try {
+    const studentId = sanitizeText(req.body.id, 50);
+    if (!studentId) {
+      return res.status(400).json({ error: "ID del estudiante requerido." });
+    }
+
+    const approvals = readApprovals();
+    const student = approvals.find((a) => a.id === studentId);
+
+    if (!student) {
+      return res.status(404).json({ error: "Estudiante no encontrado." });
+    }
+
+    student.status = "declined";
+    student.declinedAt = new Date().toISOString();
+    writeApprovals(approvals);
+
+    res.json({ ok: true, student });
+  } catch (error) {
+    res.status(500).json({ error: "No se pudo declinar al estudiante." });
+  }
+});
+
+app.post("/api/check-approval", (req, res) => {
+  try {
+    const name = sanitizeText(req.body.name, 80);
+    if (!name) {
+      return res.status(400).json({ error: "El nombre es obligatorio." });
+    }
+
+    const approvals = readApprovals();
+    const student = approvals.find((a) => a.name.toLowerCase() === name.toLowerCase());
+
+    if (!student) {
+      return res.json({ status: "not_registered" });
+    }
+
+    res.json({ status: student.status });
+  } catch (error) {
+    res.status(500).json({ error: "No se pudo verificar la aprobación." });
+  }
 });
 
 ensureDataFile();

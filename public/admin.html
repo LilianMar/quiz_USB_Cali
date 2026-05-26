@@ -32,76 +32,360 @@
         background: #f4f8f6;
         font-family: "Montserrat", sans-serif;
       }
+      .tabs {
+        display: flex;
+        gap: 0;
+        border-bottom: 2px solid var(--border);
+        margin-bottom: 1.5rem;
+      }
+      .tab-btn {
+        background: none;
+        border: none;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        cursor: pointer;
+        color: var(--muted-foreground);
+        border-bottom: 3px solid transparent;
+        transition: all 0.2s;
+      }
+      .tab-btn.active {
+        color: var(--primary);
+        border-bottom-color: var(--primary);
+      }
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .btn-approve {
+        background: #10b981;
+        color: white;
+        padding: 0.4rem 0.8rem;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      .btn-decline {
+        background: #ef4444;
+        color: white;
+        padding: 0.4rem 0.8rem;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      .status-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+      .status-pending {
+        background: #fbbf24;
+        color: #78350f;
+      }
+      .status-approved {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .status-declined {
+        background: #fee2e2;
+        color: #7f1d1d;
+      }
+    </style>
+    <style>
+      .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .logout-btn {
+        padding: 0.5rem 1rem;
+        background: var(--danger);
+        color: white;
+        border: none;
+        border-radius: calc(var(--radius) - 2px);
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .logout-btn:hover {
+        opacity: 0.9;
+      }
     </style>
   </head>
   <body>
     <main class="container">
-      <header class="hero">
-        <div class="brand-pill">USB Cali · Panel docente</div>
-        <h1>Resultados guardados</h1>
-      </header>
+      <div class="admin-header">
+        <div>
+          <div class="brand-pill">USB Cali · Panel docente</div>
+          <h1>Panel de administración</h1>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Cerrar sesión</button>
+      </div>
 
       <section class="card">
-        <div class="toolbar">
-          <button class="btn" id="refreshBtn">Actualizar</button>
-          <a class="btn primary" href="/api/results.csv">Descargar CSV</a>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="approvals">Aprobaciones pendientes</button>
+          <button class="tab-btn" data-tab="results">Resultados guardados</button>
         </div>
 
-        <table>
-          <thead>
-            <tr>
-              <th>Fecha</th>
-              <th>Nombre</th>
-              <th>Correctas</th>
-              <th>Total</th>
-              <th>Nota / 5.0</th>
-              <th>Cambios foco</th>
-            </tr>
-          </thead>
-          <tbody id="resultsBody"></tbody>
-        </table>
+        <div id="approvals" class="tab-content active">
+          <div class="toolbar">
+            <button class="btn" id="refreshApprovalsBtn">Actualizar</button>
+            <span id="pendingCount" style="color: var(--muted-foreground);">Cargando...</span>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha de registro</th>
+                <th>Nombre</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="approvalsBody"></tbody>
+          </table>
+        </div>
+
+        <div id="results" class="tab-content">
+          <div class="toolbar">
+            <button class="btn" id="refreshBtn">Actualizar</button>
+            <a class="btn primary" href="/api/results.csv">Descargar CSV</a>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Nombre</th>
+                <th>Correctas</th>
+                <th>Total</th>
+                <th>Nota / 5.0</th>
+                <th>Cambios foco</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
       </section>
     </main>
 
     <script>
+      const approvalsBody = document.getElementById("approvalsBody");
       const resultsBody = document.getElementById("resultsBody");
       const refreshBtn = document.getElementById("refreshBtn");
+      const refreshApprovalsBtn = document.getElementById("refreshApprovalsBtn");
+      const pendingCount = document.getElementById("pendingCount");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      function handleUnauthorized() {
+        alert("Sesión expirada. Inicia sesión nuevamente.");
+        window.location.href = "/admin/login";
+      }
+
+      async function logout() {
+        try {
+          const response = await fetch("/api/admin-logout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" }
+          });
+
+          if (response.ok) {
+            window.location.href = "/admin/login";
+          } else {
+            handleUnauthorized();
+          }
+        } catch (error) {
+          handleUnauthorized();
+        }
+      }
+
+      logoutBtn.addEventListener("click", logout);
 
       function dateText(iso) {
         const date = new Date(iso);
         return date.toLocaleString();
       }
 
+      function switchTab(tabName) {
+        tabContents.forEach((c) => c.classList.remove("active"));
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        document.getElementById(tabName).classList.add("active");
+        event.target.classList.add("active");
+
+        if (tabName === "approvals") {
+          loadApprovals();
+        } else if (tabName === "results") {
+          loadResults();
+        }
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          switchTab(e.target.dataset.tab);
+        });
+      });
+
+      async function approveStudent(studentId) {
+        try {
+          const response = await fetch("/api/approve-student", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: studentId })
+          });
+
+          if (response.status === 401) {
+            handleUnauthorized();
+            return;
+          }
+
+          if (response.ok) {
+            alert("Estudiante aprobado.");
+            loadApprovals();
+          } else {
+            alert("Error al aprobar el estudiante.");
+          }
+        } catch (error) {
+          alert("Error de red.");
+        }
+      }
+
+      async function declineStudent(studentId) {
+        try {
+          const response = await fetch("/api/decline-student", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: studentId })
+          });
+
+          if (response.status === 401) {
+            handleUnauthorized();
+            return;
+          }
+
+          if (response.ok) {
+            alert("Estudiante declinado.");
+            loadApprovals();
+          } else {
+            alert("Error al declinar el estudiante.");
+          }
+        } catch (error) {
+          alert("Error de red.");
+        }
+      }
+
+      async function loadApprovals() {
+        approvalsBody.innerHTML = "<tr><td colspan='4'>Cargando...</td></tr>";
+        try {
+          const response = await fetch("/api/pending-students");
+
+          if (response.status === 401) {
+            handleUnauthorized();
+            return;
+          }
+
+          const data = await response.json();
+
+          if (!Array.isArray(data) || data.length === 0) {
+            approvalsBody.innerHTML = "<tr><td colspan='4'>No hay solicitudes pendientes.</td></tr>";
+            pendingCount.textContent = "0 pendientes";
+            return;
+          }
+
+          const pending = data.filter((s) => s.status === "pending").length;
+          pendingCount.textContent = `${pending} pendiente(s)`;
+
+          approvalsBody.innerHTML = data
+            .sort((a, b) => new Date(b.registeredAt) - new Date(a.registeredAt))
+            .map((student) => {
+              const statusClass = `status-${student.status}`;
+              const statusText =
+                student.status === "pending"
+                  ? "Pendiente"
+                  : student.status === "approved"
+                  ? "Aprobado"
+                  : "Declinado";
+
+              let actions = "";
+              if (student.status === "pending") {
+                actions = `
+                  <div class="action-buttons">
+                    <button class="btn-approve" onclick="approveStudent('${student.id}')">Aceptar</button>
+                    <button class="btn-decline" onclick="declineStudent('${student.id}')">Declinar</button>
+                  </div>
+                `;
+              }
+
+              return `
+                <tr>
+                  <td>${dateText(student.registeredAt)}</td>
+                  <td>${student.name}</td>
+                  <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                  <td>${actions}</td>
+                </tr>
+              `;
+            })
+            .join("");
+        } catch (error) {
+          approvalsBody.innerHTML = "<tr><td colspan='4'>Error al cargar.</td></tr>";
+        }
+      }
+
       async function loadResults() {
         resultsBody.innerHTML = "<tr><td colspan='6'>Cargando...</td></tr>";
-        const response = await fetch("/api/results");
-        const data = await response.json();
+        try {
+          const response = await fetch("/api/results");
 
-        if (!Array.isArray(data) || data.length === 0) {
-          resultsBody.innerHTML = "<tr><td colspan='6'>Sin resultados por el momento.</td></tr>";
-          return;
+          if (response.status === 401) {
+            handleUnauthorized();
+            return;
+          }
+
+          const data = await response.json();
+
+          if (!Array.isArray(data) || data.length === 0) {
+            resultsBody.innerHTML = "<tr><td colspan='6'>Sin resultados por el momento.</td></tr>";
+            return;
+          }
+
+          resultsBody.innerHTML = data
+            .slice()
+            .reverse()
+            .map(
+              (row) => `
+                <tr>
+                  <td>${dateText(row.submittedAt)}</td>
+                  <td>${row.name}</td>
+                  <td>${row.correctAnswers}</td>
+                  <td>${row.totalQuestions}</td>
+                  <td>${row.grade}</td>
+                  <td>${row.violations}</td>
+                </tr>
+              `
+            )
+            .join("");
+        } catch (error) {
+          resultsBody.innerHTML = "<tr><td colspan='6'>Error al cargar.</td></tr>";
         }
-
-        resultsBody.innerHTML = data
-          .slice()
-          .reverse()
-          .map(
-            (row) => `
-              <tr>
-                <td>${dateText(row.submittedAt)}</td>
-                <td>${row.name}</td>
-                <td>${row.correctAnswers}</td>
-                <td>${row.totalQuestions}</td>
-                <td>${row.grade}</td>
-                <td>${row.violations}</td>
-              </tr>
-            `
-          )
-          .join("");
       }
 
       refreshBtn.addEventListener("click", loadResults);
-      loadResults();
+      refreshApprovalsBtn.addEventListener("click", loadApprovals);
+      loadApprovals();
     </script>
   </body>
 </html>

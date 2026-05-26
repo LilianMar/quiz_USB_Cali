@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel admin - Iniciar sesión | USB Cali</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, var(--primary) 0%, rgba(102, 187, 106, 0.6) 100%);
+      }
+
+      .login-container {
+        width: 100%;
+        max-width: 420px;
+        padding: 2rem;
+      }
+
+      .login-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .login-header h1 {
+        margin: 0.5rem 0;
+        font-size: 1.8rem;
+        color: var(--foreground);
+      }
+
+      .login-header p {
+        color: var(--muted-foreground);
+        font-size: 0.95rem;
+      }
+
+      .login-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .form-group label {
+        font-weight: 500;
+        color: var(--foreground);
+        font-size: 0.95rem;
+      }
+
+      .form-group input {
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--border);
+        border-radius: calc(var(--radius) - 2px);
+        font-size: 1rem;
+        transition: border-color 0.2s;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      .login-btn {
+        padding: 0.9rem 1.5rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: calc(var(--radius) - 2px);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-top: 0.5rem;
+      }
+
+      .login-btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+      }
+
+      .login-btn.loading {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .alert {
+        padding: 0.75rem 1rem;
+        border-radius: calc(var(--radius) - 2px);
+        margin-bottom: 1rem;
+        display: none;
+      }
+
+      .alert.error {
+        background: #fee2e2;
+        color: #7f1d1d;
+        border-left: 4px solid #ef4444;
+        display: block;
+      }
+
+      .alert.success {
+        background: #d1fae5;
+        color: #065f46;
+        border-left: 4px solid #10b981;
+        display: block;
+      }
+
+      .login-footer {
+        text-align: center;
+        margin-top: 1.5rem;
+        color: var(--muted-foreground);
+        font-size: 0.85rem;
+      }
+
+      .loader {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-right: 0.5rem;
+        vertical-align: middle;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <img src="/favicon.svg" alt="USB Cali" style="width: 48px; height: 48px; margin: 0 auto;" />
+          <h1>Panel admin</h1>
+          <p>Inicia sesión para administrar las evaluaciones</p>
+        </div>
+
+        <div id="alertMessage" class="alert"></div>
+
+        <form class="login-form" id="loginForm">
+          <div class="form-group">
+            <label for="password">Contraseña del panel admin</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Ingresa la contraseña"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button id="loginBtn" class="login-btn" type="submit">
+            <span id="btnText">Iniciar sesión</span>
+          </button>
+        </form>
+
+        <div class="login-footer">
+          <p>© USB CALI · FACULTAD DE INGENIERÍAS</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const loginForm = document.getElementById("loginForm");
+      const passwordInput = document.getElementById("password");
+      const loginBtn = document.getElementById("loginBtn");
+      const btnText = document.getElementById("btnText");
+      const alertMessage = document.getElementById("alertMessage");
+
+      function showAlert(message, type = "error") {
+        alertMessage.textContent = message;
+        alertMessage.className = `alert ${type}`;
+        if (type === "success") {
+          setTimeout(() => {
+            window.location.href = "/admin";
+          }, 1000);
+        }
+      }
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const password = passwordInput.value;
+        if (!password) {
+          showAlert("Por favor ingresa la contraseña.", "error");
+          return;
+        }
+
+        loginBtn.disabled = true;
+        btnText.innerHTML = '<span class="loader"></span>Verificando...';
+
+        try {
+          const response = await fetch("/api/admin-login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password })
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            showAlert(data.error || "Error en la autenticación.", "error");
+            loginBtn.disabled = false;
+            btnText.textContent = "Iniciar sesión";
+            return;
+          }
+
+          showAlert("¡Autenticación exitosa! Redirigiendo...", "success");
+        } catch (error) {
+          showAlert("Error de conexión. Intenta de nuevo.", "error");
+          loginBtn.disabled = false;
+          btnText.textContent = "Iniciar sesión";
+        }
+      });
+
+      passwordInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          loginForm.dispatchEvent(new Event("submit"));
+        }
+      });
+
+      passwordInput.focus();
+    </script>
+  </body>
+</html>

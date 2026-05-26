@@ -667,3 +667,111 @@ input[type="text"]:focus {
     line-height: 1.25;
   }
 }
+
+/* Protección contra capturas de pantalla */
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+  pointer-events: auto;
+}
+
+button, a, input, textarea, select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  pointer-events: auto;
+}
+
+#quizCard {
+  -webkit-app-region: no-drag;
+  -webkit-user-drag: none;
+}
+
+/* Prevenir snipping tools y screenshot tools */
+@media (prefers-color-scheme: light) {
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Protecciones específicas para dispositivos móviles */
+@media (max-width: 768px) {
+  html, body {
+    -webkit-user-select: none !important;
+    -webkit-touch-callout: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+  }
+
+  button, a, input, textarea, select {
+    -webkit-user-select: none !important;
+    -webkit-touch-callout: none !important;
+    user-select: none !important;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+  }
+
+  #quizCard {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  html {
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-app-region: no-drag;
+  }
+
+  body * {
+    -webkit-user-select: none !important;
+  }
+}
+
+/* Deshabilitar gestos comunes de captura */
+@supports (-webkit-touch-callout: none) {
+  body {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input, button, textarea, select {
+    -webkit-user-select: text;
+    -webkit-user-select: auto;
+  }
+}
+
+/* Proteger contra grabación de pantalla en iOS */
+@media (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) {
+  html {
+    -webkit-user-select: none;
+  }
+}
+
+/* Animación de carga */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
