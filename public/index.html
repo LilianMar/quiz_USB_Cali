@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz de Trigonometria | USB Cali</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="/favicon.svg" alt="USB Cali" />
+          <div class="brand-copy">
+            <span class="brand-name">Universidad de San Buenaventura / Cali</span>
+            <span class="brand-subtitle">Plataforma de evaluaciones</span>
+          </div>
+        </div>
+
+        <div class="session-status" aria-label="Sesion segura">
+          <span class="session-dot" aria-hidden="true"></span>
+          <span>Sesión segura</span>
+        </div>
+      </header>
+
+      <main class="content-column">
+        <section class="hero">
+          <p class="eyebrow">USB CALI · MATEMÁTICAS FUNDAMENTALES</p>
+          <h1>Quiz de <em>Trigonometría</em></h1>
+          <p class="hero-copy">
+            Las preguntas aparecen en orden aleatorio para cada estudiante. El sistema registra
+            cambios de pestaña o de foco de pantalla.
+          </p>
+        </section>
+
+        <section id="startCard" class="card visible">
+          <div class="card-head">
+            <div>
+              <p class="card-kicker">Inicio del quiz</p>
+              <h2>Ingreso del estudiante</h2>
+            </div>
+            <p class="card-subtitle">La nota se calcula solo con respuestas correctas.</p>
+          </div>
+
+          <div class="card-body">
+            <div class="field-group">
+              <label for="studentName">Nombre completo del estudiante</label>
+              <input
+                id="studentName"
+                type="text"
+                maxlength="80"
+                placeholder="Escribe tu nombre"
+              />
+            </div>
+
+            <div class="conditions-grid" aria-label="Condiciones de la evaluacion">
+              <article class="condition-card">
+                <span class="condition-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                </span>
+                <h3>Vigilancia del foco</h3>
+                <p>Se registran cambios de pestaña, ventana o salida de pantalla completa.</p>
+              </article>
+
+              <article class="condition-card">
+                <span class="condition-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 5 6v5c0 4.8 3 8.7 7 10 4-1.3 7-5.2 7-10V6l-7-3Z" />
+                    <path d="m9.5 12 2 2 3.5-4" />
+                  </svg>
+                </span>
+                <h3>Sesión segura</h3>
+                <p>El intento queda trazado con hora, eventos y resultados finales.</p>
+              </article>
+
+              <article class="condition-card">
+                <span class="condition-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="3" width="16" height="18" rx="2" />
+                    <path d="M8 7h8" />
+                    <path d="M8 11h2" />
+                    <path d="M12 11h2" />
+                    <path d="M16 11h0" />
+                    <path d="M8 15h2" />
+                    <path d="M12 15h2" />
+                    <path d="M16 15h0" />
+                  </svg>
+                </span>
+                <h3>Calificación objetiva</h3>
+                <p>La nota final se calcula con el número de aciertos sobre el total.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <p class="card-note">
+              Recomendación: usa pantalla completa para una mejor supervisión.
+            </p>
+            <button id="startBtn" class="btn primary" type="button" disabled>
+              <span>Comenzar quiz</span>
+              <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section id="quizCard" class="card hidden">
+          <div class="card-head">
+            <div>
+              <p class="card-kicker">Evaluación en curso</p>
+              <h2 id="questionCounter">Pregunta 1</h2>
+            </div>
+            <div class="status-chip" id="violationBadge">Cambios de foco: 0</div>
+          </div>
+
+          <div class="card-body">
+            <p id="timerText" class="timer-text">Tiempo: 00:00</p>
+            <h3 id="questionText"></h3>
+            <div id="optionsContainer" class="options"></div>
+
+            <div id="feedbackPanel" class="feedback hidden" aria-live="polite"></div>
+          </div>
+
+          <div class="card-footer card-footer--actions">
+            <button id="nextBtn" class="btn primary" type="button" disabled>
+              <span id="nextBtnLabel">Continuar</span>
+              <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section id="resultCard" class="card hidden">
+          <div class="card-head">
+            <div>
+              <p class="card-kicker">Resultado</p>
+              <h2>Resultado final</h2>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <p id="resultSummary"></p>
+            <div id="resultMeta" class="notice"></div>
+          </div>
+
+          <div class="card-footer">
+            <button id="restartBtn" class="btn" type="button">Nuevo intento</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">© USB CALI · FACULTAD DE INGENIERÍAS</footer>
+    </div>
+
+    <div id="warningModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <h3>Advertencia de supervisión</h3>
+        <p>
+          Se detectó un cambio de pestaña, ventana o salida de pantalla completa. Este evento
+          quedó registrado.
+        </p>
+        <button id="closeModalBtn" class="btn primary" type="button">Entendido</button>
+      </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

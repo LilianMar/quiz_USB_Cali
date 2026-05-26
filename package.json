@@ -1,0 +1,20 @@
+{
+  "name": "quiz-usb-cali",
+  "version": "1.0.0",
+  "description": "Quiz interactivo de matematicas fundamentales con control de foco y registro de resultados.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "quiz",
+    "matematicas",
+    "educacion"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

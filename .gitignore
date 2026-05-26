@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# macOS
+.DS_Store
+
+# Runtime data
+data/results.json
+
+# Temporary local artifacts
+Continuar

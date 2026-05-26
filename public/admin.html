@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel docente | Resultados Quiz</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.6rem;
+        border-bottom: 1px solid #e8efeb;
+      }
+      th {
+        background: #f4f8f6;
+        font-family: "Montserrat", sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div class="brand-pill">USB Cali · Panel docente</div>
+        <h1>Resultados guardados</h1>
+      </header>
+
+      <section class="card">
+        <div class="toolbar">
+          <button class="btn" id="refreshBtn">Actualizar</button>
+          <a class="btn primary" href="/api/results.csv">Descargar CSV</a>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Nombre</th>
+              <th>Correctas</th>
+              <th>Total</th>
+              <th>Nota / 5.0</th>
+              <th>Cambios foco</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script>
+      const resultsBody = document.getElementById("resultsBody");
+      const refreshBtn = document.getElementById("refreshBtn");
+
+      function dateText(iso) {
+        const date = new Date(iso);
+        return date.toLocaleString();
+      }
+
+      async function loadResults() {
+        resultsBody.innerHTML = "<tr><td colspan='6'>Cargando...</td></tr>";
+        const response = await fetch("/api/results");
+        const data = await response.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+          resultsBody.innerHTML = "<tr><td colspan='6'>Sin resultados por el momento.</td></tr>";
+          return;
+        }
+
+        resultsBody.innerHTML = data
+          .slice()
+          .reverse()
+          .map(
+            (row) => `
+              <tr>
+                <td>${dateText(row.submittedAt)}</td>
+                <td>${row.name}</td>
+                <td>${row.correctAnswers}</td>
+                <td>${row.totalQuestions}</td>
+                <td>${row.grade}</td>
+                <td>${row.violations}</td>
+              </tr>
+            `
+          )
+          .join("");
+      }
+
+      refreshBtn.addEventListener("click", loadResults);
+      loadResults();
+    </script>
+  </body>
+</html>
