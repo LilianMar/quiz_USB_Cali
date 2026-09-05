@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try{var _qt=localStorage.getItem("quiz-theme");if(_qt)document.documentElement.dataset.theme=_qt;}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio | Buenaventura Quiz</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/arcade.css" />
+    <link rel="stylesheet" href="{{BASE}}/vendor/katex/katex.min.css" />
+    <script defer src="{{BASE}}/vendor/katex/katex.min.js"></script>
+    <script defer src="{{BASE}}/vendor/katex/contrib/auto-render.min.js"></script>
+  </head>
+  <body class="arcade">
+    <!-- HUD oculto: solo para auth/session (renderHud lo gestiona) -->
+    <header id="hud" hidden></header>
+
+    <!-- ===== HERO: Brand + Level + Stats ===== -->
+    <div class="db-hero">
+
+      <!-- Brand row -->
+      <div class="db-brand-row">
+        <a class="db-brand-link" href="{{BASE}}/estudiante">
+          <div class="db-logo-sq">
+            <img src="{{BASE}}/img/usb-logo.png" alt="USB" onerror="this.parentElement.textContent='B'" />
+          </div>
+          <div>
+            <div class="db-brand-name">BUENAVENTURA</div>
+            <div class="db-brand-sub">&#9658; QUIZ.USB</div>
+          </div>
+        </a>
+        <div class="db-brand-badges">
+          <button class="theme-toggle" id="dashThemeBtn" type="button" title="Cambiar modo claro/oscuro"></button>
+        </div>
+      </div>
+
+      <!-- Level bar -->
+      <div class="db-levelbar">
+        <span class="db-lv-tag">LV <b id="lvCurrent">1</b></span>
+        <div class="db-lv-track">
+          <div class="db-lv-fill" id="lvFill" style="width:0%"></div>
+        </div>
+        <span class="db-lv-tag">LV <b id="lvNext">2</b></span>
+      </div>
+      <p class="db-xp-label" id="xpLabel">0 / 1.000 XP</p>
+
+      <!-- Ready tag -->
+      <p class="db-ready-tag" id="readyTag">&#9658; — &middot; READY</p>
+
+      <!-- Stats tiles -->
+      <div class="db-stats-row">
+        <div class="db-stat db-stat--fire">
+          <!-- Llama pixel-art -->
+          <div class="db-stat-icon">
+            <img class="db-px-icon" src="{{BASE}}/img/icono-racha.png" alt="racha" style="image-rendering:pixelated" />
+          </div>
+          <div class="db-stat-key">RACHA</div>
+          <div class="db-stat-val" id="statStreak">0 días</div>
+        </div>
+        <div class="db-stat db-stat--purple">
+          <!-- Rayo pixel-art -->
+          <div class="db-stat-icon">
+            <img class="db-px-icon" src="{{BASE}}/img/icono-xp.png" alt="xp" style="image-rendering:pixelated" />
+          </div>
+          <div class="db-stat-key">XP TOTAL</div>
+          <div class="db-stat-val" id="statXp">0</div>
+        </div>
+        <div class="db-stat">
+          <!-- Diana pixel-art -->
+          <div class="db-stat-icon">
+            <img class="db-px-icon" src="{{BASE}}/img/icono-reto.png" alt="retos" style="image-rendering:pixelated" />
+          </div>
+          <div class="db-stat-key">RETOS</div>
+          <div class="db-stat-val" id="statQuests">0/0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main class="db-main">
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <!-- Reto en curso -->
+      <section id="currentQuestSection" hidden>
+        <div class="db-section-hdr">
+          <span class="db-section-lbl">&#9658; RETO EN CURSO</span>
+        </div>
+        <div class="db-current-card">
+          <div class="db-current-icon" id="currentQuestIcon">△</div>
+          <div class="db-current-body">
+            <p class="db-current-course" id="currentQuestCourse">—</p>
+            <p class="db-current-title" id="currentQuestTitle">—</p>
+            <p class="db-current-sub">En progreso</p>
+          </div>
+          <a class="db-continue-btn" id="currentQuestLink" href="#">CONTINUAR</a>
+        </div>
+      </section>
+
+      <!-- Siguientes quizzes -->
+      <section id="questsSection">
+        <div class="db-section-hdr">
+          <span class="db-section-lbl">&#9658; SIGUIENTES QUIZZES</span>
+          <span class="db-see-all muted" id="questCount"></span>
+        </div>
+        <div id="quests"></div>
+      </section>
+
+      <!-- Materias -->
+      <section style="margin-top:1.5rem">
+        <div class="db-section-hdr">
+          <span class="db-section-lbl" style="font-size:.7rem">&#9670; MIS MATERIAS</span>
+          <button class="pill pill--success" id="joinBtn" type="button">+ Código</button>
+        </div>
+        <div id="courses"></div>
+      </section>
+
+      <!-- Notas publicadas (manual) -->
+      <section id="gradesSection" hidden style="margin-top:1.5rem">
+        <div class="db-section-hdr">
+          <span class="db-section-lbl" style="font-size:.7rem">&#9670; NOTAS PUBLICADAS</span>
+          <a class="pill" href="{{BASE}}/notas">Ver todas</a>
+        </div>
+        <div id="grades"></div>
+      </section>
+
+      <section style="margin-top:2rem;padding-bottom:.5rem">
+        <button class="btn-logout" id="logoutBtn" type="button">
+          ⏻ Cerrar sesión
+        </button>
+      </section>
+    </main>
+
+    <!-- ===== NAV INFERIOR: 3 pestañas ===== -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <a class="bottom-nav-item bottom-nav-item--active" href="{{BASE}}/estudiante">
+        <svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Inicio</span>
+      </a>
+      <a class="bottom-nav-item" href="{{BASE}}/progreso">
+        <svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <span>Resultados</span>
+      </a>
+      <a class="bottom-nav-item" href="{{BASE}}/practica">
+        <svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="7" width="20" height="15" rx="2"/>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+          <line x1="12" y1="12" x2="12" y2="16"/>
+          <line x1="10" y1="14" x2="14" y2="14"/>
+        </svg>
+        <span>Práctica</span>
+      </a>
+    </nav>
+
+    <!-- ===== DIÁLOGOS ===== -->
+    <dialog id="joinDialog" class="arcade-modal" style="border-color:var(--primary)">
+      <form class="arcade-modal-body" id="joinForm" method="dialog" style="text-align:left">
+        <h2 style="color:var(--primary)">Matricularme</h2>
+        <p class="muted" style="font-size:.92rem">Escribe el código que te dio tu docente.</p>
+        <div id="joinAlert" class="alert" role="alert"></div>
+        <div class="field">
+          <label for="joinCode" class="label">Código de matrícula</label>
+          <input id="joinCode" type="text" maxlength="16" autocapitalize="characters" spellcheck="false" placeholder="KP7RM2XA" required />
+        </div>
+        <div style="display:grid;gap:.6rem;margin-top:1.2rem">
+          <button class="btn-arcade" id="joinSaveBtn" type="submit">Matricularme</button>
+          <button class="btn-arcade btn-arcade--ghost" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="resultsDialog" class="arcade-modal" style="max-width:42rem;width:95vw">
+      <div class="arcade-modal-body" style="max-height:80vh;overflow-y:auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+          <h2 id="resultsTitle" style="margin:0;font-size:1.1rem"></h2>
+          <button class="pill" type="button" data-close>✕ Cerrar</button>
+        </div>
+        <div id="resultsLoading" class="muted" style="text-align:center;padding:2rem 0">Cargando resultados…</div>
+        <div id="resultsContent" hidden>
+          <div id="resultsScore" style="text-align:center;margin-bottom:1.2rem"></div>
+          <div id="resultsDetail"></div>
+        </div>
+        <div id="resultsError" class="alert" role="alert" hidden></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="{{BASE}}/js/pages/student-dashboard.js"></script>
+  </body>
+</html>

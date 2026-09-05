@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diagnóstico | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            <a href="{{BASE}}/docente">Mis materias</a> › <a id="courseLink" href="#">Materia</a> ›
+          </div>
+          <h1>Evaluación diagnóstica</h1>
+          <p class="hint">
+            Mide de dónde parte el grupo antes de empezar. <b>No lleva nota</b>: informa
+            para planear, no califica por no saber todavía.
+          </p>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <section class="card">
+        <h2>Generar un diagnóstico</h2>
+        <p class="card-hint">
+          Escribe el objetivo y la temática en tus palabras. Si el tema es de
+          <b>matemáticas</b>, se generan ejercicios reales con respuesta verificable; en
+          otras áreas se generan a partir de plantillas y hay que editarlos más.
+        </p>
+
+        <form id="genForm">
+          <div class="field">
+            <label for="objetivo">Objetivo de aprendizaje</label>
+            <textarea
+              id="objetivo"
+              rows="2"
+              maxlength="500"
+              required
+              placeholder="Ej.: Dominar las operaciones con números reales antes de iniciar cálculo diferencial"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="tema">Temática</label>
+            <input
+              id="tema"
+              type="text"
+              maxlength="200"
+              required
+              placeholder="Ej.: Matemáticas fundamentales"
+            />
+            <p class="hint" id="domainHint"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="tipo">Tipo de ítems</label>
+              <select id="tipo">
+                <option value="mc">Opción múltiple</option>
+                <option value="vf">Verdadero / falso</option>
+                <option value="gamificado">Gamificado (retos)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cantidad">Cantidad</label>
+              <input id="cantidad" type="number" min="1" max="40" value="10" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn primary" id="genBtn" type="submit">Generar borrador</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Borradores y diagnósticos aplicados</h2>
+        <div id="bankList"></div>
+      </section>
+    </main>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-diagnostic.js"></script>
+  </body>
+</html>

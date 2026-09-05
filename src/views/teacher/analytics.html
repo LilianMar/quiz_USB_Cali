@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analítica | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb"><a id="backLink" href="#">← Volver a la evaluación</a></div>
+          <h1 id="title">Analítica</h1>
+          <p id="meta"></p>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <!-- Advertencia permanente, no descartable -->
+      <div class="alert warning show" style="border-left-width: 4px">
+        <strong>Esto señala a quién conviene sustentar, no quién copió.</strong>
+        Ningún indicador de esta página es prueba de fraude. Sirven para decidir a
+        quién pedirle que explique su procedimiento en clase — esa verificación sí
+        es concluyente y sí resiste una reclamación.
+      </div>
+
+      <section class="card">
+        <div class="stat-row">
+          <div class="stat">
+            <div class="value" id="statAttempts">—</div>
+            <div class="label">Entregas</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statSignals">—</div>
+            <div class="label">Con alguna señal</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statHigh">—</div>
+            <div class="label">Prioridad alta</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statLatency">—</div>
+            <div class="label">Latencia mediana</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Revisión por estudiante -->
+      <section class="card">
+        <h2>A quién revisar</h2>
+        <p class="card-hint">
+          Ordenado por cantidad de señales. Pulsa una fila para ver el detalle de
+          cada indicador.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Prioridad</th>
+                <th scope="col">Señales</th>
+                <th scope="col" class="numeric">Salidas</th>
+                <th scope="col" class="numeric">Nota</th>
+              </tr>
+            </thead>
+            <tbody id="attemptsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Errores idénticos -->
+      <section class="card">
+        <h2>Errores idénticos compartidos</h2>
+        <p class="card-hint">
+          Pares que fallaron la misma pregunta eligiendo el mismo distractor, más
+          veces de lo esperable por azar. Con ítems paramétricos esta lista suele
+          estar vacía — y que lo esté es la señal de que la parametrización
+          funciona.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Par</th>
+                <th scope="col" class="numeric">Fallos comunes</th>
+                <th scope="col" class="numeric">Idénticos</th>
+                <th scope="col" class="numeric">Esperado por azar</th>
+                <th scope="col">Contexto</th>
+              </tr>
+            </thead>
+            <tbody id="pairsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Contraste entre evaluaciones -->
+      <section class="card">
+        <h2>Contraste con otra evaluación</h2>
+        <p class="card-hint">
+          Compara el desempeño del mismo estudiante en dos evaluaciones. Lo que
+          interesa no es una nota baja ni una alta: es una <em>brecha</em> que se
+          salga del patrón del grupo.
+        </p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="otherAssessment">Comparar contra</label>
+            <select id="otherAssessment"></select>
+          </div>
+          <div class="field" style="display: flex; align-items: flex-end">
+            <button class="btn" id="compareBtn" type="button">Comparar</button>
+          </div>
+        </div>
+
+        <div id="contrastResult"></div>
+      </section>
+
+      <!-- Rendimiento por tema -->
+      <section class="card">
+        <h2>Rendimiento por tema</h2>
+        <p class="card-hint">
+          Esto no es integridad: es para replanear la clase. Los temas con menor
+          acierto son los que conviene reforzar.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Tema</th>
+                <th scope="col" class="numeric">Respuestas</th>
+                <th scope="col" class="numeric">Acierto</th>
+              </tr>
+            </thead>
+            <tbody id="topicsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="detailDialog">
+      <div class="dialog-body">
+        <h2 id="detailTitle">Detalle</h2>
+        <p class="card-hint" id="detailSubtitle"></p>
+        <div id="detailBody"></div>
+        <div class="btn-row" style="margin-top: 1rem">
+          <button class="btn primary" type="button" data-close>Cerrar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-analytics.js"></script>
+  </body>
+</html>

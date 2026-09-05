@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía de estilo | Plataforma USB</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/arcade.css" />
+  </head>
+  <body class="panel-theme">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="topbar-brand" href="{{BASE}}/docente">
+          <img src="{{BASE}}/img/usb-logo.png" alt="" />
+          Plataforma USB
+        </a>
+        <nav class="topbar-nav">
+          <a href="{{BASE}}/docente">Materias</a>
+          <a href="{{BASE}}/estilo" class="active">Guía de estilo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <h1>Guía de estilo</h1>
+          <p>
+            Dos temas, una identidad. Revísala y dime qué ajustar antes de que lo
+            despliegue a todas las pantallas.
+          </p>
+        </div>
+      </div>
+
+      <!-- ================= PALETA ================= -->
+      <section class="card">
+        <h2>Paleta</h2>
+        <p class="card-hint">
+          Tomada de la referencia y convertida desde OKLCH. Los mismos colores de
+          marca en ambos temas; cambia la superficie, no la identidad.
+        </p>
+        <div id="swatches" class="grid"></div>
+      </section>
+
+      <!-- ================= TIPOGRAFÍA ================= -->
+      <section class="card">
+        <h2>Tipografías</h2>
+        <p class="card-hint">
+          Las mismas tres del proyecto de referencia, auto-alojadas en
+          <code class="inline">/fonts</code> (230 KB). No se cargan desde Google:
+          la CSP bloquea recursos externos y evitamos una petición a un tercero
+          desde el navegador de cada estudiante.
+        </p>
+
+        <div class="arcade-frame">
+          <p class="label">Space Mono · etiquetas</p>
+          <h3 class="display text-glow" style="font-size: 1.5rem; margin: 0.6rem 0">
+            PRUEBA LO <span class="text-glow-accent" style="color: var(--accent)">QUE SABES</span>
+          </h3>
+          <p style="margin: 0.4rem 0 0">
+            Silkscreen para los títulos pixel, Outfit para el cuerpo. Outfit es la
+            que lee el estudiante durante todo el examen, así que prima la
+            legibilidad sobre el efecto.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= ESTUDIANTE ================= -->
+      <section class="card">
+        <h2>Tema estudiante — arcade</h2>
+        <p class="card-hint">Fondo oscuro, rejilla CRT, línea de barrido y resplandor.</p>
+
+        <div class="arcade-frame">
+          <!-- HUD -->
+          <div class="hud-row" style="margin-bottom: 0.8rem">
+            <div class="hud-brand">
+              <span class="hud-logo"><img src="{{BASE}}/img/usb-logo.png" alt="" /></span>
+              <span>
+                <span class="hud-title">BUENAVENTURA</span><br />
+                <span class="hud-sub">&gt; QUIZ.USB</span>
+              </span>
+            </div>
+            <div class="hud-stats">
+              <span class="pill pill--streak">🔥 3</span>
+              <span class="pill pill--xp">⚡ 240</span>
+            </div>
+          </div>
+
+          <div class="levelbar">
+            <span>LV <b>1</b></span>
+            <span class="levelbar-track"><span class="levelbar-fill" style="width: 45%"></span></span>
+            <span>LV <b>2</b></span>
+          </div>
+
+          <!-- Estadísticas -->
+          <div class="stat-grid">
+            <div class="stat-tile stat-tile--accent">
+              <div class="label">Racha</div>
+              <div class="value">3d</div>
+            </div>
+            <div class="stat-tile stat-tile--primary">
+              <div class="label">XP</div>
+              <div class="value">240</div>
+            </div>
+            <div class="stat-tile">
+              <div class="label label--muted">Quests</div>
+              <div class="value">1/3</div>
+            </div>
+          </div>
+
+          <!-- Misiones -->
+          <p class="label">◆ Select quest</p>
+          <button class="quest" type="button">
+            <span class="quest-icon">△</span>
+            <span class="quest-body">
+              <span class="label">LV.1 · Trigonometría</span>
+              <span class="quest-title">Razones y ángulos</span>
+              <span class="quest-meta"><span>20 min</span><span>15 preguntas</span></span>
+            </span>
+            <span class="quest-play">▶</span>
+          </button>
+          <button class="quest" type="button">
+            <span class="quest-icon quest-icon--accent">∫</span>
+            <span class="quest-body">
+              <span class="label label--accent">LV.2 · Identidades</span>
+              <span class="quest-title">Razonamiento intermedio</span>
+              <span class="quest-meta"><span>20 min</span><span>10 preguntas</span></span>
+            </span>
+            <span class="quest-play">▶</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= PREGUNTA ================= -->
+      <section class="card">
+        <h2>Pantalla de pregunta</h2>
+        <p class="card-hint">
+          Los cuatro estados de una opción: normal, seleccionada, correcta y errada.
+          Las vidas cuentan salidas de la evaluación, no respuestas falladas.
+        </p>
+
+        <div class="arcade-frame">
+          <div class="quiz-topbar">
+            <button class="icon-btn" type="button">←</button>
+            <span class="lives">
+              <span class="life">♥</span><span class="life">♥</span><span class="life">♥</span>
+              <span class="life life--lost">♥</span><span class="life life--lost">♥</span>
+            </span>
+            <span class="tag">Trigonometría</span>
+          </div>
+
+          <div class="qprogress">
+            <span class="qprogress-label">Q<b>3</b>/15</span>
+            <span class="qprogress-track"><span class="qprogress-fill" style="width: 20%"></span></span>
+          </div>
+
+          <p class="label">◆ Razones trigonométricas</p>
+          <h3 class="question-stem">¿Cuál es el resultado de (−14) × (7)?</h3>
+
+          <div class="answers">
+            <button class="answer" type="button">
+              <span class="answer-key">A</span><span>−21</span>
+            </button>
+            <button class="answer is-selected" type="button">
+              <span class="answer-key">B</span><span>−98</span>
+            </button>
+            <button class="answer is-correct" type="button" disabled>
+              <span class="answer-key">✓</span><span>−98</span>
+            </button>
+            <button class="answer is-wrong" type="button" disabled>
+              <span class="answer-key">✕</span><span>98</span>
+            </button>
+          </div>
+
+          <div class="feedback feedback--correct">
+            <span class="label">▸ Correcto · +10 XP</span>
+            El producto de dos números de signo distinto es negativo: 14 × 7 = 98,
+            con signo negativo.
+          </div>
+
+          <div class="feedback feedback--wrong" style="margin-top: 0.8rem">
+            <span class="label">▸ Fallaste · −0 vidas</span>
+            Fallar una pregunta no cuesta vidas. Las vidas se pierden al salir de
+            la evaluación.
+          </div>
+
+          <div style="margin-top: 1.2rem">
+            <button class="btn-arcade" type="button">Siguiente →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= AVISO DE VIDA ================= -->
+      <section class="card">
+        <h2>Aviso al perder una vida</h2>
+        <p class="card-hint">
+          Aparece cada vez que el estudiante sale de la evaluación. A la quinta,
+          se cierra el intento.
+        </p>
+
+        <div class="arcade-frame" style="text-align: center">
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem">💔</div>
+          <h3 class="display" style="color: var(--destructive); font-size: 1.1rem; margin: 0.6rem 0">
+            Perdiste una vida
+          </h3>
+          <p class="muted" style="max-width: 42ch; margin: 0 auto 1.2rem">
+            Saliste de la evaluación. Te quedan <b style="color: var(--foreground)">3 vidas</b>.
+            Al agotarlas, el intento se cierra con las respuestas que lleves.
+          </p>
+          <span class="lives" style="justify-content: center; margin-bottom: 1.2rem">
+            <span class="life">♥</span><span class="life">♥</span><span class="life">♥</span>
+            <span class="life life--lost">♥</span><span class="life life--lost">♥</span>
+          </span>
+          <button class="btn-arcade" type="button">Continuar</button>
+        </div>
+      </section>
+
+      <!-- ================= BOTONES ================= -->
+      <section class="card">
+        <h2>Botones y controles</h2>
+        <div class="arcade-frame">
+          <div style="display: grid; gap: 0.7rem; max-width: 380px">
+            <button class="btn-arcade" type="button">Comenzar</button>
+            <button class="btn-arcade btn-arcade--ghost" type="button">Volver</button>
+            <button class="btn-arcade btn-arcade--danger" type="button">Terminar intento</button>
+            <button class="btn-arcade" type="button" disabled>Deshabilitado</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DOCENTE ================= -->
+      <section class="card">
+        <h2>Tema docente — sobrio</h2>
+        <p class="card-hint">
+          Fondo blanco, sin brillos, tipografía de cuerpo. Pensado para sesiones
+          largas de calificación con tablas densas.
+        </p>
+
+        <div class="stat-row">
+          <div class="stat"><div class="value">32</div><div class="label">Matriculados</div></div>
+          <div class="stat"><div class="value">28</div><div class="label">Entregados</div></div>
+          <div class="stat"><div class="value">3</div><div class="label">Marcados</div></div>
+          <div class="stat"><div class="value">3.84</div><div class="label">Promedio</div></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estudiante</th>
+                <th>Estado</th>
+                <th class="numeric">Avance</th>
+                <th class="numeric">Salidas</th>
+                <th class="numeric">Nota</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ana Pérez Gómez<div class="muted">ana.perez@usbcali.edu.co</div></td>
+                <td><span class="badge ok">Entregado</span></td>
+                <td class="numeric">15/15</td>
+                <td class="numeric">0</td>
+                <td class="numeric">4.33</td>
+                <td><div class="btn-row"><button class="btn small" type="button">Ver</button></div></td>
+              </tr>
+              <tr>
+                <td>Luis Alberto Díaz<div class="muted">luis.diaz@usbcali.edu.co</div></td>
+                <td>
+                  <span class="badge warn">Presentando</span>
+                  <span class="badge danger">Marcado</span>
+                </td>
+                <td class="numeric">9/15</td>
+                <td class="numeric">4</td>
+                <td class="numeric">—</td>
+                <td>
+                  <div class="btn-row">
+                    <button class="btn small" type="button">Eventos</button>
+                    <button class="btn small danger" type="button">Anular</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Carla Ramírez Soto<div class="muted">carla.ramirez@usbcali.edu.co</div></td>
+                <td><span class="badge off">Sin empezar</span></td>
+                <td class="numeric">—</td>
+                <td class="numeric">—</td>
+                <td class="numeric">—</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 1.25rem">
+          <div class="field-row">
+            <div class="field">
+              <label for="demoInput">Campo de texto</label>
+              <input id="demoInput" type="text" value="Matemáticas Fundamentales" />
+            </div>
+            <div class="field">
+              <label for="demoSelect">Selector</label>
+              <select id="demoSelect">
+                <option>Al cerrar la evaluación (recomendado)</option>
+                <option>Inmediata</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn primary" type="button">Guardar</button>
+            <button class="btn" type="button">Cancelar</button>
+            <button class="btn danger" type="button">Eliminar</button>
+            <span class="code-display">KP7RM2XA</span>
+          </div>
+        </div>
+
+        <div class="alert success show" style="margin-top: 1.25rem">
+          Configuración guardada.
+        </div>
+        <div class="alert warning show">
+          La evaluación está abierta: la configuración no se puede cambiar.
+        </div>
+        <div class="alert error show">
+          No se pudo completar la acción.
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="{{BASE}}/js/pages/styleguide.js"></script>
+  </body>
+</html>

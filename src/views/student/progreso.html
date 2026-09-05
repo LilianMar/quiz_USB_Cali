@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try{var _qt=localStorage.getItem("quiz-theme");if(_qt)document.documentElement.dataset.theme=_qt;}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resultados | Buenaventura Quiz</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/arcade.css" />
+    <link rel="stylesheet" href="{{BASE}}/vendor/katex/katex.min.css" />
+    <script defer src="{{BASE}}/vendor/katex/katex.min.js"></script>
+    <script defer src="{{BASE}}/vendor/katex/contrib/auto-render.min.js"></script>
+  </head>
+  <body class="arcade">
+    <header id="hud" hidden></header>
+
+    <div class="db-hero">
+      <div class="db-brand-row">
+        <a class="db-brand-link" href="{{BASE}}/estudiante">
+          <div class="db-logo-sq">
+            <img src="{{BASE}}/img/usb-logo.png" alt="USB" onerror="this.parentElement.textContent='B'" />
+          </div>
+          <div>
+            <div class="db-brand-name">BUENAVENTURA</div>
+            <div class="db-brand-sub">&#9658; QUIZ.USB</div>
+          </div>
+        </a>
+        <div class="db-brand-badges">
+          <button class="theme-toggle" id="dashThemeBtn" type="button" title="Cambiar modo claro/oscuro"></button>
+        </div>
+      </div>
+
+      <div class="db-stats-row" style="margin-top:0.9rem">
+        <div class="db-stat db-stat--fire">
+          <div class="db-stat-icon">
+            <img class="db-px-icon" src="{{BASE}}/img/icono-racha.png" alt="racha" style="image-rendering:pixelated" />
+          </div>
+          <div class="db-stat-key">RACHA</div>
+          <div class="db-stat-val" id="pStatStreak">0 días</div>
+        </div>
+        <div class="db-stat db-stat--purple">
+          <div class="db-stat-icon">
+            <img class="db-px-icon" src="{{BASE}}/img/icono-xp.png" alt="xp" style="image-rendering:pixelated" />
+          </div>
+          <div class="db-stat-key">XP TOTAL</div>
+          <div class="db-stat-val" id="pStatXp">0</div>
+        </div>
+        <div class="db-stat">
+          <div class="db-stat-icon">
+            <img class="db-px-icon" src="{{BASE}}/img/icono-reto.png" alt="retos" style="image-rendering:pixelated" />
+          </div>
+          <div class="db-stat-key">COMPLETADOS</div>
+          <div class="db-stat-val" id="pStatDone">0/0</div>
+        </div>
+      </div>
+    </div>
+
+    <main style="padding:1rem 1rem 6rem;max-width:540px;margin:0 auto">
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+
+      <!-- Historial de evaluaciones -->
+      <div class="db-section-hdr">
+        <span class="db-section-lbl">▸ EVALUACIONES</span>
+      </div>
+      <div id="attemptsList">
+        <div class="muted" style="text-align:center;padding:2rem 0">Cargando…</div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <a class="bottom-nav-item" href="{{BASE}}/estudiante">
+        <svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Inicio</span>
+      </a>
+      <a class="bottom-nav-item bottom-nav-item--active" href="{{BASE}}/progreso">
+        <svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <span>Resultados</span>
+      </a>
+      <a class="bottom-nav-item" href="{{BASE}}/practica">
+        <svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="7" width="20" height="15" rx="2"/>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+          <line x1="12" y1="12" x2="12" y2="16"/>
+          <line x1="10" y1="14" x2="14" y2="14"/>
+        </svg>
+        <span>Práctica</span>
+      </a>
+    </nav>
+
+    <!-- ===== Modal de resultados ===== -->
+    <dialog id="resModal" class="res-modal">
+      <div class="res-modal-inner">
+
+        <!-- Cabecera -->
+        <div class="res-modal-hdr">
+          <button class="res-back-btn" id="resClose" type="button" aria-label="Cerrar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="res-modal-title">RESULTADOS DEL QUIZ</span>
+          <span></span>
+        </div>
+
+        <!-- Loading / Error -->
+        <div id="resLoading" style="text-align:center;padding:3rem 1rem;color:var(--muted-foreground)">Cargando…</div>
+        <div id="resError" class="alert" role="alert" hidden></div>
+
+        <!-- Contenido -->
+        <div id="resContent" hidden>
+
+          <!-- Hero: trofeo + gauge -->
+          <div class="res-hero">
+            <div class="res-hero-left">
+              <!-- Trofeo pixel-art SVG -->
+              <svg class="res-trophy" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8"  y="0"  width="16" height="2" fill="#C084FC"/>
+                <rect x="6"  y="2"  width="20" height="2" fill="#A855F7"/>
+                <rect x="4"  y="4"  width="24" height="2" fill="#9333EA"/>
+                <rect x="4"  y="6"  width="24" height="4" fill="#A855F7"/>
+                <rect x="2"  y="6"  width="4"  height="6" fill="#7C3AED"/>
+                <rect x="26" y="6"  width="4"  height="6" fill="#7C3AED"/>
+                <rect x="4"  y="10" width="24" height="4" fill="#A855F7"/>
+                <rect x="6"  y="14" width="20" height="4" fill="#C084FC"/>
+                <rect x="8"  y="18" width="16" height="2" fill="#A855F7"/>
+                <rect x="12" y="20" width="8"  height="2" fill="#7C3AED"/>
+                <rect x="14" y="22" width="4"  height="4" fill="#6C3FFF"/>
+                <rect x="10" y="26" width="12" height="2" fill="#7C3AED"/>
+                <rect x="8"  y="28" width="16" height="2" fill="#9333EA"/>
+                <!-- estrella -->
+                <rect x="15" y="7"  width="2"  height="6" fill="#E9D5FF"/>
+                <rect x="13" y="9"  width="6"  height="2" fill="#E9D5FF"/>
+              </svg>
+              <p class="res-headline" id="resHeadline">¡Buen trabajo!</p>
+              <p class="res-subline" id="resSubline">Completaste el quiz</p>
+            </div>
+            <div class="res-hero-right">
+              <div class="res-gauge-wrap">
+                <svg class="res-gauge-svg" id="resGaugeSvg" viewBox="0 0 120 120"></svg>
+                <div class="res-gauge-center">
+                  <span class="res-pct" id="resPct">--%</span>
+                </div>
+              </div>
+              <p class="res-gauge-label">PUNTAJE FINAL</p>
+            </div>
+          </div>
+
+          <!-- 4 métricas -->
+          <div class="res-metrics">
+            <div class="res-metric">
+              <span class="res-metric-icon res-metric-icon--ok">✓</span>
+              <span class="res-metric-val" id="resCorrect">—</span>
+              <span class="res-metric-key">Correctas</span>
+            </div>
+            <div class="res-metric">
+              <span class="res-metric-icon res-metric-icon--fail">✕</span>
+              <span class="res-metric-val" id="resWrong">—</span>
+              <span class="res-metric-key">Incorrectas</span>
+            </div>
+            <div class="res-metric">
+              <span class="res-metric-icon res-metric-icon--time">⏱</span>
+              <span class="res-metric-val" id="resTime">—</span>
+              <span class="res-metric-key">Tiempo</span>
+            </div>
+            <div class="res-metric">
+              <span class="res-metric-icon res-metric-icon--xp">⚡</span>
+              <span class="res-metric-val" id="resXp">—</span>
+              <span class="res-metric-key">XP ganados</span>
+            </div>
+          </div>
+
+          <!-- Barras por tema -->
+          <div id="resTopicsSection" hidden>
+            <p class="res-section-lbl">RENDIMIENTO POR TEMA</p>
+            <div class="res-topics-card">
+              <div id="resTopicsList"></div>
+            </div>
+          </div>
+
+          <!-- Dots de preguntas -->
+          <div id="resDotsSection" hidden>
+            <div class="res-section-hdr2">
+              <p class="res-section-lbl">DETALLE DE PREGUNTAS</p>
+              <span class="res-dots-legend">
+                <span class="res-legend-dot res-legend-dot--ok"></span> Correcta
+                <span class="res-legend-dot res-legend-dot--fail"></span> Incorrecta
+              </span>
+            </div>
+            <div class="res-dots-grid" id="resDotsGrid"></div>
+            <!-- Panel de detalle expandible -->
+            <div id="resDetailPanel" class="res-detail-panel" hidden></div>
+          </div>
+
+          <!-- Hint de navegación -->
+          <p class="res-dots-hint" id="resDotsHint" hidden>
+            👆 Selecciona una pregunta para ver su explicación
+          </p>
+
+        </div><!-- /resContent -->
+      </div><!-- /res-modal-inner -->
+    </dialog>
+
+    <script type="module" src="{{BASE}}/js/pages/progreso.js"></script>
+  </body>
+</html>

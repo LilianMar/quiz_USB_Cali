@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estudiantes del grupo | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            <a href="{{BASE}}/docente">Mis materias</a> › <a id="courseLink" href="#">Materia</a> ›
+          </div>
+          <h1 id="groupName">Cargando…</h1>
+          <p id="groupMeta"></p>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="importBtn" type="button">Importar CSV</button>
+          <button class="btn primary" id="addStudentBtn" type="button">Añadir estudiante</button>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <section class="card">
+        <h2>Código de matrícula</h2>
+        <p class="card-hint">
+          Compártelo en clase. Con él, los estudiantes crean su cuenta y quedan
+          matriculados en este grupo automáticamente.
+        </p>
+        <div class="btn-row">
+          <span class="code-display" id="enrollCode">········</span>
+          <button class="btn" id="copyCodeBtn" type="button">Copiar código</button>
+          <button class="btn" id="copyLinkBtn" type="button">Copiar enlace de registro</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Estudiantes</h2>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="value" id="statActive">—</div>
+            <div class="label">Matriculados</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statNeverEntered">—</div>
+            <div class="label">Nunca han entrado</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Correo</th>
+                <th scope="col">Código</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Último acceso</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="addDialog">
+      <form class="dialog-body" id="addForm" method="dialog">
+        <h2>Añadir estudiante</h2>
+        <p class="card-hint">
+          Si el correo ya tiene cuenta, solo se matricula. Si no, se crea la cuenta y se
+          genera una contraseña temporal que deberás entregarle.
+        </p>
+
+        <div id="addAlert" class="alert" role="alert"></div>
+
+        <div class="field">
+          <label for="addName">Nombre completo</label>
+          <input id="addName" type="text" maxlength="120" required />
+        </div>
+
+        <div class="field">
+          <label for="addEmail">Correo electrónico</label>
+          <input id="addEmail" type="email" maxlength="150" required />
+        </div>
+
+        <div class="field">
+          <label for="addDocument">Código estudiantil <span class="muted">(opcional)</span></label>
+          <input id="addDocument" type="text" maxlength="30" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="addSaveBtn" type="submit">Añadir</button>
+          <button class="btn" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="importDialog">
+      <form class="dialog-body" id="importForm" method="dialog">
+        <h2>Importar lista desde CSV</h2>
+        <p class="card-hint">
+          El archivo debe tener una fila de encabezados con al menos
+          <code class="inline">nombre</code> y <code class="inline">correo</code>. Acepta
+          separadores <code class="inline">,</code> <code class="inline">;</code> o tabulación.
+        </p>
+
+        <div id="importAlert" class="alert" role="alert"></div>
+
+        <div class="field">
+          <label for="csvFile">Archivo CSV</label>
+          <input id="csvFile" type="file" accept=".csv,text/csv,text/plain" />
+        </div>
+
+        <div class="field">
+          <label for="csvText">O pega el contenido</label>
+          <textarea
+            id="csvText"
+            placeholder="nombre,correo,codigo&#10;Ana Pérez,ana@usbcali.edu.co,20231234"
+          ></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="importSaveBtn" type="submit">Importar</button>
+          <button class="btn" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="credentialsDialog">
+      <div class="dialog-body">
+        <h2>Contraseñas temporales</h2>
+        <p class="card-hint">
+          Esta es la <strong>única vez</strong> que se muestran. Entrégalas en persona y
+          pide que las cambien al entrar.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Correo</th>
+                <th scope="col">Contraseña temporal</th>
+              </tr>
+            </thead>
+            <tbody id="credentialsBody"></tbody>
+          </table>
+        </div>
+        <div class="btn-row" style="margin-top: 1rem">
+          <button class="btn" id="copyCredentialsBtn" type="button">Copiar todas</button>
+          <button class="btn primary" type="button" data-close>Listo</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-group.js"></script>
+  </body>
+</html>

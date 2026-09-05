@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rúbricas | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            <a href="{{BASE}}/docente">Mis materias</a> › <a id="courseLink" href="#">Materia</a> ›
+          </div>
+          <h1>Rúbricas</h1>
+          <p class="hint">
+            Una rúbrica reparte los puntos del procedimiento entre criterios. La nota se
+            escala sola a la escala del curso, así que puedes trabajar sobre 10, sobre 20
+            o sobre lo que te resulte cómodo.
+          </p>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <section class="card">
+        <h2>Tus rúbricas</h2>
+        <div id="rubricList"></div>
+        <div class="btn-row">
+          <button class="btn primary" id="newBtn" type="button">Nueva rúbrica</button>
+          <button class="btn" id="exampleBtn" type="button">Usar la de ejemplo</button>
+        </div>
+      </section>
+
+      <!-- ============ Editor ============ -->
+      <section class="card" id="editorCard" hidden>
+        <h2 id="editorTitle">Nueva rúbrica</h2>
+        <div id="editorAlert" class="alert" role="alert"></div>
+
+        <form id="rubricForm">
+          <div class="field">
+            <label for="rName">Nombre</label>
+            <input id="rName" type="text" maxlength="150" required />
+          </div>
+
+          <div class="field">
+            <label for="rDescription">Descripción <span class="muted">(opcional)</span></label>
+            <textarea id="rDescription" rows="2" maxlength="1000"></textarea>
+          </div>
+
+          <div class="field">
+            <label class="checkbox">
+              <input id="rTemplate" type="checkbox" /> Guardar como plantilla reutilizable
+            </label>
+            <p class="hint">Las plantillas aparecen primero al elegir rúbrica en una evaluación.</p>
+          </div>
+
+          <p class="label" style="margin: 1.4rem 0 0.5rem">◆ Criterios</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Criterio</th>
+                  <th scope="col">Qué se evalúa</th>
+                  <th scope="col" class="numeric">Puntos</th>
+                  <th scope="col"></th>
+                </tr>
+              </thead>
+              <tbody id="criteriaBody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2"><b>Total</b></td>
+                  <td class="numeric"><b id="totalPoints">0</b></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="addCriterionBtn" type="button">Añadir criterio</button>
+          </div>
+
+          <div class="btn-row" style="margin-top: 1.2rem">
+            <button class="btn primary" id="saveBtn" type="submit">Guardar rúbrica</button>
+            <button class="btn" id="cancelBtn" type="button">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-rubrics.js"></script>
+  </body>
+</html>

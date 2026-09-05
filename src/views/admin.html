@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel docente | Resultados</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+  </head>
+  <body>
+    <main class="container">
+      <div class="admin-header">
+        <div>
+          <div class="brand-pill">USB Cali · Panel docente</div>
+          <a href="{{BASE}}/docente" style="display:inline-block;margin-bottom:.5rem">← Volver a materias</a>
+          <h1>Panel de administración</h1>
+        </div>
+        <button id="logoutBtn" class="logout-btn" type="button">Cerrar sesión</button>
+      </div>
+
+      <section class="card">
+        <div class="tabs" role="tablist">
+          <button
+            class="tab-btn active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="approvals"
+            data-tab="approvals"
+          >
+            Aprobaciones pendientes
+          </button>
+          <button
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="results"
+            data-tab="results"
+          >
+            Resultados guardados
+          </button>
+        </div>
+
+        <div id="approvals" class="tab-content active" role="tabpanel">
+          <div class="toolbar">
+            <button class="btn" id="refreshApprovalsBtn" type="button">Actualizar</button>
+            <span id="pendingCount" class="muted-text">Cargando...</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Fecha de registro</th>
+                  <th scope="col">Nombre</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="approvalsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="results" class="tab-content" role="tabpanel">
+          <div class="toolbar">
+            <button class="btn" id="refreshBtn" type="button">Actualizar</button>
+            <a class="btn primary" href="{{BASE}}/api/results.csv">Descargar CSV</a>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Nombre</th>
+                  <th scope="col">Correctas</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Nota / 5.0</th>
+                  <th scope="col">Cambios foco</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="{{BASE}}/js/admin.js"></script>
+  </body>
+</html>

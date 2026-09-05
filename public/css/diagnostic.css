@@ -1,0 +1,105 @@
+/* ================================================================
+   Reporte diagnóstico (Fase 4)
+   ================================================================
+
+   Depende de panel.css. Solo añade lo que el reporte necesita y el
+   resto del panel no: barras de acierto por tema y mapa de calor.
+
+   UNA DECISIÓN DE COLOR QUE NO ES DECORATIVA. El rojo marca los
+   temas de bajo acierto, y en un diagnóstico eso NO es una mala
+   noticia: es exactamente lo que se fue a buscar. Por eso el reporte
+   nunca usa la palabra «mal» ni marca al estudiante — el color señala
+   dónde hay que enseñar, no quién falló. */
+
+/* ---------------- Barra por tema ---------------- */
+
+.topic-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.topic-row:last-child {
+  border-bottom: none;
+}
+
+.topic-row .topic-name {
+  font-size: 0.92rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topic-bar {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--subtle);
+  overflow: hidden;
+}
+
+.topic-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--success);
+}
+
+.topic-bar.low > span {
+  background: var(--danger);
+}
+
+.topic-bar.mid > span {
+  background: var(--warning);
+}
+
+.topic-row .topic-pct {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  min-width: 3.2rem;
+  text-align: right;
+}
+
+/* ---------------- Mapa de calor ---------------- */
+
+#heatmap th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  vertical-align: bottom;
+}
+
+/* Los nombres de tema son largos y las columnas muchas: sin esto la
+   tabla se vuelve ilegible en cuanto hay más de cuatro temas. */
+#heatmap th.topic-col {
+  max-width: 90px;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.heat-cell {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  border-radius: 5px;
+}
+
+.heat-cell.l0 {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.heat-cell.l1 {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.heat-cell.l2 {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.heat-cell.empty {
+  color: var(--muted-foreground);
+}

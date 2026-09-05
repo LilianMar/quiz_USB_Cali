@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sustentación | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+    <link rel="stylesheet" href="{{BASE}}/vendor/katex/katex.min.css" />
+    <script defer src="{{BASE}}/vendor/katex/katex.min.js"></script>
+    <script defer src="{{BASE}}/vendor/katex/contrib/auto-render.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb"><a id="backLink" href="#">← Volver a la evaluación</a></div>
+          <h1 id="title">Sustentación en clase</h1>
+          <p id="meta"></p>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <!-- Encuadre permanente. La sustentación no es un interrogatorio. -->
+      <div class="alert warning show" style="border-left-width: 4px">
+        <strong>Sustentar no es acusar.</strong>
+        Es pedirle a alguien que explique un ejercicio que ya entregó. La mayoría lo
+        hará sin problema, y ese es el resultado esperado. Como los ejercicios están
+        parametrizados, cada estudiante defiende <em>sus</em> números: no hay banco
+        que memorizar.
+      </div>
+
+      <!-- ============ Muestreo ============ -->
+      <section class="card" id="sampleCard">
+        <h2>¿A quién le toca?</h2>
+        <p class="hint">
+          Entran <b>todos los marcados</b> por la analítica, más un porcentaje sorteado
+          del resto. Nadie sabe de antemano si le toca — de ahí viene el efecto, no de
+          sustentar a todos.
+        </p>
+
+        <div id="sampleSummary" class="stat-row"></div>
+
+        <div id="samplePreview"></div>
+
+        <div class="btn-row">
+          <button class="btn" id="previewBtn" type="button">Ver a quién tocaría</button>
+          <button class="btn primary" id="selectBtn" type="button" hidden>
+            Crear las fichas
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ Fichas ============ -->
+      <section class="card">
+        <h2>Fichas de sustentación</h2>
+        <p class="hint" id="defenseHint"></p>
+        <div id="defenseList"></div>
+      </section>
+    </main>
+
+    <!-- ============ Ficha abierta ============ -->
+    <dialog id="defenseDialog">
+      <div class="dialog-body">
+      <h2 id="dlgName">Estudiante</h2>
+      <p class="hint" id="dlgMeta"></p>
+
+      <div id="dlgReasons"></div>
+
+      <p class="label" style="margin: 1.2rem 0 0.4rem">◆ Pídele que resuelva en el tablero</p>
+      <div id="dlgProbes"></div>
+
+      <form id="resolveForm">
+        <div class="field">
+          <label for="dlgOutcome">Resultado</label>
+          <select id="dlgOutcome">
+            <option value="confirmed">Confirma — explicó el procedimiento</option>
+            <option value="partial">Parcial — lo explicó a medias</option>
+            <option value="not_confirmed">No confirma — no supo resolverlo</option>
+            <option value="absent">No se presentó</option>
+          </select>
+          <p class="hint" id="dlgOutcomeHint"></p>
+        </div>
+
+        <div class="field" id="dlgGradeField" hidden>
+          <label for="dlgGrade">Nota de la sustentación</label>
+          <input id="dlgGrade" type="number" min="0" step="0.1" />
+        </div>
+
+        <div class="field">
+          <label for="dlgObservation">Observación</label>
+          <textarea
+            id="dlgObservation"
+            rows="3"
+            placeholder="Qué preguntaste y qué respondió. Lo que escribas aquí es lo que sostiene la nota si hay reclamación."
+          ></textarea>
+        </div>
+
+        <div id="dlgAlert" class="alert" role="alert"></div>
+
+        <div class="btn-row">
+          <button class="btn primary" type="submit">Registrar</button>
+          <button class="btn" type="button" id="dlgCancel">Cancelar</button>
+        </div>
+      </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-defense.js"></script>
+  </body>
+</html>

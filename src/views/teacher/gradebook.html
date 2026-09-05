@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Libro de calificaciones | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/gradebook.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell wide">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            <a href="{{BASE}}/docente">Mis materias</a> › <a id="courseLink" href="#">Materia</a> ›
+          </div>
+          <h1 id="title">Libro de calificaciones</h1>
+          <p class="hint" id="note"></p>
+        </div>
+        <div class="btn-row">
+          <select id="groupFilter" style="max-width: 200px"></select>
+          <a class="btn" id="exportBtn" href="#">Exportar CSV</a>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+      <div id="weightWarning" class="alert warning" role="alert"></div>
+
+      <div id="stats" class="stat-row"></div>
+
+      <section class="card">
+        <h2>Matriz</h2>
+        <p class="card-hint">
+          <b>Actual</b> es cómo va cada quien con lo cursado hasta hoy.
+          <b>Proyectada</b> cuenta como cero lo que falta: sirve de aviso, no de nota.
+        </p>
+        <div class="table-wrap">
+          <table id="matrix">
+            <thead><tr id="matrixHead"></tr></thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Distribución del grupo</h2>
+        <div id="distribution"></div>
+      </section>
+    </main>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-gradebook.js"></script>
+  </body>
+</html>

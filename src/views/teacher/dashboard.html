@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis materias | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <h1>Mis materias</h1>
+          <p>Periodos, materias y grupos que dictas.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="newTermBtn" type="button">Nuevo periodo</button>
+          <button class="btn primary" id="newCourseBtn" type="button">Nueva materia</button>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <div id="courses" class="grid"></div>
+    </main>
+
+    <dialog id="courseDialog">
+      <form class="dialog-body" id="courseForm" method="dialog">
+        <h2 id="courseDialogTitle">Nueva materia</h2>
+        <p class="card-hint">Cada materia pertenece a un periodo académico.</p>
+
+        <div id="courseAlert" class="alert" role="alert"></div>
+
+        <div class="field">
+          <label for="courseTerm">Periodo</label>
+          <select id="courseTerm" required></select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="courseCode">Código</label>
+            <input id="courseCode" type="text" maxlength="20" placeholder="MAT-101" required />
+          </div>
+          <div class="field">
+            <label for="courseName">Nombre</label>
+            <input
+              id="courseName"
+              type="text"
+              maxlength="120"
+              placeholder="Matemáticas Fundamentales"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="courseDescription">Descripción <span class="muted">(opcional)</span></label>
+          <textarea id="courseDescription" maxlength="1000"></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="scaleMin">Nota mínima</label>
+            <input id="scaleMin" type="number" step="0.1" value="0" required />
+          </div>
+          <div class="field">
+            <label for="scaleMax">Nota máxima</label>
+            <input id="scaleMax" type="number" step="0.1" value="5" required />
+          </div>
+          <div class="field">
+            <label for="passingGrade">Nota de aprobación</label>
+            <input id="passingGrade" type="number" step="0.1" value="3" required />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="courseSaveBtn" type="submit">Guardar</button>
+          <button class="btn" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="termDialog">
+      <form class="dialog-body" id="termForm" method="dialog">
+        <h2>Nuevo periodo académico</h2>
+        <p class="card-hint">Por ejemplo: 2026-2, del 1 de agosto al 30 de noviembre.</p>
+
+        <div id="termAlert" class="alert" role="alert"></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="termCode">Código</label>
+            <input id="termCode" type="text" maxlength="20" placeholder="2026-2" required />
+          </div>
+          <div class="field">
+            <label for="termName">Nombre</label>
+            <input
+              id="termName"
+              type="text"
+              maxlength="80"
+              placeholder="Segundo semestre 2026"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="termStart">Inicio</label>
+            <input id="termStart" type="date" required />
+          </div>
+          <div class="field">
+            <label for="termEnd">Fin</label>
+            <input id="termEnd" type="date" required />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="termSaveBtn" type="submit">Guardar</button>
+          <button class="btn" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-dashboard.js"></script>
+  </body>
+</html>

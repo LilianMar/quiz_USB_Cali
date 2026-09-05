@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluación | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            <a href="{{BASE}}/docente">Mis materias</a> › <a id="courseLink" href="#">Materia</a> ›
+          </div>
+          <h1 id="assessmentTitle">Cargando…</h1>
+          <p id="assessmentMeta"></p>
+        </div>
+        <div class="btn-row">
+          <a class="btn" id="monitorLink" href="#">Monitorear</a>
+          <a class="btn" id="analyticsLink" href="#">Analítica</a>
+          <a class="btn" id="defenseLink" href="#" hidden>Sustentación</a>
+          <a class="btn" id="gradingLink" href="#" hidden>Calificar</a>
+          <a class="btn" id="diagReportLink" href="#" hidden>Reporte</a>
+          <button class="btn" id="closeBtn" type="button" hidden>Cerrar y publicar</button>
+          <button class="btn primary" id="openBtn" type="button">Abrir</button>
+          <button class="btn danger" id="deleteBtn" type="button">Eliminar</button>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <section class="card">
+        <h2>Contenido</h2>
+        <p class="card-hint">
+          Elige preguntas fijas, o una regla que tome N preguntas al azar de un banco.
+          Con una regla, cada estudiante recibe una selección distinta.
+        </p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ruleBank">Banco</label>
+            <select id="ruleBank"></select>
+          </div>
+          <div class="field">
+            <label for="ruleTopic">Tema</label>
+            <select id="ruleTopic">
+              <option value="">Todos los temas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ruleDifficulty">Dificultad</label>
+            <select id="ruleDifficulty">
+              <option value="">Cualquiera</option>
+              <option value="facil">Fácil</option>
+              <option value="medio">Medio</option>
+              <option value="dificil">Difícil</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ruleCount">Cantidad</label>
+            <input id="ruleCount" type="number" min="1" max="100" value="10" />
+          </div>
+          <div class="field" style="display: flex; align-items: flex-end">
+            <button class="btn" id="addRuleBtn" type="button">Añadir regla</button>
+          </div>
+        </div>
+
+        <details class="rule-generator" id="ruleGeneratorDetails">
+          <summary>Generar una regla por cada tema del banco</summary>
+          <p class="card-hint">
+            Usa el banco elegido arriba. Por cada tema seleccionado crea hasta tres reglas
+            —una por dificultad—, con la cantidad que pongas en cada casilla. Deja en 0 la
+            dificultad que no quieras incluir. Ejemplo: 2 difíciles + 2 medias + 1 fácil
+            arma "todos los temas, 5 preguntas por tema" en un solo paso.
+          </p>
+
+          <div id="genTopicsSection" hidden>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4rem">
+              <span class="label" style="font-size:.85rem">Temas a incluir</span>
+              <span>
+                <button class="btn small" type="button" id="genSelectAll">Todos</button>
+                <button class="btn small" type="button" id="genSelectNone">Ninguno</button>
+              </span>
+            </div>
+            <div id="genTopicsList" style="display:flex;flex-direction:column;gap:.35rem;max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;padding:.6rem .8rem;margin-bottom:.8rem"></div>
+          </div>
+
+          <p id="genTopicsLoading" class="muted" style="font-size:.9rem;margin-bottom:.6rem" hidden>
+            Cargando temas…
+          </p>
+          <p id="genTopicsEmpty" class="muted" style="font-size:.9rem;margin-bottom:.6rem" hidden>
+            El banco no tiene temas asignados todavía.
+          </p>
+
+          <label class="checkbox" style="margin-bottom:.6rem">
+            <input type="checkbox" id="genAllLevels" />
+            Todos los niveles (una sola regla por tema, sin filtrar por dificultad)
+          </label>
+
+          <div class="field-row">
+            <div id="genDiffFields" style="display:contents">
+              <div class="field">
+                <label for="genFacil">Fáciles por tema</label>
+                <input id="genFacil" type="number" min="0" max="100" value="1" />
+              </div>
+              <div class="field">
+                <label for="genMedio">Medias por tema</label>
+                <input id="genMedio" type="number" min="0" max="100" value="2" />
+              </div>
+              <div class="field">
+                <label for="genDificil">Difíciles por tema</label>
+                <input id="genDificil" type="number" min="0" max="100" value="2" />
+              </div>
+            </div>
+            <div class="field" id="genAllCountField" hidden>
+              <label for="genAllCount">Preguntas por tema</label>
+              <input id="genAllCount" type="number" min="1" max="100" value="5" />
+            </div>
+            <div class="field" style="display: flex; align-items: flex-end">
+              <button class="btn" id="generateRulesBtn" type="button">
+                Generar reglas
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Banco</th>
+                <th scope="col">Tema</th>
+                <th scope="col">Dificultad</th>
+                <th scope="col" class="numeric">Cantidad</th>
+                <th scope="col" class="numeric">Disponibles</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="rulesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Configuración</h2>
+        <div id="configAlert" class="alert" role="alert"></div>
+
+        <form id="configForm">
+          <div class="field">
+            <label for="cTitle">Título</label>
+            <input id="cTitle" type="text" maxlength="200" required />
+          </div>
+
+          <div class="field">
+            <label for="cInstructions">Instrucciones <span class="muted">(opcional)</span></label>
+            <textarea id="cInstructions" maxlength="4000"></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="cGroup">Grupo</label>
+              <select id="cGroup"></select>
+            </div>
+            <div class="field">
+              <label for="cDuration">Duración (minutos)</label>
+              <input id="cDuration" type="number" min="1" max="600" value="30" required />
+            </div>
+            <div class="field">
+              <label for="cAttempts">Intentos permitidos</label>
+              <input id="cAttempts" type="number" min="1" max="10" value="1" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="cFeedback">Retroalimentación</label>
+              <select id="cFeedback">
+                <option value="after_close">Al cerrar la evaluación (recomendado)</option>
+                <option value="after_submit">Al enviar</option>
+                <option value="immediate">Inmediata</option>
+                <option value="never">Nunca</option>
+              </select>
+              <p class="hint">
+                «Al cerrar» evita que quien termina primero filtre las respuestas.
+              </p>
+            </div>
+            <div class="field">
+              <label for="cViolations">Vidas (salidas permitidas)</label>
+              <input id="cViolations" type="number" min="1" max="50" value="5" />
+              <p class="hint">Cada salida cuesta una vida, con aviso. Al agotarlas el intento se cierra con lo respondido.</p>
+            </div>
+            <div class="field">
+              <label for="cWeight">Peso en el curso (%)</label>
+              <input id="cWeight" type="number" min="0" max="100" step="0.5" value="0" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="checkbox">
+              <input id="cShuffleQ" type="checkbox" checked /> Barajar preguntas
+            </label>
+            <label class="checkbox">
+              <input id="cShuffleO" type="checkbox" checked /> Barajar opciones
+            </label>
+            <label class="checkbox">
+              <input id="cAllowBack" type="checkbox" /> Permitir volver atrás
+            </label>
+            <label class="checkbox">
+              <input id="cDefense" type="checkbox" /> Exigir sustentación en clase
+            </label>
+          </div>
+
+          <!-- ============ Tipo y calificación manual ============ -->
+          <h3 style="margin: 1.8rem 0 0.3rem; font-size: 1rem">Tipo de evaluación</h3>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cKind">Cómo se califica</label>
+              <select id="cKind">
+                <option value="quiz">Quiz en línea — el servidor califica todo</option>
+                <option value="diagnostic">Diagnóstica — sin nota</option>
+                <option value="manual">100 % manual — examen en papel</option>
+                <option value="hybrid">Híbrida — respuesta en línea + procedimiento a mano</option>
+              </select>
+            </div>
+
+            <div class="field" id="rubricField" hidden>
+              <label for="cRubric">Rúbrica del procedimiento</label>
+              <select id="cRubric"></select>
+              <p class="hint">
+                Sin rúbrica se califica con una nota directa. <a id="rubricLink" href="#">Gestionar rúbricas</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="form-grid" id="hybridFields" hidden>
+            <div class="field">
+              <label for="cAnswerWeight">Peso de la respuesta (%)</label>
+              <input id="cAnswerWeight" type="number" min="0" max="100" step="5" value="20" />
+              <p class="hint" id="weightHint"></p>
+            </div>
+
+            <div class="field">
+              <label for="cMissingPolicy">Si no hay procedimiento</label>
+              <select id="cMissingPolicy">
+                <option value="zero_procedure">Cuenta solo la respuesta</option>
+                <option value="hold">Dejar la nota pendiente</option>
+                <option value="void_attempt">Anular la evaluación (0)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ============ Entorno y disuasión ============ -->
+          <h3 style="margin: 1.8rem 0 0.3rem; font-size: 1rem">Integridad del examen</h3>
+          <p class="hint" style="margin: 0 0 1rem">
+            Ninguna de estas opciones impide hacer trampa. Encarecen el intento y dejan
+            rastro. Lo que de verdad cierra la puerta es el aula: celulares recogidos y
+            tú presente.
+          </p>
+
+          <div class="field">
+            <label class="checkbox">
+              <input id="cDeclaration" type="checkbox" checked /> Exigir declaración de
+              integridad antes de empezar
+            </label>
+            <p class="hint">
+              Además de disuadir, es lo que hace lícito registrar tiempos y cambios de
+              ventana: la Ley 1581 exige avisar. Déjala activada.
+            </p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cWatermark">Marca de agua</label>
+              <select id="cWatermark">
+                <option value="none">Sin marca</option>
+                <option value="visible">Visible en pantalla</option>
+                <option value="both">Visible + invisible en el enunciado</option>
+              </select>
+              <p class="hint">
+                La visible pone el nombre sobre la pantalla: una foto sale firmada. La
+                invisible sobrevive al copiar y pegar, no a una foto.
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="cCanary">Ítems canario</label>
+              <select id="cCanary">
+                <option value="0">Ninguno</option>
+                <option value="1">1 pregunta</option>
+                <option value="2">2 preguntas</option>
+              </select>
+              <p class="hint">
+                Una pregunta cuya respuesta «correcta» cambia según el estudiante. No
+                puntúa. Si alguien marca la de otro, no acertó: copió.
+              </p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="checkbox">
+              <input id="cSeb" type="checkbox" /> Exigir Safe Exam Browser
+            </label>
+            <p class="hint">
+              Bloquea Alt+Tab, capturas y portapapeles a nivel de sistema operativo. Es
+              lo único que bloquea de verdad. <b>No existe para Android ni Chromebook</b>:
+              actívalo solo si comprobaste que todo el grupo puede instalarlo, y ensáyalo
+              antes.
+            </p>
+          </div>
+
+          <div id="sebBox" class="hint" hidden style="margin: -0.4rem 0 1rem">
+            <div class="btn-row" style="margin-top: 0.6rem">
+              <a class="btn" id="sebDownloadBtn" href="#">Descargar archivo .seb</a>
+              <button class="btn" id="sebRotateBtn" type="button">Cambiar la clave</button>
+            </div>
+            <p style="margin-top: 0.6rem">
+              Abre el archivo en el <b>configurador de SEB</b>, exporta la versión
+              cifrada y repártela. La clave que espera el servidor se genera aquí: si la
+              cambias, los archivos ya repartidos dejan de servir.
+            </p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn primary" id="saveConfigBtn" type="submit">Guardar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ Identificar una filtración ============ -->
+      <section class="card" id="leakCard" hidden>
+        <h2>¿De dónde salió este texto?</h2>
+        <p class="hint">
+          Pega lo que te llegó —de un chat, de un grupo— y la marca invisible dirá de qué
+          sesión salió. Solo funciona con texto <b>copiado tal cual</b>: una foto de la
+          pantalla no conserva la marca, y reescribir la pregunta a mano tampoco.
+        </p>
+
+        <div id="leakAlert" class="alert" role="alert"></div>
+
+        <div class="field">
+          <label for="leakText">Texto filtrado</label>
+          <textarea id="leakText" rows="4" placeholder="Pega aquí el enunciado…"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="leakBtn" type="button">Identificar</button>
+        </div>
+
+        <div id="leakResult"></div>
+      </section>
+    </main>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-assessment.js"></script>
+  </body>
+</html>

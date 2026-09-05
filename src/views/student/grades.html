@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try{var _qt=localStorage.getItem("quiz-theme");if(_qt)document.documentElement.dataset.theme=_qt;}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis notas | Buenaventura Quiz</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/arcade.css" />
+  </head>
+  <body class="arcade">
+    <header class="hud" id="hud"></header>
+
+    <main class="arcade-shell">
+      <div class="arcade-main">
+        <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+        <section style="margin-top: 1.5rem">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.9rem">
+            <p class="label" style="margin:0">◆ Mis notas</p>
+            <a class="pill" href="{{BASE}}/estudiante">← Volver</a>
+          </div>
+          <p class="muted" id="note" style="font-size:0.9rem; margin:0 0 1rem"></p>
+          <div id="courses"></div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="{{BASE}}/js/pages/student-grades.js"></script>
+  </body>
+</html>

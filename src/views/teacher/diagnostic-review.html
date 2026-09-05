@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revisar diagnóstico | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb"><a id="backLink" href="#">← Volver a diagnósticos</a></div>
+          <h1 id="title">Revisar borrador</h1>
+          <p class="hint" id="meta"></p>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="reviewAllBtn" type="button">Aceptar todas</button>
+          <button class="btn primary" id="publishBtn" type="button">Publicar</button>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <!-- Aviso permanente: es el motivo por el que esta pantalla existe -->
+      <div class="alert warning show" style="border-left-width: 4px">
+        <strong>Esto es un borrador.</strong>
+        La generación automática produce ítems aceptables, no infalibles. Revisa cada uno
+        antes de ponerlo delante de un grupo: solo lo que marques como revisado se
+        publica.
+      </div>
+
+      <div id="progress" class="stat-row"></div>
+
+      <section class="card">
+        <h2>Preguntas</h2>
+        <div id="questionList"></div>
+      </section>
+    </main>
+
+    <!-- ============ Publicar ============ -->
+    <dialog id="publishDialog">
+      <div class="dialog-body">
+        <h2>Publicar diagnóstico</h2>
+        <p class="hint" id="publishHint"></p>
+
+        <div class="field">
+          <label for="pTitle">Título</label>
+          <input id="pTitle" type="text" maxlength="200" />
+        </div>
+
+        <div class="field">
+          <label for="pGroup">Grupo</label>
+          <select id="pGroup"></select>
+        </div>
+
+        <div id="publishAlert" class="alert" role="alert"></div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="confirmPublishBtn" type="button">Publicar</button>
+          <button class="btn" id="cancelPublishBtn" type="button">Cancelar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-diagnostic-review.js"></script>
+  </body>
+</html>

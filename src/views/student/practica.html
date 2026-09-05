@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try{var _qt=localStorage.getItem("quiz-theme");if(_qt)document.documentElement.dataset.theme=_qt;}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Práctica | Buenaventura Quiz</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/arcade.css" />
+  </head>
+  <body class="arcade">
+    <header id="hud" hidden></header>
+
+    <div class="wip-hero">
+      <div class="wip-icon">🚧</div>
+      <h1 class="wip-title">PRÁCTICA · EN CONSTRUCCIÓN</h1>
+      <p class="wip-sub">
+        Estamos construyendo el modo práctica para que puedas repasar temas
+        a tu ritmo, sin presión de nota. Vuelve pronto.
+      </p>
+      <span class="wip-badge">⚙ Próximamente</span>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <a class="bottom-nav-item" href="{{BASE}}/estudiante">
+        <svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Inicio</span>
+      </a>
+      <a class="bottom-nav-item" href="{{BASE}}/progreso">
+        <svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <span>Resultados</span>
+      </a>
+      <a class="bottom-nav-item bottom-nav-item--active" href="{{BASE}}/practica">
+        <svg class="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="7" width="20" height="15" rx="2"/>
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+          <line x1="12" y1="12" x2="12" y2="16"/>
+          <line x1="10" y1="14" x2="14" y2="14"/>
+        </svg>
+        <span>Práctica</span>
+      </a>
+    </nav>
+
+    <script type="module" src="{{BASE}}/js/pages/practica.js"></script>
+  </body>
+</html>

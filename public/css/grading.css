@@ -1,0 +1,214 @@
+/* ================================================================
+   Calificación manual e híbrida (Fase 3)
+   ================================================================
+
+   La pantalla de calificación es la única del panel que necesita más
+   ancho que el resto: muestra el procedimiento a mano y las respuestas
+   en línea LADO A LADO, y esa comparación es todo el propósito del
+   módulo. Apilarlas obligaría a recordar lo de arriba mientras se mira
+   lo de abajo, que es exactamente lo que la vista dividida evita.
+
+   Depende de panel.css: usa sus tokens de color y sus componentes. */
+
+.shell.wide {
+  max-width: 1560px;
+}
+
+/* ---------------- Distribución general ---------------- */
+
+.grading-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.grading-list {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+/* ---------------- Fila de estudiante ---------------- */
+
+.grading-student {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.grading-student:hover {
+  background: var(--subtle);
+}
+
+.grading-student[aria-current="true"] {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.grading-student .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+
+/* Un punto, no un texto: la lista tiene que leerse de un vistazo. */
+.grading-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--border);
+}
+
+.grading-dot.graded {
+  background: var(--success);
+}
+
+.grading-dot.published {
+  background: var(--primary);
+}
+
+.grading-dot.missing {
+  background: var(--danger);
+}
+
+/* ---------------- Vista dividida ---------------- */
+
+.grading-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.grading-final {
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.grading-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.grading-pane {
+  min-width: 0;
+}
+
+/* ---------------- Visor del procedimiento ---------------- */
+
+.grading-viewer {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--subtle);
+  min-height: 320px;
+  max-height: 70vh;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grading-viewer img,
+.grading-viewer embed {
+  max-width: 100%;
+  display: block;
+}
+
+/* El zoom es imprescindible: son fotos de letra a mano tomadas con un
+   teléfono, y la diferencia entre un 3 y un 8 decide una nota. */
+.grading-viewer img.zoom {
+  max-width: none;
+  width: 200%;
+  cursor: zoom-out;
+}
+
+.grading-viewer img:not(.zoom) {
+  cursor: zoom-in;
+}
+
+.grading-pages {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------------- Rúbrica ---------------- */
+
+.grading-criterion {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.grading-criterion:last-child {
+  border-bottom: none;
+}
+
+.grading-criterion input[type="number"] {
+  width: 5.5rem;
+  text-align: right;
+}
+
+.grading-criterion .criterion-desc {
+  grid-column: 1 / -1;
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+/* ---------------- Respuestas en línea ---------------- */
+
+.grading-answer {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.grading-answer .mark {
+  flex: none;
+  font-weight: 700;
+}
+
+.grading-answer.correct .mark {
+  color: var(--success);
+}
+
+.grading-answer.wrong .mark {
+  color: var(--danger);
+}
+
+/* ---------------- Pantallas estrechas ---------------- */
+
+@media (max-width: 1100px) {
+  .grading-layout,
+  .grading-split {
+    grid-template-columns: 1fr;
+  }
+
+  .grading-list {
+    position: static;
+    max-height: none;
+  }
+}

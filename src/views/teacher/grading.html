@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calificar | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+    <link rel="stylesheet" href="{{BASE}}/vendor/katex/katex.min.css" />
+    <script defer src="{{BASE}}/vendor/katex/katex.min.js"></script>
+    <script defer src="{{BASE}}/vendor/katex/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="{{BASE}}/css/grading.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell wide">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb"><a id="backLink" href="#">← Volver a la evaluación</a></div>
+          <h1 id="title">Calificar</h1>
+          <p id="meta"></p>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="generateBtn" type="button">Generar lista</button>
+          <button class="btn primary" id="publishAllBtn" type="button">Publicar todo</button>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <div id="summary" class="stat-row"></div>
+
+      <div class="grading-layout">
+        <!-- ============ Lista de trabajo ============ -->
+        <aside class="card grading-list">
+          <h2>Estudiantes</h2>
+          <p class="hint">
+            <kbd>↑</kbd> <kbd>↓</kbd> para moverte sin soltar el teclado.
+          </p>
+          <div id="studentList"></div>
+        </aside>
+
+        <!-- ============ Vista dividida ============ -->
+        <section class="card grading-detail" id="detailCard" hidden>
+          <div class="grading-header">
+            <div>
+              <h2 id="dName">Estudiante</h2>
+              <p class="hint" id="dMeta"></p>
+            </div>
+            <div id="dGrade" class="grading-final"></div>
+          </div>
+
+          <div class="grading-split">
+            <!-- Procedimiento a mano -->
+            <div class="grading-pane">
+              <p class="label">◆ Procedimiento</p>
+              <div id="dPages"></div>
+              <div id="dViewer" class="grading-viewer">
+                <p class="empty">Sin procedimiento cargado.</p>
+              </div>
+
+              <div class="field" style="margin-top: 0.8rem">
+                <label for="dFile" class="btn small">Subir foto o PDF</label>
+                <input id="dFile" type="file" accept="image/*,application/pdf" hidden multiple />
+                <p class="hint">JPG, PNG, HEIC, WebP o PDF. Varias páginas por estudiante.</p>
+              </div>
+            </div>
+
+            <!-- Respuestas en línea + rúbrica -->
+            <div class="grading-pane">
+              <div id="dOnline"></div>
+
+              <p class="label" style="margin: 1.2rem 0 0.5rem">◆ Rúbrica</p>
+              <div id="dRubric"></div>
+
+              <div class="field" style="margin-top: 1rem">
+                <label for="dFeedback">Retroalimentación</label>
+                <textarea id="dFeedback" rows="3" maxlength="4000"></textarea>
+              </div>
+
+              <div id="dAlert" class="alert" role="alert"></div>
+
+              <div class="btn-row">
+                <button class="btn primary" id="saveGradeBtn" type="button">
+                  Guardar y siguiente
+                </button>
+                <button class="btn" id="publishOneBtn" type="button">Publicar</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-grading.js"></script>
+  </body>
+</html>

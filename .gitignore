@@ -3,9 +3,32 @@ node_modules/
 
 # macOS
 .DS_Store
+._*
 
-# Runtime data
-data/results.json
+# Secretos y configuracion local
+.env
+.env.*
+!.env.example
+
+# Datos con informacion personal de estudiantes (Ley 1581 de 2012)
+# NUNCA versionar: nombres, resultados, adjuntos, sesiones.
+data/
+storage/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Registros
+logs/
+*.log
 
 # Temporary local artifacts
 Continuar
+
+# Copia de los archivos legacy retirados en la Fase 0
+reference/legacy/
+
+# Respaldos: nunca al repositorio, contienen datos personales.
+backups/

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitoreo | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb"><a id="backLink" href="#">← Volver a la evaluación</a></div>
+          <h1 id="title">Monitoreo</h1>
+          <p id="meta"></p>
+        </div>
+        <div class="btn-row">
+          <label class="checkbox">
+            <input id="autoRefresh" type="checkbox" checked /> Actualizar cada 10 s
+          </label>
+          <button class="btn" id="refreshBtn" type="button">Actualizar</button>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <section class="card">
+        <div class="stat-row">
+          <div class="stat">
+            <div class="value" id="statInProgress">—</div>
+            <div class="label">Presentando</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statSubmitted">—</div>
+            <div class="label">Entregados</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statFlagged">—</div>
+            <div class="label">Marcados</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statAverage">—</div>
+            <div class="label">Promedio</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="numeric">Avance</th>
+                <th scope="col" class="numeric">Tiempo</th>
+                <th scope="col" class="numeric">Salidas</th>
+                <th scope="col" class="numeric">Nota</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="attemptsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ Reiniciar la evaluación de un estudiante ============ -->
+    <dialog id="resetDialog">
+      <form class="dialog-body" id="resetForm" method="dialog">
+        <h2>Reiniciar la evaluación</h2>
+
+        <p id="resetWho" class="hint"></p>
+
+        <div class="alert warning show" style="border-left-width: 4px">
+          Se descarta el intento actual y el estudiante <b>empieza de cero</b>, con
+          preguntas nuevas. Lo que llevaba respondido no se recupera.
+        </div>
+
+        <p class="hint">
+          Es para cuando el examen se cortó por algo ajeno al estudiante: se cayó la
+          red, se apagó el equipo, se cerró el navegador. Si lo que quieres es que la
+          entrega <b>no cuente</b>, usa «Anular» en su lugar.
+        </p>
+
+        <div class="field">
+          <label for="resetReason">Motivo</label>
+          <input
+            id="resetReason"
+            type="text"
+            maxlength="280"
+            required
+            placeholder="Ej.: se cayó la red del salón a mitad del examen"
+          />
+          <p class="hint">
+            Queda en el registro de auditoría. Es lo que sostiene la decisión si
+            alguien la cuestiona meses después.
+          </p>
+        </div>
+
+        <div id="resetAlert" class="alert" role="alert"></div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="resetConfirmBtn" type="button">
+            Reiniciar
+          </button>
+          <button class="btn" id="resetCancelBtn" type="button">Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-monitor.js"></script>
+  </body>
+</html>

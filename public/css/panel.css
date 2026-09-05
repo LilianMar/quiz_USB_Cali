@@ -1,0 +1,729 @@
+/**
+ * Tema del panel docente — claro y sobrio.
+ *
+ * Misma identidad de marca que el lado del estudiante (mismo violeta, mismo
+ * naranja) pero fondo blanco, sin brillos ni tipografía pixel en el cuerpo.
+ *
+ * El motivo es de uso, no de gusto: calificar es una tarea de sesiones largas
+ * con tablas densas. El estilo arcade funciona diez minutos de examen y cansa
+ * en una hora de trabajo.
+ *
+ * Reemplaza a app.css conservando su MISMO vocabulario de clases (.card, .btn,
+ * .field, .table-wrap...). Así cambiar de tema es cambiar la hoja enlazada, no
+ * reescribir el marcado de trece vistas.
+ */
+
+:root {
+  font-size: 17px;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --subtle: #f7f6fa;
+  --border: #dfdce5;
+  --border-strong: #c6c1cf;
+
+  --foreground: #181322;
+  --muted-foreground: #666072;
+
+  --primary: #7233bb;
+  --primary-hover: #5d1e9f;
+  --primary-light: #f4effe;
+
+  --orange: #ad4400;
+  --orange-light: #fff2e8;
+  --success: #1e7729;
+  --success-light: #ecfdf3;
+  --warning: #9a6500;
+  --warning-light: #fefaec;
+  --danger: #b32228;
+  --danger-light: #fef2f2;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(20, 16, 40, 0.05), 0 4px 16px rgba(20, 16, 40, 0.05);
+
+  --font-body: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--primary);
+}
+
+/* ================= Estructura ================= */
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0.7rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--foreground);
+}
+
+.topbar-brand img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  font-size: 0.93rem;
+}
+
+.topbar-nav a {
+  color: var(--muted-foreground);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.topbar-nav a:hover {
+  color: var(--primary);
+}
+
+.topbar-nav a.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.shell {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 4rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0.2rem 0 0.25rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.breadcrumb {
+  font-size: 0.86rem;
+  color: var(--muted-foreground);
+  margin-bottom: 0.15rem;
+}
+
+.breadcrumb a {
+  color: var(--muted-foreground);
+}
+
+/* ================= Tarjetas ================= */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.25rem;
+}
+
+.card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.08rem;
+}
+
+.card-hint {
+  margin: 0 0 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+}
+
+.course-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.course-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 4px rgba(109, 40, 217, 0.08), 0 8px 24px rgba(109, 40, 217, 0.08);
+}
+
+.course-card .course-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.course-card h3 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.course-card .meta {
+  font-size: 0.87rem;
+  color: var(--muted-foreground);
+}
+
+/* ================= Formularios ================= */
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label,
+.field-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 0.35rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--foreground);
+  background: var(--surface);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--primary-light);
+  border-color: var(--primary);
+}
+
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.field .hint,
+.hint {
+  font-size: 0.81rem;
+  color: var(--muted-foreground);
+  margin-top: 0.3rem;
+}
+
+.field-row {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  margin-bottom: 0.4rem;
+}
+
+.checkbox input {
+  width: auto;
+}
+
+/* ================= Botones ================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--foreground);
+  border-radius: 8px;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--subtle);
+  border-color: var(--primary);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn.danger {
+  color: var(--danger);
+  border-color: #f0cfcf;
+}
+
+.btn.danger:hover:not(:disabled) {
+  background: var(--danger-light);
+  border-color: var(--danger);
+}
+
+.btn.small {
+  padding: 0.32rem 0.65rem;
+  font-size: 0.84rem;
+}
+
+.btn.block {
+  width: 100%;
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Botón de cerrar sesión de la barra superior. */
+.logout-btn {
+  padding: 0.4rem 0.85rem;
+  background: var(--surface);
+  color: var(--danger);
+  border: 1px solid #f0cfcf;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.logout-btn:hover {
+  background: var(--danger-light);
+  border-color: var(--danger);
+}
+
+/* ================= Avisos ================= */
+
+.alert {
+  padding: 0.7rem 0.95rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.91rem;
+  display: none;
+  border-left: 3px solid;
+}
+
+.alert.show {
+  display: block;
+}
+
+.alert.error {
+  background: var(--danger-light);
+  color: #7f1d1d;
+  border-left-color: var(--danger);
+}
+
+.alert.success {
+  background: var(--success-light);
+  color: #14532d;
+  border-left-color: var(--success);
+}
+
+.alert.warning {
+  background: var(--warning-light);
+  color: #78350f;
+  border-left-color: var(--warning);
+}
+
+.alert ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.rule-generator {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.rule-generator summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.rule-generator[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+.rule-generator .field-row {
+  margin-top: 0.75rem;
+}
+
+/* ================= Tablas ================= */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+th {
+  background: var(--subtle);
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: var(--subtle);
+}
+
+.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================= Distintivos ================= */
+
+.badge,
+.status-badge {
+  display: inline-block;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge.ok,
+.status-approved {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.badge.warn,
+.status-pending {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.badge.danger,
+.status-declined {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.badge.off {
+  background: var(--subtle);
+  color: var(--muted-foreground);
+}
+
+/* ================= Estadísticas ================= */
+
+.stat-row {
+  display: flex;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.stat {
+  min-width: 96px;
+}
+
+.stat .value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.stat .label {
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+
+/* ================= Código de matrícula ================= */
+
+.code-display {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+}
+
+.import-format-details {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.import-format-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--primary);
+  user-select: none;
+}
+
+.import-format-details[open] summary {
+  margin-bottom: 0.65rem;
+}
+
+.import-format-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.import-format-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+.import-format-pre {
+  margin: 0;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+code.inline {
+  font-family: var(--font-mono);
+  background: var(--subtle);
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  font-size: 0.88em;
+}
+
+/* ================= Diálogos ================= */
+
+dialog {
+  border: none;
+  border-radius: var(--radius);
+  padding: 0;
+  max-width: 580px;
+  width: calc(100% - 2rem);
+  box-shadow: 0 20px 50px rgba(20, 16, 40, 0.22);
+  color: var(--foreground);
+}
+
+dialog::backdrop {
+  background: rgba(20, 16, 40, 0.4);
+}
+
+.dialog-body {
+  padding: 1.4rem;
+}
+
+.dialog-body h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.12rem;
+}
+
+/* ================= Utilidades ================= */
+
+.empty {
+  text-align: center;
+  padding: 2.25rem 1rem;
+  color: var(--muted-foreground);
+}
+
+.muted,
+.muted-text {
+  color: var(--muted-foreground);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* ---- Pestañas (panel heredado) ---- */
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 0.65rem 1rem;
+  font-size: 0.94rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted-foreground);
+  border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.btn-approve,
+.btn-decline {
+  color: #fff;
+  padding: 0.32rem 0.7rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.btn-approve {
+  background: var(--success);
+}
+
+.btn-decline {
+  background: var(--danger);
+}
+
+@media (max-width: 620px) {
+  .page-header,
+  .admin-header {
+    flex-direction: column;
+  }
+}

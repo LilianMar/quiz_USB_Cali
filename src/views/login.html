@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try{var _qt=localStorage.getItem("quiz-theme");if(_qt)document.documentElement.dataset.theme=_qt;}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión | USB Cali</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/arcade.css" />
+  </head>
+  <body class="arcade auth-page">
+    <main class="auth-card">
+      <img src="{{BASE}}/img/usb-logo.png" alt="" class="auth-logo" />
+      <h1>Iniciar sesión</h1>
+      <p class="subtitle">Plataforma de evaluación · USB Cali</p>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            placeholder="nombre@usbcali.edu.co"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button id="submitBtn" class="btn-arcade" type="submit">Entrar</button>
+      </form>
+
+      <p class="auth-footer">
+        ¿Primera vez? <a href="{{BASE}}/registro">Regístrate con el código de tu curso</a><br />
+        ¿Tienes un código de restablecimiento? <a href="{{BASE}}/restablecer">Úsalo aquí</a>
+      </p>
+    </main>
+
+    <button class="theme-toggle-float" id="_themeBtn" type="button" title="Cambiar modo claro/oscuro"></button>
+    <script>
+      (function(){
+        var b=document.getElementById("_themeBtn");
+        var k="quiz-theme";
+        function upd(t){b.textContent=t==="light"?"🌙":"☀️";}
+        upd(localStorage.getItem(k)||"dark");
+        b.addEventListener("click",function(){
+          var n=(localStorage.getItem(k)||"dark")==="light"?"dark":"light";
+          localStorage.setItem(k,n);
+          document.documentElement.dataset.theme=n;
+          upd(n);
+        });
+      })();
+    </script>
+    <script type="module" src="{{BASE}}/js/pages/login.js"></script>
+  </body>
+</html>

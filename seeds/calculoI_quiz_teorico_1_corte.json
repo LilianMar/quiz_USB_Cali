@@ -1,0 +1,2227 @@
+{
+  "questions": [
+    {
+      "question": "¿Cuál es el dominio de \\(f(x) = \\sqrt{x+2}\\)?",
+      "options": [
+        "\\((-\\infty, -2]\\)",
+        "\\([-2, \\infty)\\)",
+        "\\((-2, \\infty)\\)",
+        "\\((-\\infty, \\infty)\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El radicando debe ser mayor o igual a cero: \\(x+2 \\geq 0 \\Rightarrow x \\geq -2\\), es decir \\([-2,\\infty)\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Dominio y Rango"
+    },
+    {
+      "question": "¿Cuál es el dominio de \\(f(x) = \\dfrac{1}{x^2 - x}\\)?",
+      "options": [
+        "\\(\\{x \\in \\mathbb{R} \\mid x \\neq 0\\}\\)",
+        "\\(\\{x \\in \\mathbb{R} \\mid x \\neq 1\\}\\)",
+        "\\(\\{x \\in \\mathbb{R} \\mid x \\neq 0 \\text{ y } x \\neq 1\\}\\)",
+        "\\((-\\infty, \\infty)\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Se factoriza el denominador \\(x^2-x = x(x-1)\\); no puede anularse, así que \\(x\\neq0\\) y \\(x\\neq1\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Dominio y Rango"
+    },
+    {
+      "question": "¿Cuál es el dominio de \\(g(x) = \\sqrt{2x - 6}\\)?",
+      "options": [
+        "\\(x \\geq 3\\)",
+        "\\(x \\geq -3\\)",
+        "\\(x \\leq 3\\)",
+        "\\(x > 3\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Se necesita \\(2x-6 \\geq 0 \\Rightarrow x \\geq 3\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Dominio y Rango"
+    },
+    {
+      "question": "¿Cuál es el dominio de \\(h(x) = \\dfrac{1}{\\sqrt{x-1}}\\)?",
+      "options": [
+        "\\(x \\geq 1\\)",
+        "\\(x > 1\\)",
+        "\\(x \\neq 1\\)",
+        "\\(x \\leq 1\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El radicando debe ser positivo estricto (no solo no-negativo) porque además está en el denominador: \\(x-1>0 \\Rightarrow x>1\\).",
+      "difficulty": "medio",
+      "topic": "Funciones: Dominio y Rango"
+    },
+    {
+      "question": "¿Cuál es el dominio de \\(f(x) = \\dfrac{x+3}{x^2-9}\\)?",
+      "options": [
+        "\\(\\{x \\mid x \\neq 3\\}\\)",
+        "\\(\\{x \\mid x \\neq -3\\}\\)",
+        "\\(\\{x \\mid x \\neq 3 \\text{ y } x \\neq -3\\}\\)",
+        "\\((-\\infty,\\infty)\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "El denominador \\(x^2-9=(x-3)(x+3)\\) se anula en \\(x=3\\) y \\(x=-3\\); ambos quedan excluidos del dominio, aunque en \\(x=-3\\) el factor se cancele algebraicamente con el numerador (sigue siendo un punto fuera del dominio, una discontinuidad removible).",
+      "difficulty": "dificil",
+      "topic": "Funciones: Dominio y Rango"
+    },
+    {
+      "question": "Una gráfica muestra que \\(f(x)\\) toma valores de \\(x\\) entre \\(0\\) y \\(7\\), y los valores correspondientes de \\(f(x)\\) van de \\(-2\\) a \\(4\\). ¿Cuáles son el dominio y el rango de \\(f\\)?",
+      "options": [
+        "Dominio \\([-2,4]\\), Rango \\([0,7]\\)",
+        "Dominio \\([0,7]\\), Rango \\([-2,4]\\)",
+        "Dominio \\([0,4]\\), Rango \\([-2,7]\\)",
+        "Dominio y rango son ambos \\([0,7]\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El dominio se lee en el eje \\(x\\) (valores de entrada) y el rango en el eje \\(y\\) (valores de salida): dominio \\([0,7]\\), rango \\([-2,4]\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Dominio y Rango"
+    },
+    {
+      "question": "Según la prueba de la recta vertical, ¿cuándo una curva en el plano \\(xy\\) representa la gráfica de una función?",
+      "options": [
+        "Cuando toda recta horizontal la corta como máximo una vez",
+        "Cuando toda recta vertical la corta como máximo una vez",
+        "Cuando la curva es simétrica respecto al eje \\(y\\)",
+        "Cuando la curva pasa por el origen"
+      ],
+      "answerIndex": 1,
+      "explanation": "Si alguna recta vertical corta la curva más de una vez, existiría un valor de \\(x\\) con dos salidas distintas, lo cual viola la definición de función.",
+      "difficulty": "facil",
+      "topic": "Funciones: Dominio y Rango"
+    },
+    {
+      "question": "Dada \\(f(x) = \\begin{cases} 1-x & \\text{si } x \\leq -1 \\\\ x^2 & \\text{si } x > -1 \\end{cases}\\), ¿cuál es el valor de \\(f(-1)\\)?",
+      "options": [
+        "\\(2\\)",
+        "\\(1\\)",
+        "\\(-2\\)",
+        "No está definido"
+      ],
+      "answerIndex": 0,
+      "explanation": "Como \\(-1 \\leq -1\\), se usa la primera rama: \\(f(-1)=1-(-1)=2\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Funciones por Partes"
+    },
+    {
+      "question": "Dada \\(f(x) = \\begin{cases} 1-x & \\text{si } x \\leq -1 \\\\ x^2 & \\text{si } x > -1 \\end{cases}\\), ¿cuál es el valor de \\(f(-2)\\)?",
+      "options": [
+        "\\(4\\)",
+        "\\(3\\)",
+        "\\(-1\\)",
+        "\\(-3\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Como \\(-2 \\leq -1\\), se usa la rama \\(1-x\\): \\(f(-2)=1-(-2)=3\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Funciones por Partes"
+    },
+    {
+      "question": "Se define \\(g(x) = \\begin{cases} 2x+3 & \\text{si } x < 0 \\\\ x^2-1 & \\text{si } x \\geq 0 \\end{cases}\\). ¿Cuál es el valor de \\(g(0) + g(-2)\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(-2\\)",
+        "\\(-1\\)",
+        "\\(2\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(g(0)=0^2-1=-1\\) (rama \\(x\\geq0\\), porque \\(0\\geq0\\)); \\(g(-2)=2(-2)+3=-1\\) (rama \\(2x+3\\), porque \\(-2<0\\)). Suma: \\(-1+(-1)=-2\\).",
+      "difficulty": "medio",
+      "topic": "Funciones: Funciones por Partes"
+    },
+    {
+      "question": "Para \\(f(x) = \\begin{cases} cx^2+2x & \\text{si } x<2 \\\\ x^3-cx & \\text{si } x\\geq 2 \\end{cases}\\), ¿qué valor de \\(c\\) hace que \\(f\\) sea continua en \\(x=2\\)?",
+      "options": [
+        "\\(c=1\\)",
+        "\\(c=\\frac{1}{2}\\)",
+        "\\(c=\\frac{2}{3}\\)",
+        "\\(c=2\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Igualando los límites laterales en \\(x=2\\): \\(4c+4 = 8-2c \\Rightarrow 6c=4 \\Rightarrow c=2/3\\).",
+      "difficulty": "dificil",
+      "topic": "Funciones: Funciones por Partes"
+    },
+    {
+      "question": "En una función definida por partes con un punto de quiebre en \\(x=a\\), si la primera rama se define para \\(x \\leq a\\) y la segunda para \\(x > a\\), ¿a cuál rama pertenece el punto \\(x=a\\)?",
+      "options": [
+        "A ninguna de las dos",
+        "A la primera rama",
+        "A la segunda rama",
+        "A ambas por igual"
+      ],
+      "answerIndex": 1,
+      "explanation": "El símbolo \\(\\leq\\) incluye el punto \\(x=a\\) en la primera rama; en la gráfica esto corresponde a un punto cerrado en esa rama y uno abierto en la otra.",
+      "difficulty": "medio",
+      "topic": "Funciones: Funciones por Partes"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(|-6|\\)?",
+      "options": [
+        "\\(-6\\)",
+        "\\(6\\)",
+        "\\(0\\)",
+        "No está definido"
+      ],
+      "answerIndex": 1,
+      "explanation": "Como \\(-6<0\\), se aplica \\(|-6|=-(-6)=6\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Valor Absoluto"
+    },
+    {
+      "question": "¿Cuál de las siguientes afirmaciones sobre el valor absoluto es **falsa**?",
+      "options": [
+        "\\(|a|^2 = a^2\\)",
+        "\\(a \\leq |a|\\) para todo \\(a\\)",
+        "\\(\\sqrt{x^2} = x\\) para todo \\(x\\)",
+        "\\(|xy| = |x|\\,|y|\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "La identidad correcta es \\(\\sqrt{x^2}=|x|\\), no \\(x\\); si \\(x\\) es negativo, \\(\\sqrt{x^2}=x\\) sería falso (por ejemplo \\(\\sqrt{(-3)^2}=3\\neq-3\\)).",
+      "difficulty": "medio",
+      "topic": "Funciones: Valor Absoluto"
+    },
+    {
+      "question": "¿Cuál es la solución de la desigualdad \\(|x| < 5\\)?",
+      "options": [
+        "\\(x > 5\\) o \\(x < -5\\)",
+        "\\(-5 < x < 5\\)",
+        "\\(x < 5\\)",
+        "\\(x = \\pm 5\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(|x|<a\\) equivale a \\(-a<x<a\\); con \\(a=5\\) resulta \\(-5<x<5\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Valor Absoluto"
+    },
+    {
+      "question": "¿Cuál es la solución de la desigualdad \\(|x| > 3\\)?",
+      "options": [
+        "\\(-3 < x < 3\\)",
+        "\\(x > 3\\) únicamente",
+        "\\(x > 3\\) o \\(x < -3\\)",
+        "\\(x \\neq 3\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "\\(|x|>a\\) equivale a \\(x>a\\) o \\(x<-a\\); con \\(a=3\\) resulta \\(x>3\\) o \\(x<-3\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Valor Absoluto"
+    },
+    {
+      "question": "Según la desigualdad triangular \\(|x+y| \\leq |x|+|y|\\), ¿bajo qué condición se cumple la igualdad?",
+      "options": [
+        "Siempre, sin excepción",
+        "Cuando \\(x\\) e \\(y\\) tienen el mismo signo (o alguno es cero)",
+        "Cuando \\(x\\) e \\(y\\) tienen signos opuestos",
+        "Nunca se cumple la igualdad"
+      ],
+      "answerIndex": 1,
+      "explanation": "Si \\(x\\) e \\(y\\) tienen el mismo signo, no hay cancelación al sumarlos y se da la igualdad; si los signos son opuestos, la desigualdad es estricta.",
+      "difficulty": "medio",
+      "topic": "Funciones: Valor Absoluto"
+    },
+    {
+      "question": "Con \\(x=1\\) y \\(y=-2\\), ¿cuál es el valor de \\(|x+y|\\) y de \\(|x|+|y|\\), respectivamente?",
+      "options": [
+        "\\(1\\) y \\(3\\)",
+        "\\(3\\) y \\(1\\)",
+        "\\(1\\) y \\(1\\)",
+        "\\(3\\) y \\(3\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(|1+(-2)|=|-1|=1\\); \\(|1|+|-2|=1+2=3\\). Se cumple \\(1 \\leq 3\\), consistente con la desigualdad triangular.",
+      "difficulty": "facil",
+      "topic": "Funciones: Valor Absoluto"
+    },
+    {
+      "question": "Una función \\(f\\) es creciente en un intervalo \\(I\\) si...",
+      "options": [
+        "\\(f(x_1) > f(x_2)\\) para todo \\(x_1 < x_2\\) en \\(I\\)",
+        "\\(f(x_1) < f(x_2)\\) para todo \\(x_1 < x_2\\) en \\(I\\)",
+        "\\(f(x_1) = f(x_2)\\) para algún par de puntos en \\(I\\)",
+        "\\(f'(x) = 0\\) en todo \\(I\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La definición exige que la desigualdad \\(f(x_1)<f(x_2)\\) se cumpla para *todo* par de puntos con \\(x_1<x_2\\) en \\(I\\), no solo para algunos.",
+      "difficulty": "facil",
+      "topic": "Funciones: Crecientes y Decrecientes"
+    },
+    {
+      "question": "Si al verificar si \\(f\\) es creciente en \\(I\\) un estudiante solo comprueba la desigualdad para un par de valores \\(x_1<x_2\\) y concluye que \\(f\\) es creciente en todo \\(I\\), ¿cuál es el error?",
+      "options": [
+        "No hay ningún error, el procedimiento es válido",
+        "La definición exige que se cumpla para **todo** par de puntos en \\(I\\), no solo para uno",
+        "Debió usar la derivada en vez de la definición",
+        "Debió comprobarlo con tres puntos en vez de dos"
+      ],
+      "answerIndex": 1,
+      "explanation": "Verificar la desigualdad en un solo par de puntos no garantiza que se cumpla para todos los pares posibles en el intervalo; la definición es universal, no existencial.",
+      "difficulty": "medio",
+      "topic": "Funciones: Crecientes y Decrecientes"
+    },
+    {
+      "question": "Para la función \\(f(x) = x^2\\), ¿en qué intervalo es decreciente?",
+      "options": [
+        "\\((-\\infty, 0]\\)",
+        "\\([0, \\infty)\\)",
+        "\\((-\\infty, \\infty)\\)",
+        "No es decreciente en ningún intervalo"
+      ],
+      "answerIndex": 0,
+      "explanation": "La parábola \\(f(x)=x^2\\) desciende para \\(x<0\\) (al acercarse a 0 desde la izquierda los valores disminuyen) y crece para \\(x>0\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Crecientes y Decrecientes"
+    },
+    {
+      "question": "Si \\(f(x) = \\dfrac{1}{x}\\) y \\(g(x) = x - 1\\), ¿cuál es \\((f \\circ g)(x)\\)?",
+      "options": [
+        "\\(\\dfrac{1}{x-1}\\)",
+        "\\(\\dfrac{1}{x}-1\\)",
+        "\\(x-\\dfrac{1}{x}\\)",
+        "\\(\\dfrac{1}{x+1}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\((f\\circ g)(x) = f(g(x)) = f(x-1) = \\dfrac{1}{x-1}\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Composición de Funciones"
+    },
+    {
+      "question": "Con \\(f(x)=\\dfrac{1}{x}\\) y \\(g(x)=x-1\\) del problema anterior, ¿por qué \\(x=1\\) **no** pertenece al dominio de \\(f\\circ g\\), a pesar de que \\(1\\) sí está en el dominio de \\(g\\)?",
+      "options": [
+        "Porque \\(g(1)\\) no está definido",
+        "Porque \\(g(1)=0\\), y \\(0\\) no está en el dominio de \\(f\\)",
+        "Porque \\(f(1)\\) no está definido",
+        "Porque \\(1\\) no está en el dominio de \\(g\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El dominio de \\(f\\circ g\\) exige que \\(x\\) esté en el dominio de \\(g\\) **y** que \\(g(x)\\) esté en el dominio de \\(f\\). Aquí \\(g(1)=0\\), y \\(f(x)=1/x\\) no admite \\(x=0\\).",
+      "difficulty": "dificil",
+      "topic": "Funciones: Composición de Funciones"
+    },
+    {
+      "question": "En general, para dos funciones \\(f\\) y \\(g\\), ¿es cierto que \\((f\\circ g)(x) = (g\\circ f)(x)\\)?",
+      "options": [
+        "Sí, siempre",
+        "No, en general la composición no es conmutativa",
+        "Solo si ambas son lineales",
+        "Solo si \\(f=g\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cambiar el orden de composición generalmente produce una regla de correspondencia y un dominio distintos; la composición no es conmutativa en general (aunque puede coincidir en casos particulares).",
+      "difficulty": "facil",
+      "topic": "Funciones: Composición de Funciones"
+    },
+    {
+      "question": "Se sabe que \\(C(q) = 5q + 200\\) (costo total, en dólares, para \\(q\\) unidades) y \\(q(h) = 12h\\) (unidades producidas en \\(h\\) horas). ¿Cuál es \\((C \\circ q)(h)\\)?",
+      "options": [
+        "\\(60h + 200\\)",
+        "\\(5h + 200\\)",
+        "\\(12h + 200\\)",
+        "\\(60h\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\((C\\circ q)(h) = C(12h) = 5(12h)+200 = 60h+200\\): cada hora añade \\$60 al costo total.",
+      "difficulty": "medio",
+      "topic": "Funciones: Composición de Funciones"
+    },
+    {
+      "question": "Dado el dominio de \\(f\\circ g\\) definido como \\(D_{f\\circ g} = \\{x \\in D_g \\mid g(x) \\in D_f\\}\\), ¿cuál de las siguientes describe correctamente los dos requisitos que debe cumplir \\(x\\)?",
+      "options": [
+        "Solo que \\(x\\) esté en el dominio de \\(f\\)",
+        "Que \\(x\\) esté en el dominio de \\(g\\), y que \\(g(x)\\) esté en el dominio de \\(f\\)",
+        "Que \\(x\\) esté en el dominio de \\(f\\), y que \\(f(x)\\) esté en el dominio de \\(g\\)",
+        "Que \\(x\\) esté en el dominio de \\(g\\) únicamente"
+      ],
+      "answerIndex": 1,
+      "explanation": "Primero \\(x\\) debe poder evaluarse en \\(g\\) (estar en \\(D_g\\)); luego el resultado \\(g(x)\\) debe poder evaluarse en \\(f\\) (estar en \\(D_f\\)).",
+      "difficulty": "medio",
+      "topic": "Funciones: Composición de Funciones"
+    },
+    {
+      "question": "¿Cuál es el dominio de cualquier función polinómica \\(P(x) = a_nx^n + \\cdots + a_1x + a_0\\)?",
+      "options": [
+        "\\((0, \\infty)\\)",
+        "\\((-\\infty, \\infty)\\)",
+        "Depende siempre de los coeficientes",
+        "\\(\\{x \\mid x \\neq 0\\}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Los polinomios se pueden evaluar en cualquier número real; su dominio es siempre \\((-\\infty,\\infty)\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Catálogo de Funciones"
+    },
+    {
+      "question": "¿Cuál es el dominio de una función racional \\(f(x) = \\dfrac{P(x)}{Q(x)}\\)?",
+      "options": [
+        "\\((-\\infty, \\infty)\\) siempre",
+        "Todo \\(x\\) tal que \\(Q(x) \\neq 0\\)",
+        "Todo \\(x\\) tal que \\(P(x) \\neq 0\\)",
+        "Solo los enteros"
+      ],
+      "answerIndex": 1,
+      "explanation": "Una función racional está definida en todos los reales excepto donde se anula el denominador \\(Q(x)\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Catálogo de Funciones"
+    },
+    {
+      "question": "Para la función de potencia \\(f(x) = x^{1/n}\\) (función raíz), si \\(n\\) es par, ¿cuál es su dominio?",
+      "options": [
+        "\\((-\\infty, \\infty)\\)",
+        "\\([0, \\infty)\\)",
+        "\\((-\\infty, 0]\\)",
+        "\\((0, \\infty)\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Con \\(n\\) par, la raíz solo está definida para radicandos no negativos, por lo que el dominio se restringe a \\([0,\\infty)\\).",
+      "difficulty": "medio",
+      "topic": "Funciones: Catálogo de Funciones"
+    },
+    {
+      "question": "¿Cuál es la principal diferencia entre una función de potencia \\(f(x)=x^a\\) y una función exponencial \\(f(x)=b^x\\)?",
+      "options": [
+        "No hay diferencia, son la misma función",
+        "En la de potencia la base es variable y el exponente constante; en la exponencial es al revés",
+        "La exponencial siempre es decreciente",
+        "La de potencia nunca pasa por el origen"
+      ],
+      "answerIndex": 1,
+      "explanation": "En \\(x^a\\) la variable está en la base; en \\(b^x\\) la variable está en el exponente. Confundirlas es un error común señalado explícitamente en el material.",
+      "difficulty": "medio",
+      "topic": "Funciones: Catálogo de Funciones"
+    },
+    {
+      "question": "Para \\(f(x) = b^x\\) con \\(b>0, b\\neq1\\), ¿por qué la gráfica siempre pasa por el punto \\((0,1)\\)?",
+      "options": [
+        "Porque \\(b^1=0\\)",
+        "Porque \\(b^0=1\\) para cualquier base \\(b\\neq0\\)",
+        "Porque \\(b^0=0\\)",
+        "No es cierto en general"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cualquier número distinto de cero elevado a la potencia \\(0\\) es igual a \\(1\\), así que \\(f(0)=b^0=1\\) sin importar el valor de \\(b\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Catálogo de Funciones"
+    },
+    {
+      "question": "Si \\(0 < b < 1\\), ¿cómo es la función exponencial \\(f(x)=b^x\\)?",
+      "options": [
+        "Creciente",
+        "Decreciente",
+        "Constante",
+        "No está definida"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cuando la base está entre 0 y 1, la función exponencial es decreciente (se puede pensar como \\(1/c^x\\) con \\(c>1\\), que decrece al crecer \\(x\\)).",
+      "difficulty": "facil",
+      "topic": "Funciones: Catálogo de Funciones"
+    },
+    {
+      "question": "¿Cuál es el dominio y el rango de la función seno, \\(f(x) = \\sin(x)\\)?",
+      "options": [
+        "Dominio \\([-1,1]\\), rango \\((-\\infty,\\infty)\\)",
+        "Dominio \\((-\\infty,\\infty)\\), rango \\([-1,1]\\)",
+        "Dominio y rango son ambos \\([-1,1]\\)",
+        "Dominio \\([0,2\\pi]\\), rango \\([-1,1]\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El seno está definido para todo real (dominio \\((-\\infty,\\infty)\\)) y sus valores de salida oscilan entre \\(-1\\) y \\(1\\) (rango \\([-1,1]\\)).",
+      "difficulty": "facil",
+      "topic": "Funciones: Catálogo de Funciones"
+    },
+    {
+      "question": "En cálculo, cuando se evalúan funciones trigonométricas como \\(\\sin(x)\\) o \\(\\cos(x)\\), ¿en qué unidad se asume que está medido el ángulo \\(x\\), salvo indicación contraria?",
+      "options": [
+        "Grados",
+        "Radianes",
+        "Gradianes",
+        "Revoluciones"
+      ],
+      "answerIndex": 1,
+      "explanation": "La convención estándar en cálculo es trabajar en radianes; usar grados por error cambia por completo el valor de derivadas y límites trigonométricos.",
+      "difficulty": "facil",
+      "topic": "Funciones: Catálogo de Funciones"
+    },
+    {
+      "question": "Una función \\(f\\) es inyectiva (uno a uno) si...",
+      "options": [
+        "\\(f(x_1) = f(x_2)\\) siempre que \\(x_1 = x_2\\)",
+        "\\(f(x_1) \\neq f(x_2)\\) siempre que \\(x_1 \\neq x_2\\)",
+        "Su gráfica es una línea recta",
+        "Su dominio es todo \\(\\mathbb{R}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La inyectividad exige que entradas distintas produzcan salidas distintas: \\(x_1\\neq x_2 \\Rightarrow f(x_1)\\neq f(x_2)\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Funciones Inversas"
+    },
+    {
+      "question": "¿Es \\(f(x) = x^2 - 4\\) (con dominio todos los reales) una función inyectiva?",
+      "options": [
+        "Sí, porque es una parábola",
+        "No, porque por ejemplo \\(f(2)=f(-2)=0\\) con \\(2\\neq -2\\)",
+        "Sí, porque el dominio es \\(\\mathbb{R}\\)",
+        "No se puede determinar"
+      ],
+      "answerIndex": 1,
+      "explanation": "Un contraejemplo basta: \\(f(2)=4-4=0\\) y \\(f(-2)=4-4=0\\), con \\(2\\neq-2\\) pero misma salida, por lo tanto no es inyectiva.",
+      "difficulty": "medio",
+      "topic": "Funciones: Funciones Inversas"
+    },
+    {
+      "question": "Según la prueba de la recta horizontal, ¿cuándo una función es inyectiva?",
+      "options": [
+        "Cuando toda recta vertical corta su gráfica una sola vez",
+        "Cuando toda recta horizontal corta su gráfica como máximo una vez",
+        "Cuando su gráfica pasa por el origen",
+        "Cuando es una función par"
+      ],
+      "answerIndex": 1,
+      "explanation": "Si alguna recta horizontal cortara la gráfica más de una vez, habría dos valores de \\(x\\) distintos con la misma salida, contradiciendo la inyectividad.",
+      "difficulty": "facil",
+      "topic": "Funciones: Funciones Inversas"
+    },
+    {
+      "question": "Si \\(f(x) = 2x+3\\), ¿cuál es \\(f^{-1}(x)\\)?",
+      "options": [
+        "\\(\\dfrac{x-3}{2}\\)",
+        "\\(\\dfrac{1}{2x+3}\\)",
+        "\\(2x-3\\)",
+        "\\(\\dfrac{x+3}{2}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Se despeja \\(x\\) de \\(y=2x+3\\): \\(x=(y-3)/2\\); al intercambiar variables, \\(f^{-1}(x)=(x-3)/2\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Funciones Inversas"
+    },
+    {
+      "question": "¿Cuál de las siguientes afirmaciones sobre la notación \\(f^{-1}(x)\\) es correcta?",
+      "options": [
+        "\\(f^{-1}(x)\\) siempre es igual a \\(\\dfrac{1}{f(x)}\\)",
+        "El \\(-1\\) en \\(f^{-1}\\) **no** es un exponente numérico; denota la función inversa, no el recíproco",
+        "\\(f^{-1}(x)\\) solo existe si \\(f\\) es un polinomio",
+        "\\(f^{-1}(x) = f(x)^{-1}\\) para toda función \\(f\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Es una trampa de notación muy común: \\(f^{-1}\\) es el símbolo de la función inversa, completamente distinto de \\(1/f(x)\\).",
+      "difficulty": "medio",
+      "topic": "Funciones: Funciones Inversas"
+    },
+    {
+      "question": "Si \\(f\\) es inyectiva con \\(f(5) = 12\\), ¿cuál es el valor de \\(f^{-1}(12)\\)?",
+      "options": [
+        "\\(5\\)",
+        "\\(12\\)",
+        "\\(\\dfrac{1}{12}\\)",
+        "No se puede determinar sin más información"
+      ],
+      "answerIndex": 0,
+      "explanation": "Por definición, \\(f^{-1}(y)=x \\iff f(x)=y\\); como \\(f(5)=12\\), se sigue que \\(f^{-1}(12)=5\\).",
+      "difficulty": "medio",
+      "topic": "Funciones: Funciones Inversas"
+    },
+    {
+      "question": "¿Cómo se relaciona geométricamente la gráfica de \\(f^{-1}\\) con la gráfica de \\(f\\)?",
+      "options": [
+        "Son siempre paralelas",
+        "Son reflexiones una de otra respecto a la recta \\(y=x\\)",
+        "Son reflexiones una de otra respecto al eje \\(x\\)",
+        "\\(f^{-1}\\) siempre está por debajo de \\(f\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Si \\((a,b)\\) está en la gráfica de \\(f\\), entonces \\((b,a)\\) está en la gráfica de \\(f^{-1}\\); esto equivale a reflejar respecto a la recta \\(y=x\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Funciones Inversas"
+    },
+    {
+      "question": "Si \\(f(x) = \\dfrac{x-1}{x+2}\\), ¿cuál es \\(f^{-1}(x)\\)?",
+      "options": [
+        "\\(\\dfrac{2x+1}{1-x}\\)",
+        "\\(\\dfrac{x+1}{x-2}\\)",
+        "\\(\\dfrac{1-x}{2x+1}\\)",
+        "\\(\\dfrac{x-2}{x+1}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "De \\(y=\\dfrac{x-1}{x+2}\\) se despeja: \\(y(x+2)=x-1 \\Rightarrow yx+2y=x-1 \\Rightarrow x(y-1)=-2y-1 \\Rightarrow x=\\dfrac{-2y-1}{y-1}=\\dfrac{2y+1}{1-y}\\); al intercambiar, \\(f^{-1}(x)=\\dfrac{2x+1}{1-x}\\).",
+      "difficulty": "dificil",
+      "topic": "Funciones: Funciones Inversas"
+    },
+    {
+      "question": "¿Cuál es el dominio de la función \\(f(x) = \\log_b(x)\\) con \\(b>0, b\\neq1\\)?",
+      "options": [
+        "\\((-\\infty, \\infty)\\)",
+        "\\((0, \\infty)\\)",
+        "\\([0, \\infty)\\)",
+        "\\(\\{x \\mid x \\neq 0\\}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "No existen logaritmos de números negativos ni de cero; el dominio del logaritmo es \\((0,\\infty)\\) (que coincide con el rango de la función exponencial correspondiente).",
+      "difficulty": "facil",
+      "topic": "Funciones: Funciones Exponenciales y Logarítmicas"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\ln(1)\\)?",
+      "options": [
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(e\\)",
+        "No está definido"
+      ],
+      "answerIndex": 1,
+      "explanation": "Como \\(e^0=1\\), se tiene \\(\\ln(1)=0\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Funciones Exponenciales y Logarítmicas"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\ln(e)\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(e\\)",
+        "\\(e^2\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Por definición del logaritmo natural como inverso de \\(e^x\\): \\(\\ln(e)=\\ln(e^1)=1\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Funciones Exponenciales y Logarítmicas"
+    },
+    {
+      "question": "Usando las leyes de los logaritmos, ¿cuál es la forma equivalente de \\(\\log_b(x/y)\\)?",
+      "options": [
+        "\\(\\log_b(x) \\cdot \\log_b(y)\\)",
+        "\\(\\log_b(x) - \\log_b(y)\\)",
+        "\\(\\log_b(x) + \\log_b(y)\\)",
+        "\\(\\dfrac{\\log_b(x)}{\\log_b(y)}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La ley del cociente de logaritmos establece \\(\\log_b(x/y) = \\log_b(x) - \\log_b(y)\\).",
+      "difficulty": "facil",
+      "topic": "Funciones: Funciones Exponenciales y Logarítmicas"
+    },
+    {
+      "question": "¿Cuál es la fórmula de cambio de base para expresar \\(\\log_b(x)\\) en términos del logaritmo natural?",
+      "options": [
+        "\\(\\log_b(x) = \\ln(x) \\cdot \\ln(b)\\)",
+        "\\(\\log_b(x) = \\dfrac{\\ln(x)}{\\ln(b)}\\)",
+        "\\(\\log_b(x) = \\ln(x) - \\ln(b)\\)",
+        "\\(\\log_b(x) = \\ln(x/b)\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La fórmula de cambio de base es \\(\\log_b(x)=\\dfrac{\\ln x}{\\ln b}\\), útil para calcular logaritmos en cualquier base con logaritmo natural.",
+      "difficulty": "medio",
+      "topic": "Funciones: Funciones Exponenciales y Logarítmicas"
+    },
+    {
+      "question": "Una población bacteriana sigue \\(P(t) = 5000\\,e^{kt}\\). Si tras 3 horas la población aumenta un 40% (llega a 7000), ¿cuál ecuación permite despejar \\(k\\)?",
+      "options": [
+        "\\(k = \\ln\\left(\\dfrac{7}{5}\\right)\\)",
+        "\\(7000 = 5000 e^{3k} \\Rightarrow k = \\dfrac{1}{3}\\ln\\left(\\dfrac{7}{5}\\right)\\)",
+        "\\(k = 3\\ln\\left(\\dfrac{7}{5}\\right)\\)",
+        "\\(k = \\ln(7000) - \\ln(5000)\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "De \\(7000=5000e^{3k}\\) se obtiene \\(7/5=e^{3k}\\), y tomando \\(\\ln\\) en ambos lados: \\(\\ln(7/5)=3k \\Rightarrow k=\\frac13\\ln(7/5)\\).",
+      "difficulty": "dificil",
+      "topic": "Funciones: Funciones Exponenciales y Logarítmicas"
+    },
+    {
+      "question": "Para el modelo de vida media de un fármaco \\(C(t) = C_0 e^{-kt}\\), el tiempo \\(t_{1/2}\\) en que la concentración se reduce a la mitad satisface \\(\\frac12 = e^{-kt_{1/2}}\\). ¿Cuál es la expresión correcta de \\(t_{1/2}\\)?",
+      "options": [
+        "\\(t_{1/2} = \\dfrac{\\ln 2}{k}\\)",
+        "\\(t_{1/2} = k\\ln 2\\)",
+        "\\(t_{1/2} = \\dfrac{1}{2k}\\)",
+        "\\(t_{1/2} = \\ln\\left(\\dfrac{k}{2}\\right)\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Tomando \\(\\ln\\) en \\(\\frac12=e^{-kt_{1/2}}\\): \\(\\ln(1/2)=-kt_{1/2} \\Rightarrow -\\ln 2 = -kt_{1/2} \\Rightarrow t_{1/2}=\\dfrac{\\ln 2}{k}\\).",
+      "difficulty": "dificil",
+      "topic": "Funciones: Funciones Exponenciales y Logarítmicas"
+    },
+    {
+      "question": "Si \\(\\lim_{x\\to a^-} f(x) = 3\\) y \\(\\lim_{x\\to a^+} f(x) = 5\\), ¿cuál es \\(\\lim_{x\\to a} f(x)\\)?",
+      "options": [
+        "\\(3\\)",
+        "\\(5\\)",
+        "\\(4\\)",
+        "No existe"
+      ],
+      "answerIndex": 3,
+      "explanation": "El límite general existe solo si ambos límites laterales son iguales; aquí son distintos (\\(3\\neq5\\)), por lo tanto el límite no existe.",
+      "difficulty": "facil",
+      "topic": "Límites: Noción Intuitiva y Límites Laterales"
+    },
+    {
+      "question": "Si \\(\\lim_{x\\to 2^-} f(x) = \\lim_{x\\to 2^+} f(x) = 7\\), ¿qué se puede concluir sobre \\(\\lim_{x\\to 2} f(x)\\)?",
+      "options": [
+        "Que no existe",
+        "Que es igual a \\(7\\)",
+        "Que es igual a \\(f(2)\\) necesariamente",
+        "Que \\(f\\) es continua en \\(x=2\\) necesariamente"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cuando ambos límites laterales coinciden, el límite general existe y es igual a ese valor común: \\(\\lim_{x\\to2}f(x)=7\\). (No implica automáticamente que \\(f(2)=7\\) ni continuidad.)",
+      "difficulty": "medio",
+      "topic": "Límites: Noción Intuitiva y Límites Laterales"
+    },
+    {
+      "question": "El límite \\(\\lim_{x\\to a} f(x)\\) describe el comportamiento de \\(f\\) ...",
+      "options": [
+        "Exactamente en el punto \\(x=a\\)",
+        "Cerca de \\(x=a\\), sin importar necesariamente lo que ocurra en \\(a\\)",
+        "Solo para valores de \\(x\\) mayores que \\(a\\)",
+        "Únicamente si \\(f(a)\\) está definido"
+      ],
+      "answerIndex": 1,
+      "explanation": "El límite trata del comportamiento de \\(f(x)\\) cuando \\(x\\) se acerca a \\(a\\); la función puede incluso no estar definida en \\(a\\) y el límite existir de todas formas.",
+      "difficulty": "facil",
+      "topic": "Límites: Noción Intuitiva y Límites Laterales"
+    },
+    {
+      "question": "¿Cuál es \\(\\lim_{x\\to 0} \\dfrac{1}{x^2}\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(+\\infty\\)",
+        "No existe información suficiente"
+      ],
+      "answerIndex": 2,
+      "explanation": "A medida que \\(x\\to0\\), \\(x^2\\to0^+\\) y \\(1/x^2\\) crece sin cota; se denota \\(\\lim_{x\\to0}1/x^2=+\\infty\\), con \\(x=0\\) como asíntota vertical.",
+      "difficulty": "facil",
+      "topic": "Límites: Límites Infinitos y Asíntotas Verticales"
+    },
+    {
+      "question": "Si \\(\\lim_{x\\to a} f(x) = \\infty\\), la recta \\(x=a\\) se llama...",
+      "options": [
+        "Asíntota horizontal",
+        "Asíntota vertical",
+        "Asíntota oblicua",
+        "Recta tangente"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cuando los valores de la función crecen sin cota al acercarse a \\(x=a\\), esa recta vertical es una asíntota vertical de la gráfica.",
+      "difficulty": "facil",
+      "topic": "Límites: Límites Infinitos y Asíntotas Verticales"
+    },
+    {
+      "question": "Si \\(\\lim_{x\\to a} f(x) = L\\) y \\(\\lim_{x\\to a} g(x) = M\\) con \\(M\\neq0\\), ¿cuál es \\(\\lim_{x\\to a} \\dfrac{f(x)}{g(x)}\\)?",
+      "options": [
+        "\\(\\dfrac{L}{M}\\)",
+        "\\(L \\cdot M\\)",
+        "\\(L - M\\)",
+        "No se puede determinar"
+      ],
+      "answerIndex": 0,
+      "explanation": "La ley del cociente de límites establece que el límite del cociente es el cociente de los límites, siempre que el límite del denominador no sea cero.",
+      "difficulty": "facil",
+      "topic": "Límites: Leyes de los Límites"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to 5} (2x^2 - 3x + 4)\\)?",
+      "options": [
+        "\\(29\\)",
+        "\\(35\\)",
+        "\\(39\\)",
+        "\\(41\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Como es un polinomio, se aplica sustitución directa: \\(2(25)-15+4 = 50-15+4=39\\).",
+      "difficulty": "facil",
+      "topic": "Límites: Leyes de los Límites"
+    },
+    {
+      "question": "Para una función polinómica o racional \\(f\\), si \\(a\\) pertenece al dominio de \\(f\\), ¿qué establece la propiedad de sustitución directa?",
+      "options": [
+        "\\(\\lim_{x\\to a} f(x) = f(a)\\)",
+        "\\(\\lim_{x\\to a} f(x) = 0\\) siempre",
+        "\\(\\lim_{x\\to a} f(x)\\) nunca existe",
+        "\\(\\lim_{x\\to a} f(x) = a\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cuando \\(a\\) está en el dominio de una función polinómica o racional, el límite se calcula simplemente evaluando la función en \\(a\\): \\(\\lim_{x\\to a}f(x)=f(a)\\).",
+      "difficulty": "facil",
+      "topic": "Límites: Leyes de los Límites"
+    },
+    {
+      "question": "Cuando la sustitución directa en un límite produce la forma \\(0/0\\), ¿qué se debe hacer?",
+      "options": [
+        "Concluir de inmediato que el límite es \\(0\\)",
+        "Concluir de inmediato que el límite no existe",
+        "Usar técnicas algebraicas (factorización, racionalización) antes de evaluar de nuevo",
+        "Concluir que el límite es \\(1\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "\\(0/0\\) es una forma indeterminada: no da información directa sobre el valor del límite. Hay que simplificar algebraicamente (factorizar, racionalizar) para eliminar la indeterminación.",
+      "difficulty": "medio",
+      "topic": "Límites: Leyes de los Límites"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to 3} \\dfrac{x^2-9}{x-3}\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(3\\)",
+        "\\(6\\)",
+        "No existe"
+      ],
+      "answerIndex": 2,
+      "explanation": "Se factoriza \\(x^2-9=(x-3)(x+3)\\); como \\(x\\neq3\\) se cancela: \\(\\lim_{x\\to3}(x+3)=6\\).",
+      "difficulty": "facil",
+      "topic": "Límites: Formas Indeterminadas 0/0"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to 2} \\dfrac{x^2-4}{x-2}\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(2\\)",
+        "\\(4\\)",
+        "No existe"
+      ],
+      "answerIndex": 2,
+      "explanation": "Factorizando \\(x^2-4=(x-2)(x+2)\\) y cancelando \\(x-2\\) (válido porque \\(x\\neq2\\)): \\(\\lim_{x\\to2}(x+2)=4\\).",
+      "difficulty": "facil",
+      "topic": "Límites: Formas Indeterminadas 0/0"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to -2} \\dfrac{x^2-4}{x+2}\\)?",
+      "options": [
+        "\\(-4\\)",
+        "\\(4\\)",
+        "\\(0\\)",
+        "No existe"
+      ],
+      "answerIndex": 0,
+      "explanation": "Factorizando \\(x^2-4=(x-2)(x+2)\\) y cancelando \\(x+2\\): \\(\\lim_{x\\to-2}(x-2)=-2-2=-4\\).",
+      "difficulty": "medio",
+      "topic": "Límites: Formas Indeterminadas 0/0"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to 1} \\dfrac{x^2+x-2}{x-1}\\)?",
+      "options": [
+        "\\(1\\)",
+        "\\(2\\)",
+        "\\(3\\)",
+        "\\(-3\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Factorizando \\(x^2+x-2=(x-1)(x+2)\\) y cancelando: \\(\\lim_{x\\to1}(x+2)=3\\).",
+      "difficulty": "medio",
+      "topic": "Límites: Formas Indeterminadas 0/0"
+    },
+    {
+      "question": "Al simplificar \\(\\dfrac{x^2-4}{x-2}\\) a \\(x+2\\) para calcular un límite cuando \\(x\\to2\\), ¿por qué es válido cancelar el factor \\((x-2)\\)?",
+      "options": [
+        "Porque \\(x-2\\) nunca es cero en el dominio original",
+        "Porque en el proceso del límite, \\(x\\) se acerca a \\(2\\) pero **nunca es igual** a \\(2\\)",
+        "Porque los límites siempre permiten simplificar libremente",
+        "Porque \\(x^2-4\\) es un polinomio"
+      ],
+      "answerIndex": 1,
+      "explanation": "La definición de límite excluye explícitamente \\(x=a\\); como \\(x\\neq2\\) durante todo el proceso, dividir entre \\((x-2)\\) es una operación algebraica válida.",
+      "difficulty": "medio",
+      "topic": "Límites: Formas Indeterminadas 0/0"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to 0} \\dfrac{\\sqrt{x+4}-2}{x}\\)?",
+      "options": [
+        "\\(\\dfrac{1}{2}\\)",
+        "\\(\\dfrac{1}{4}\\)",
+        "\\(2\\)",
+        "\\(4\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Multiplicando por el conjugado \\(\\sqrt{x+4}+2\\): el numerador se convierte en \\((x+4)-4=x\\), que se cancela con el denominador, dejando \\(\\lim_{x\\to0}\\dfrac{1}{\\sqrt{x+4}+2}=\\dfrac{1}{2+2}=\\dfrac14\\).",
+      "difficulty": "dificil",
+      "topic": "Límites: Formas Indeterminadas 0/0"
+    },
+    {
+      "question": "Para calcular \\(\\lim_{t\\to 0} \\dfrac{\\sqrt{t^2+9}-3}{t^2}\\), ¿cuál es la primera técnica algebraica que se debe aplicar?",
+      "options": [
+        "Factorizar el numerador directamente",
+        "Multiplicar numerador y denominador por el conjugado \\(\\sqrt{t^2+9}+3\\)",
+        "Dividir entre la mayor potencia de \\(t\\)",
+        "Aplicar la regla de L'Hôpital"
+      ],
+      "answerIndex": 1,
+      "explanation": "Como hay una raíz cuadrada restando un número, se racionaliza multiplicando por el conjugado; esto convierte la resta de raíces en una diferencia de cuadrados \\((t^2+9)-9=t^2\\), que se cancela.",
+      "difficulty": "medio",
+      "topic": "Límites: Formas Indeterminadas 0/0"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{t\\to 0} \\dfrac{\\sqrt{t^2+9}-3}{t^2}\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(\\dfrac{1}{3}\\)",
+        "\\(\\dfrac{1}{6}\\)",
+        "\\(3\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Racionalizando: \\(\\dfrac{(t^2+9)-9}{t^2(\\sqrt{t^2+9}+3)} = \\dfrac{1}{\\sqrt{t^2+9}+3} \\to \\dfrac{1}{3+3}=\\dfrac16\\).",
+      "difficulty": "dificil",
+      "topic": "Límites: Formas Indeterminadas 0/0"
+    },
+    {
+      "question": "El Teorema de la Compresión (o del Sándwich) permite concluir \\(\\lim_{x\\to a} g(x) = L\\) cuando...",
+      "options": [
+        "\\(g(x)\\) es un polinomio",
+        "\\(f(x) \\leq g(x) \\leq h(x)\\) cerca de \\(a\\) y \\(\\lim_{x\\to a}f(x)=\\lim_{x\\to a}h(x)=L\\)",
+        "\\(g(x)\\) está acotada por encima únicamente",
+        "\\(g\\) es continua en todo \\(\\mathbb{R}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Si \\(g\\) queda \"atrapada\" entre dos funciones que comparten el mismo límite \\(L\\) en \\(a\\), entonces \\(g\\) también tiende a \\(L\\).",
+      "difficulty": "medio",
+      "topic": "Límites: Teorema de la Compresión"
+    },
+    {
+      "question": "Para demostrar \\(\\lim_{x\\to 0} x^2\\sin(1/x) = 0\\), ¿por qué **no** se puede usar directamente la Ley del Producto de límites (\\(\\lim[f\\cdot g] = \\lim f \\cdot \\lim g\\))?",
+      "options": [
+        "Porque \\(x^2\\) no tiene límite en \\(0\\)",
+        "Porque \\(\\lim_{x\\to0}\\sin(1/x)\\) no existe (oscila entre \\(-1\\) y \\(1\\))",
+        "Porque la ley del producto no existe",
+        "Porque \\(\\sin(1/x)\\) no está acotada"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\sin(1/x)\\) oscila infinitamente entre \\(-1\\) y \\(1\\) cuando \\(x\\to0\\) y no se estabiliza en ningún valor, así que su límite no existe; por eso no se puede separar el producto en dos límites.",
+      "difficulty": "dificil",
+      "topic": "Límites: Teorema de la Compresión"
+    },
+    {
+      "question": "Para probar \\(\\lim_{x\\to0} x^2\\sin(1/x)=0\\) con el teorema de la compresión, se parte de \\(-1\\leq\\sin(1/x)\\leq1\\) y se multiplica por \\(x^2\\). ¿Qué desigualdad resulta?",
+      "options": [
+        "\\(-x^2 \\leq x^2\\sin(1/x) \\leq x^2\\)",
+        "\\(-1 \\leq x^2\\sin(1/x) \\leq 1\\)",
+        "\\(-x^4 \\leq x^2\\sin(1/x) \\leq x^4\\)",
+        "\\(0 \\leq x^2\\sin(1/x) \\leq x^2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Como \\(x^2\\geq0\\), multiplicar la desigualdad por \\(x^2\\) no invierte los signos: \\(-x^2 \\leq x^2\\sin(1/x) \\leq x^2\\). Ambas cotas tienden a \\(0\\), así que por compresión el límite también es \\(0\\).",
+      "difficulty": "dificil",
+      "topic": "Límites: Teorema de la Compresión"
+    },
+    {
+      "question": "¿Cuál es el límite \\(\\lim_{x\\to0} \\sin(\\pi/x)\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\pi\\)",
+        "No existe"
+      ],
+      "answerIndex": 3,
+      "explanation": "A medida que \\(x\\to0\\), el argumento \\(\\pi/x\\) oscila cada vez más rápido, y \\(\\sin(\\pi/x)\\) toma repetidamente todos los valores entre \\(-1\\) y \\(1\\) sin estabilizarse; el límite no existe.",
+      "difficulty": "medio",
+      "topic": "Límites: Teorema de la Compresión"
+    },
+    {
+      "question": "¿Cuáles son las tres condiciones que deben cumplirse para que \\(f\\) sea continua en \\(x=a\\)?",
+      "options": [
+        "\\(f(a)\\) definida; \\(\\lim_{x\\to a}f(x)\\) existe; \\(\\lim_{x\\to a}f(x)=f(a)\\)",
+        "Solo que \\(f(a)\\) esté definida",
+        "Solo que el límite exista",
+        "\\(f'(a)\\) existe"
+      ],
+      "answerIndex": 0,
+      "explanation": "Continuidad exige simultáneamente: que \\(f(a)\\) esté definida, que el límite exista, y que ese límite coincida con \\(f(a)\\).",
+      "difficulty": "facil",
+      "topic": "Límites: Continuidad"
+    },
+    {
+      "question": "La función \\(f(x) = \\dfrac{x^2-x-2}{x-2}\\) no está definida en \\(x=2\\), pero \\(\\lim_{x\\to2}f(x)=3\\) sí existe. ¿Qué tipo de discontinuidad tiene \\(f\\) en \\(x=2\\)?",
+      "options": [
+        "Discontinuidad de salto",
+        "Discontinuidad infinita",
+        "Discontinuidad removible (evitable)",
+        "No tiene discontinuidad"
+      ],
+      "answerIndex": 2,
+      "explanation": "Como el límite existe pero la función no está definida en ese punto (falla solo la primera condición de continuidad), es una discontinuidad removible: basta \"rellenar\" el hueco definiendo \\(f(2)=3\\).",
+      "difficulty": "medio",
+      "topic": "Límites: Continuidad"
+    },
+    {
+      "question": "¿Qué significa que \\(f\\) sea continua por la derecha en \\(a\\)?",
+      "options": [
+        "\\(\\lim_{x\\to a^-} f(x) = f(a)\\)",
+        "\\(\\lim_{x\\to a^+} f(x) = f(a)\\)",
+        "\\(f(a)=0\\)",
+        "\\(f\\) es continua en todo \\(\\mathbb{R}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Continuidad por la derecha exige que el límite lateral derecho coincida con el valor de la función en \\(a\\).",
+      "difficulty": "facil",
+      "topic": "Límites: Continuidad"
+    },
+    {
+      "question": "Para que \\(f\\) sea continua en el intervalo cerrado \\([s,b]\\), además de ser continua en todo punto de \\((s,b)\\), ¿qué más se requiere?",
+      "options": [
+        "Nada más, con eso basta",
+        "Ser continua por la derecha en \\(s\\) y por la izquierda en \\(b\\)",
+        "Ser continua por la izquierda en \\(s\\) y por la derecha en \\(b\\)",
+        "Que \\(f(s)=f(b)\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "En los extremos de un intervalo cerrado solo se puede evaluar el límite \"desde adentro\": por la derecha en el extremo izquierdo \\(s\\) y por la izquierda en el extremo derecho \\(b\\).",
+      "difficulty": "medio",
+      "topic": "Límites: Continuidad"
+    },
+    {
+      "question": "Si \\(f\\) es continua en \\(b\\) y \\(\\lim_{x\\to a} g(x) = b\\), ¿cuál es \\(\\lim_{x\\to a} f(g(x))\\)?",
+      "options": [
+        "\\(f(b)\\)",
+        "\\(g(b)\\)",
+        "\\(a\\)",
+        "No se puede determinar"
+      ],
+      "answerIndex": 0,
+      "explanation": "Por el teorema de composición con funciones continuas, \\(\\lim_{x\\to a}f(g(x)) = f\\left(\\lim_{x\\to a}g(x)\\right) = f(b)\\).",
+      "difficulty": "medio",
+      "topic": "Límites: Continuidad"
+    },
+    {
+      "question": "El Teorema del Valor Intermedio (TVI) exige que \\(f\\) sea continua en \\([a,b]\\). Si \\(N\\) está entre \\(f(a)\\) y \\(f(b)\\), ¿qué garantiza el teorema?",
+      "options": [
+        "Que \\(f(a)=f(b)\\)",
+        "Que existe al menos un \\(c \\in (a,b)\\) con \\(f(c)=N\\)",
+        "Que \\(f\\) es derivable en \\([a,b]\\)",
+        "Que \\(N\\) es el máximo de \\(f\\) en \\([a,b]\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El TVI garantiza que una función continua toma todos los valores intermedios entre \\(f(a)\\) y \\(f(b)\\) en algún punto del intervalo abierto \\((a,b)\\).",
+      "difficulty": "facil",
+      "topic": "Límites: Teorema del Valor Intermedio"
+    },
+    {
+      "question": "Para \\(f(x) = x^3-x-1\\), se tiene \\(f(1)=-1\\) y \\(f(2)=5\\). ¿Qué permite concluir el TVI sobre esta función en \\([1,2]\\)?",
+      "options": [
+        "Que \\(f\\) no tiene raíces en \\([1,2]\\)",
+        "Que existe al menos una raíz real de \\(f\\) en el intervalo \\((1,2)\\)",
+        "Que \\(f\\) es creciente en todo \\(\\mathbb{R}\\)",
+        "Que \\(f(1{.}5)=0\\) exactamente"
+      ],
+      "answerIndex": 1,
+      "explanation": "Como \\(f(1)=-1<0\\) y \\(f(2)=5>0\\), el valor \\(N=0\\) está entre \\(f(1)\\) y \\(f(2)\\); por el TVI, existe \\(c\\in(1,2)\\) con \\(f(c)=0\\), es decir, una raíz de \\(f\\) en ese intervalo.",
+      "difficulty": "medio",
+      "topic": "Límites: Teorema del Valor Intermedio"
+    },
+    {
+      "question": "Para aplicar el TVI y demostrar que una ecuación \\(f(x)=0\\) tiene una raíz en \\([a,b]\\), ¿qué condición sobre los signos de \\(f(a)\\) y \\(f(b)\\) es la clave a verificar?",
+      "options": [
+        "Que \\(f(a)\\) y \\(f(b)\\) tengan el mismo signo",
+        "Que \\(f(a)\\) y \\(f(b)\\) tengan signos opuestos (uno positivo y otro negativo)",
+        "Que \\(f(a)=f(b)\\)",
+        "Que ambos sean positivos"
+      ],
+      "answerIndex": 1,
+      "explanation": "Si \\(f(a)\\) y \\(f(b)\\) tienen signos opuestos, entonces \\(N=0\\) queda entre ambos, y el TVI garantiza una raíz en el intervalo abierto.",
+      "difficulty": "medio",
+      "topic": "Límites: Teorema del Valor Intermedio"
+    },
+    {
+      "question": "Para calcular \\(\\lim_{x\\to\\infty} \\dfrac{3x^2-x-2}{5x^2+4x+1}\\), ¿cuál es la técnica recomendada?",
+      "options": [
+        "Sustituir \\(x=\\infty\\) directamente en la expresión",
+        "Dividir numerador y denominador entre la mayor potencia de \\(x\\) que aparece",
+        "Factorizar y cancelar como en un límite ordinario",
+        "Racionalizar multiplicando por el conjugado"
+      ],
+      "answerIndex": 1,
+      "explanation": "La técnica maestra para límites al infinito de funciones racionales es dividir numerador y denominador entre la mayor potencia de \\(x\\) presente en la expresión.",
+      "difficulty": "facil",
+      "topic": "Límites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to\\infty} \\dfrac{3x^2-x-2}{5x^2+4x+1}\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(\\dfrac{3}{5}\\)",
+        "\\(\\infty\\)",
+        "\\(1\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dividiendo entre \\(x^2\\): los términos con \\(x\\) en el denominador tienden a \\(0\\), quedando \\(\\dfrac{3-0-0}{5+0+0}=\\dfrac35\\).",
+      "difficulty": "medio",
+      "topic": "Límites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "Cuando el grado del numerador es **menor** que el grado del denominador en una función racional, ¿cuál es \\(\\lim_{x\\to\\infty} f(x)\\)?",
+      "options": [
+        "\\(0\\)",
+        "El cociente de los coeficientes principales",
+        "\\(\\infty\\)",
+        "No existe"
+      ],
+      "answerIndex": 0,
+      "explanation": "Si el denominador crece más rápido que el numerador, la fracción se aplasta hacia cero.",
+      "difficulty": "facil",
+      "topic": "Límites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "Cuando los grados del numerador y del denominador de una función racional son **iguales**, ¿cómo se calcula \\(\\lim_{x\\to\\infty} f(x)\\)?",
+      "options": [
+        "Es siempre \\(0\\)",
+        "Es el cociente de los coeficientes de las potencias principales",
+        "Es siempre \\(\\infty\\)",
+        "No se puede calcular"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cuando los grados coinciden, tras dividir entre la mayor potencia, el límite es el cociente de los coeficientes que acompañan a esas potencias iguales.",
+      "difficulty": "medio",
+      "topic": "Límites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to\\infty} \\dfrac{x^2+x}{3-x}\\)?",
+      "options": [
+        "\\(-1\\)",
+        "\\(0\\)",
+        "\\(-\\infty\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "El grado del numerador (2) es mayor que el del denominador (1); dividiendo entre \\(x\\) se obtiene \\(\\dfrac{x+1}{3/x-1} \\to -\\infty\\) (numerador crece, denominador tiende a \\(-1\\)).",
+      "difficulty": "dificil",
+      "topic": "Límites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to\\infty} \\dfrac{5x+2}{x^2-1}\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(5\\)",
+        "\\(\\infty\\)",
+        "\\(-1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "El grado del numerador (1) es menor que el del denominador (2); el límite es \\(0\\).",
+      "difficulty": "facil",
+      "topic": "Límites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "Al reescribir \\(x\\) dentro de una raíz cuadrada como \\(\\sqrt{x^2}\\), ¿cuál es la identidad correcta que hay que usar?",
+      "options": [
+        "\\(\\sqrt{x^2} = x\\) siempre",
+        "\\(\\sqrt{x^2} = |x|\\), que es \\(x\\) si \\(x\\geq0\\) y \\(-x\\) si \\(x<0\\)",
+        "\\(\\sqrt{x^2} = x^2\\)",
+        "\\(\\sqrt{x^2} = -x\\) siempre"
+      ],
+      "answerIndex": 1,
+      "explanation": "La identidad correcta es \\(\\sqrt{x^2}=|x|\\); ignorar el valor absoluto es un error clásico que cambia el signo de la respuesta cuando \\(x\\to-\\infty\\).",
+      "difficulty": "medio",
+      "topic": "Límites al Infinito: Radicales e Infinito Menos Infinito"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to+\\infty} \\dfrac{\\sqrt{9x^2+1}}{4x-2}\\)?",
+      "options": [
+        "\\(\\dfrac{3}{4}\\)",
+        "\\(-\\dfrac{3}{4}\\)",
+        "\\(\\dfrac{9}{4}\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Como \\(x\\to+\\infty\\), \\(x\\) es positivo, así que \\(\\sqrt{9x^2+1}=x\\sqrt{9+1/x^2}\\) (sin cambio de signo); dividiendo entre \\(x\\): \\(\\dfrac{\\sqrt{9+1/x^2}}{4-2/x} \\to \\dfrac{3}{4}\\).",
+      "difficulty": "dificil",
+      "topic": "Límites al Infinito: Radicales e Infinito Menos Infinito"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to-\\infty} \\dfrac{\\sqrt{9x^2+1}}{4x-2}\\)? (misma función que el problema anterior, pero \\(x\\to-\\infty\\))",
+      "options": [
+        "\\(\\dfrac{3}{4}\\)",
+        "\\(-\\dfrac{3}{4}\\)",
+        "\\(\\dfrac{9}{4}\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cuando \\(x\\to-\\infty\\), \\(x\\) es negativo, así que al sacar \\(x\\) de la raíz aparece un signo menos: \\(\\sqrt{9x^2+1}=-x\\sqrt{9+1/x^2}\\), y el resultado se vuelve \\(-3/4\\) (misma función, dos asíntotas horizontales distintas).",
+      "difficulty": "dificil",
+      "topic": "Límites al Infinito: Radicales e Infinito Menos Infinito"
+    },
+    {
+      "question": "¿Por qué es incorrecto escribir \\(\\lim_{x\\to\\infty}(x^2-x) = \\lim_{x\\to\\infty}x^2 - \\lim_{x\\to\\infty}x = \\infty - \\infty\\)?",
+      "options": [
+        "No es incorrecto, ese es el procedimiento correcto",
+        "Porque las leyes de los límites no aplican a límites infinitos: \\(\\infty\\) no es un número y \\(\\infty-\\infty\\) no está definido",
+        "Porque \\(x^2\\) no tiene límite",
+        "Porque hay que usar la regla de L'Hôpital primero"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\infty\\) describe un comportamiento, no un número; las leyes algebraicas de límites (que exigen límites finitos) no se pueden aplicar directamente a expresiones como \\(\\infty-\\infty\\). Hay que factorizar primero.",
+      "difficulty": "dificil",
+      "topic": "Límites al Infinito: Radicales e Infinito Menos Infinito"
+    },
+    {
+      "question": "¿Cuál es la forma correcta de calcular \\(\\lim_{x\\to\\infty}(x^2-x)\\)?",
+      "options": [
+        "Escribir \\(\\infty - \\infty = 0\\)",
+        "Factorizar: \\(\\lim_{x\\to\\infty} x(x-1) = \\infty\\)",
+        "Es indeterminado y no se puede calcular",
+        "Dividir entre \\(x^2\\) y obtener \\(0\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Factorizando \\(x^2-x=x(x-1)\\), ambos factores tienden a \\(\\infty\\), así que el producto también tiende a \\(\\infty\\); ya no hay indeterminación.",
+      "difficulty": "medio",
+      "topic": "Límites al Infinito: Radicales e Infinito Menos Infinito"
+    },
+    {
+      "question": "Para calcular \\(\\lim_{x\\to\\infty} \\left(\\sqrt{x^2+1}-x\\right)\\) (forma \\(\\infty-\\infty\\)), ¿qué técnica se debe usar?",
+      "options": [
+        "Dividir entre \\(x^2\\) directamente",
+        "Multiplicar y dividir por el conjugado \\(\\sqrt{x^2+1}+x\\)",
+        "Aplicar el teorema de la compresión",
+        "Sustituir \\(x=\\infty\\) directamente"
+      ],
+      "answerIndex": 1,
+      "explanation": "Al ser una resta de raíz menos polinomio (forma \\(\\infty-\\infty\\)), se racionaliza con el conjugado para convertirla en un cociente donde sí se puede aplicar la técnica de dividir entre la mayor potencia.",
+      "difficulty": "medio",
+      "topic": "Límites al Infinito: Radicales e Infinito Menos Infinito"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to\\infty} \\left(\\sqrt{x^2+1}-x\\right)\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\infty\\)",
+        "\\(-\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Racionalizando: \\(\\dfrac{(x^2+1)-x^2}{\\sqrt{x^2+1}+x} = \\dfrac{1}{\\sqrt{x^2+1}+x}\\), cuyo denominador crece sin cota, así que el límite es \\(0\\).",
+      "difficulty": "dificil",
+      "topic": "Límites al Infinito: Radicales e Infinito Menos Infinito"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to\\infty} e^x\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\infty\\)",
+        "No existe"
+      ],
+      "answerIndex": 2,
+      "explanation": "La función exponencial \\(e^x\\) crece sin cota cuando \\(x\\to\\infty\\).",
+      "difficulty": "facil",
+      "topic": "Límites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to-\\infty} e^x\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(-\\infty\\)",
+        "\\(1\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "A medida que \\(x\\to-\\infty\\), \\(e^x\\) se aproxima a \\(0\\) (por valores positivos) sin llegar nunca a ser negativa.",
+      "difficulty": "facil",
+      "topic": "Límites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "Para calcular \\(\\lim_{x\\to-\\infty} e^{x^3}\\), se sustituye \\(u=x^3\\). ¿Hacia dónde tiende \\(u\\) cuando \\(x\\to-\\infty\\), y cuál es el límite final?",
+      "options": [
+        "\\(u\\to+\\infty\\), límite \\(=\\infty\\)",
+        "\\(u\\to-\\infty\\), límite \\(=0\\)",
+        "\\(u\\to0\\), límite \\(=1\\)",
+        "\\(u\\to-\\infty\\), límite \\(=-\\infty\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Como \\(x\\to-\\infty\\), \\(x^3\\to-\\infty\\) también (potencia impar conserva el signo); entonces \\(e^{x^3}=e^u\\) con \\(u\\to-\\infty\\), y \\(\\lim_{u\\to-\\infty}e^u=0\\).",
+      "difficulty": "medio",
+      "topic": "Límites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "Cuando dos funciones exponenciales de distinta base compiten en una fracción, como \\(\\lim_{x\\to\\infty}\\dfrac{2^x}{2^x+3^x}\\), ¿cuál es la estrategia recomendada?",
+      "options": [
+        "Dividir entre la exponencial de base menor",
+        "Dividir numerador y denominador entre la exponencial de base **mayor**",
+        "Aplicar directamente sustitución \\(x=\\infty\\)",
+        "Tomar logaritmo natural en ambos lados"
+      ],
+      "answerIndex": 1,
+      "explanation": "Se divide entre la base mayor (aquí \\(3^x\\)) porque esa es la que domina; las razones de bases menores entre la base mayor tienden a cero.",
+      "difficulty": "medio",
+      "topic": "Límites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to\\infty}\\dfrac{2^x}{2^x+3^x}\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\dfrac{1}{2}\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dividiendo entre \\(3^x\\): \\(\\dfrac{(2/3)^x}{(2/3)^x+1} \\to \\dfrac{0}{0+1}=0\\), ya que \\((2/3)^x\\to0\\) porque la base es menor que \\(1\\).",
+      "difficulty": "dificil",
+      "topic": "Límites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to\\infty} [\\ln(2x) - \\ln(x)]\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(\\ln 2\\)",
+        "\\(\\infty\\)",
+        "No existe"
+      ],
+      "answerIndex": 1,
+      "explanation": "Usando la propiedad del logaritmo del cociente: \\(\\ln(2x)-\\ln(x) = \\ln(2x/x) = \\ln(2)\\), una expresión constante, así que el límite es simplemente \\(\\ln 2\\).",
+      "difficulty": "medio",
+      "topic": "Límites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "¿Cuál es el valor del límite fundamental \\(\\lim_{\\theta\\to0} \\dfrac{\\sin\\theta}{\\theta}\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\theta\\)",
+        "No existe"
+      ],
+      "answerIndex": 1,
+      "explanation": "Este es uno de los dos límites trigonométricos fundamentales que se deben memorizar; su valor es exactamente \\(1\\) (válido solo si \\(\\theta\\) está en radianes).",
+      "difficulty": "facil",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "¿Cuál es el valor del límite fundamental \\(\\lim_{\\theta\\to0} \\dfrac{1-\\cos\\theta}{\\theta}\\)?",
+      "options": [
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(\\dfrac{1}{2}\\)",
+        "\\(-1\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El segundo límite trigonométrico fundamental tiene valor \\(0\\).",
+      "difficulty": "facil",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to0} \\dfrac{\\sin(5x)}{x}\\)?",
+      "options": [
+        "\\(1\\)",
+        "\\(5\\)",
+        "\\(\\dfrac{1}{5}\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Se reescribe como \\(5\\cdot\\dfrac{\\sin(5x)}{5x}\\); cuando \\(x\\to0\\) también \\(5x\\to0\\), así que el cociente tiende a \\(1\\), dejando el límite total en \\(5\\).",
+      "difficulty": "medio",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to0} \\dfrac{\\sin(3x)}{\\sin(7x)}\\)?",
+      "options": [
+        "\\(1\\)",
+        "\\(\\dfrac{3}{7}\\)",
+        "\\(\\dfrac{7}{3}\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Multiplicando y dividiendo para fabricar las estructuras \\(\\sin(3x)/(3x)\\) y \\(\\sin(7x)/(7x)\\) (ambas \\(\\to1\\)): queda \\(\\dfrac{3x}{7x}=\\dfrac37\\).",
+      "difficulty": "medio",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "Para calcular \\(\\lim_{x\\to0} \\dfrac{\\tan x}{x}\\), ¿cuál es el primer paso recomendado?",
+      "options": [
+        "Aplicar directamente el límite fundamental del seno",
+        "Escribir \\(\\tan x = \\dfrac{\\sin x}{\\cos x}\\) y separar en dos factores",
+        "Racionalizar con el conjugado",
+        "Sustituir \\(x=0\\) directamente"
+      ],
+      "answerIndex": 1,
+      "explanation": "La tangente siempre se descompone primero en seno sobre coseno; luego \\(\\dfrac{\\tan x}{x} = \\dfrac{\\sin x}{x}\\cdot\\dfrac{1}{\\cos x}\\), y cada factor tiene límite conocido.",
+      "difficulty": "medio",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to0} \\dfrac{\\tan x}{x}\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\infty\\)",
+        "No existe"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\dfrac{\\tan x}{x}=\\dfrac{\\sin x}{x}\\cdot\\dfrac{1}{\\cos x} \\to 1\\cdot\\dfrac{1}{1}=1\\).",
+      "difficulty": "facil",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to0} \\dfrac{1-\\cos(4x)}{x^2}\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(8\\)",
+        "\\(4\\)",
+        "\\(16\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Usando la consecuencia \\(\\lim_{\\theta\\to0}\\dfrac{1-\\cos\\theta}{\\theta^2}=\\dfrac12\\) con \\(\\theta=4x\\): se multiplica y divide por \\(16\\) para formar \\(\\dfrac{1-\\cos(4x)}{(4x)^2}\\to\\frac12\\), y el límite total es \\(16\\cdot\\frac12=8\\).",
+      "difficulty": "dificil",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "Para calcular un límite trigonométrico en un punto distinto de cero, como \\(\\lim_{x\\to\\pi} \\dfrac{\\sin x}{x-\\pi}\\), ¿qué técnica se recomienda?",
+      "options": [
+        "Aplicar directamente el límite fundamental sin modificaciones",
+        "Un cambio de variable \\(u=x-\\pi\\) que traslade el problema al origen",
+        "Racionalizar con el conjugado",
+        "Dividir entre la mayor potencia de \\(x\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Los límites trigonométricos fundamentales solo aplican cuando el ángulo tiende a cero; para otros puntos se usa un cambio de variable que traslade el límite al origen.",
+      "difficulty": "medio",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "Usando el cambio de variable \\(u=x-\\pi\\) (de modo que \\(x=u+\\pi\\) y \\(\\sin x = \\sin(u+\\pi) = -\\sin u\\)), ¿cuál es el valor de \\(\\lim_{x\\to\\pi} \\dfrac{\\sin x}{x-\\pi}\\)?",
+      "options": [
+        "\\(1\\)",
+        "\\(-1\\)",
+        "\\(0\\)",
+        "\\(\\pi\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\lim_{x\\to\\pi}\\dfrac{\\sin x}{x-\\pi} = \\lim_{u\\to0}\\dfrac{-\\sin u}{u} = -1\\).",
+      "difficulty": "dificil",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to0} x\\cot(x)\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\infty\\)",
+        "No existe"
+      ],
+      "answerIndex": 1,
+      "explanation": "Se escribe \\(x\\cot x = x\\cdot\\dfrac{\\cos x}{\\sin x} = \\dfrac{x}{\\sin x}\\cdot\\cos x \\to 1\\cdot1=1\\).",
+      "difficulty": "medio",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "Para \\(\\lim_{x\\to0} \\dfrac{\\sin x}{\\sqrt{x+1}-1}\\), el denominador tiene una raíz. ¿Qué técnica combinada se necesita?",
+      "options": [
+        "Solo el límite trigonométrico fundamental",
+        "Racionalizar el denominador con el conjugado, y luego usar el límite trigonométrico fundamental",
+        "Solo factorización de polinomios",
+        "El teorema de la compresión"
+      ],
+      "answerIndex": 1,
+      "explanation": "Se multiplica por el conjugado \\(\\sqrt{x+1}+1\\) para eliminar la raíz del denominador, y luego se aplica el límite fundamental \\(\\sin x/x \\to 1\\) al término que queda.",
+      "difficulty": "dificil",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to0} \\dfrac{\\sin x}{\\sqrt{x+1}-1}\\)?",
+      "options": [
+        "\\(1\\)",
+        "\\(2\\)",
+        "\\(0\\)",
+        "\\(\\dfrac{1}{2}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Racionalizando: \\(\\dfrac{\\sin x(\\sqrt{x+1}+1)}{(x+1)-1} = \\dfrac{\\sin x}{x}(\\sqrt{x+1}+1) \\to 1\\cdot(1+1)=2\\).",
+      "difficulty": "dificil",
+      "topic": "Límites Trigonométricos"
+    },
+    {
+      "question": "¿Cuál es la definición de la derivada de \\(f\\) como límite?",
+      "options": [
+        "\\(f'(x) = \\lim_{h\\to0} \\dfrac{f(x+h)-f(x)}{h}\\)",
+        "\\(f'(x) = \\lim_{h\\to0} \\dfrac{f(x)-f(x+h)}{h}\\)",
+        "\\(f'(x) = \\lim_{h\\to\\infty} \\dfrac{f(x+h)-f(x)}{h}\\)",
+        "\\(f'(x) = \\dfrac{f(x+h)-f(x)}{h}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "La derivada se define como el límite, cuando \\(h\\to0\\), del cociente incremental \\(\\dfrac{f(x+h)-f(x)}{h}\\).",
+      "difficulty": "facil",
+      "topic": "Derivadas: Definición y Notación"
+    },
+    {
+      "question": "Geométricamente, ¿qué representa \\(f'(a)\\)?",
+      "options": [
+        "El valor de \\(f\\) en \\(a\\)",
+        "La pendiente de la recta tangente a la gráfica de \\(f\\) en el punto \\((a,f(a))\\)",
+        "El área bajo la curva hasta \\(a\\)",
+        "El punto máximo de la función"
+      ],
+      "answerIndex": 1,
+      "explanation": "La derivada en un punto es la pendiente de la recta tangente a la curva en ese punto, obtenida como límite de las pendientes de rectas secantes.",
+      "difficulty": "facil",
+      "topic": "Derivadas: Definición y Notación"
+    },
+    {
+      "question": "Usando la definición por límite, ¿cuál es la derivada de \\(f(x) = x^2\\)?",
+      "options": [
+        "\\(f'(x)=x\\)",
+        "\\(f'(x)=2x\\)",
+        "\\(f'(x)=x^2\\)",
+        "\\(f'(x)=2\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\dfrac{(x+h)^2-x^2}{h} = \\dfrac{2xh+h^2}{h} = 2x+h \\to 2x\\) cuando \\(h\\to0\\).",
+      "difficulty": "facil",
+      "topic": "Derivadas: Definición y Notación"
+    },
+    {
+      "question": "Usando la definición por límite, ¿cuál es la derivada de \\(f(x) = \\dfrac{1}{x}\\)?",
+      "options": [
+        "\\(f'(x)=\\dfrac{1}{x^2}\\)",
+        "\\(f'(x)=-\\dfrac{1}{x^2}\\)",
+        "\\(f'(x)=-\\dfrac{1}{x}\\)",
+        "\\(f'(x)=0\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\dfrac{1/(x+h)-1/x}{h} = \\dfrac{-h}{hx(x+h)} = \\dfrac{-1}{x(x+h)} \\to -\\dfrac{1}{x^2}\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Definición y Notación"
+    },
+    {
+      "question": "¿Cuál es el teorema que relaciona derivabilidad y continuidad?",
+      "options": [
+        "Si \\(f\\) es continua en \\(a\\), entonces es derivable en \\(a\\)",
+        "Si \\(f\\) es derivable en \\(a\\), entonces es continua en \\(a\\)",
+        "Derivabilidad y continuidad son conceptos independientes",
+        "Ninguna función continua es derivable"
+      ],
+      "answerIndex": 1,
+      "explanation": "La derivabilidad implica continuidad, pero el recíproco es falso: hay funciones continuas que no son derivables en algún punto (por ejemplo, en un pico o cúspide).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Definición y Notación"
+    },
+    {
+      "question": "La función \\(f(x) = |x|\\) es continua en \\(x=0\\). ¿Es derivable en \\(x=0\\)?",
+      "options": [
+        "Sí, porque toda función continua es derivable",
+        "No, porque los límites laterales del cociente incremental son distintos (\\(1\\) y \\(-1\\))",
+        "Sí, y \\(f'(0)=0\\)",
+        "No se puede determinar"
+      ],
+      "answerIndex": 1,
+      "explanation": "El límite por la derecha del cociente incremental da \\(1\\) y por la izquierda da \\(-1\\); al no coincidir, la derivada no existe en \\(x=0\\) (hay un \"pico\" en la gráfica).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Definición y Notación"
+    },
+    {
+      "question": "¿Cuál es la derivada de una función constante \\(f(x) = c\\)?",
+      "options": [
+        "\\(f'(x) = c\\)",
+        "\\(f'(x) = 1\\)",
+        "\\(f'(x) = 0\\)",
+        "\\(f'(x) = x\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "La razón de cambio de una constante es siempre cero: \\(\\dfrac{d}{dx}[c]=0\\).",
+      "difficulty": "facil",
+      "topic": "Derivadas: Reglas Básicas"
+    },
+    {
+      "question": "Según la regla de la potencia, ¿cuál es \\(\\dfrac{d}{dx}[x^7]\\)?",
+      "options": [
+        "\\(7x^6\\)",
+        "\\(x^6\\)",
+        "\\(7x^7\\)",
+        "\\(6x^7\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "La regla de la potencia establece \\(\\dfrac{d}{dx}[x^n]=nx^{n-1}\\); con \\(n=7\\): \\(7x^{7-1}=7x^6\\).",
+      "difficulty": "facil",
+      "topic": "Derivadas: Reglas Básicas"
+    },
+    {
+      "question": "¿Cuál es la derivada de \\(f(x) = 6x^5 - 4x^3 + 2x - 9\\)?",
+      "options": [
+        "\\(30x^4 - 12x^2 + 2\\)",
+        "\\(30x^4-12x^2-9\\)",
+        "\\(6x^4-4x^2+2\\)",
+        "\\(30x^5-12x^3+2x\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Derivando cada término: \\(\\dfrac{d}{dx}[6x^5]=30x^4\\), \\(\\dfrac{d}{dx}[-4x^3]=-12x^2\\), \\(\\dfrac{d}{dx}[2x]=2\\), y la constante \\(-9\\) se anula.",
+      "difficulty": "facil",
+      "topic": "Derivadas: Reglas Básicas"
+    },
+    {
+      "question": "Antes de derivar \\(g(x) = \\dfrac{5}{x^3}\\) con la regla de la potencia, ¿cómo conviene reescribirla?",
+      "options": [
+        "\\(g(x) = 5x^3\\)",
+        "\\(g(x) = 5x^{-3}\\)",
+        "\\(g(x) = x^{-3}/5\\)",
+        "No se puede reescribir como potencia"
+      ],
+      "answerIndex": 1,
+      "explanation": "Para aplicar la regla de la potencia directamente conviene escribir la fracción como potencia negativa: \\(5/x^3 = 5x^{-3}\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Reglas Básicas"
+    },
+    {
+      "question": "¿Cuál es la derivada de \\(g(x) = \\dfrac{5}{x^3}\\)?",
+      "options": [
+        "\\(-\\dfrac{15}{x^4}\\)",
+        "\\(\\dfrac{15}{x^4}\\)",
+        "\\(-\\dfrac{5}{x^4}\\)",
+        "\\(-\\dfrac{15}{x^2}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Reescribiendo \\(g(x)=5x^{-3}\\): \\(g'(x)=5(-3)x^{-4}=-15x^{-4}=-\\dfrac{15}{x^4}\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Reglas Básicas"
+    },
+    {
+      "question": "¿Cuál es la derivada de \\(y = (3x+1)^2\\) si se expande el binomio antes de derivar?",
+      "options": [
+        "\\(18x+6\\)",
+        "\\(9x+3\\)",
+        "\\(6x+2\\)",
+        "\\(9x^2+3\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Expandiendo \\(y=9x^2+6x+1\\), y derivando: \\(y'=18x+6\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Reglas Básicas"
+    },
+    {
+      "question": "¿Cuál es la derivada de una suma o resta de funciones, \\(\\dfrac{d}{dx}[f(x)\\pm g(x)]\\)?",
+      "options": [
+        "\\(f'(x) \\cdot g'(x)\\)",
+        "\\(f'(x) \\pm g'(x)\\)",
+        "\\(f(x) \\pm g(x)\\)",
+        "No se puede derivar una suma"
+      ],
+      "answerIndex": 1,
+      "explanation": "La regla de la suma y la resta establece que la derivada de una suma (o resta) es la suma (o resta) de las derivadas de cada término.",
+      "difficulty": "facil",
+      "topic": "Derivadas: Reglas Básicas"
+    },
+    {
+      "question": "¿Cuál es la fórmula correcta de la regla del producto para \\([f(x)g(x)]'\\)?",
+      "options": [
+        "\\(f'(x)g'(x)\\)",
+        "\\(f'(x)g(x) + f(x)g'(x)\\)",
+        "\\(f'(x)g(x) - f(x)g'(x)\\)",
+        "\\(\\dfrac{f'(x)}{g'(x)}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La regla del producto es \\([fg]' = f'g + fg'\\); multiplicar simplemente las derivadas (\\(f'g'\\)) es un error común.",
+      "difficulty": "facil",
+      "topic": "Derivadas: Regla del Producto y del Cociente"
+    },
+    {
+      "question": "Si \\(f(x) = (x^2+1)(3x-2)\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(9x^2-4x+3\\)",
+        "\\(6x\\cdot3\\)",
+        "\\(2x\\cdot3\\)",
+        "\\(9x^2+3\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con \\(u=x^2+1,\\ u'=2x\\) y \\(v=3x-2,\\ v'=3\\): \\(f'(x)=u'v+uv' = 2x(3x-2)+(x^2+1)(3) = 6x^2-4x+3x^2+3 = 9x^2-4x+3\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla del Producto y del Cociente"
+    },
+    {
+      "question": "¿Cuál es la fórmula correcta de la regla del cociente para \\(\\left[\\dfrac{f(x)}{g(x)}\\right]'\\)?",
+      "options": [
+        "\\(\\dfrac{f'(x)}{g'(x)}\\)",
+        "\\(\\dfrac{f'(x)g(x)-f(x)g'(x)}{[g(x)]^2}\\)",
+        "\\(\\dfrac{f'(x)g(x)+f(x)g'(x)}{[g(x)]^2}\\)",
+        "\\(\\dfrac{f(x)g'(x)-f'(x)g(x)}{[g(x)]^2}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La regla del cociente es \\(\\left[\\dfrac{f}{g}\\right]' = \\dfrac{f'g-fg'}{g^2}\\): derivada del numerador por el denominador, menos el numerador por la derivada del denominador, todo entre el denominador al cuadrado.",
+      "difficulty": "facil",
+      "topic": "Derivadas: Regla del Producto y del Cociente"
+    },
+    {
+      "question": "¿Cuál de estas afirmaciones sobre la derivada de un cociente es **falsa**?",
+      "options": [
+        "\\(\\left[\\dfrac{f}{g}\\right]' = \\dfrac{f'g-fg'}{g^2}\\)",
+        "\\(\\left[\\dfrac{f}{g}\\right]'\\) es igual a \\(\\dfrac{f'(x)}{g'(x)}\\)",
+        "El denominador de la derivada de un cociente se eleva al cuadrado",
+        "El orden de la resta en el numerador importa (no es conmutativa)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dividir simplemente las derivadas (\\(f'/g'\\)) es un error frecuente; la regla del cociente exige la fórmula completa con resta cruzada y denominador al cuadrado.",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla del Producto y del Cociente"
+    },
+    {
+      "question": "Si \\(f(x) = \\dfrac{2x+1}{x-3}\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(\\dfrac{-7}{(x-3)^2}\\)",
+        "\\(\\dfrac{7}{(x-3)^2}\\)",
+        "\\(\\dfrac{2}{(x-3)^2}\\)",
+        "\\(\\dfrac{-5}{(x-3)^2}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con \\(u=2x+1,u'=2\\) y \\(v=x-3,v'=1\\): \\(f'(x)=\\dfrac{2(x-3)-(2x+1)(1)}{(x-3)^2} = \\dfrac{2x-6-2x-1}{(x-3)^2}=\\dfrac{-7}{(x-3)^2}\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla del Producto y del Cociente"
+    },
+    {
+      "question": "Si \\(f(x) = \\dfrac{x^2+1}{x-2}\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(\\dfrac{x^2-4x-1}{(x-2)^2}\\)",
+        "\\(\\dfrac{x^2+4x-1}{(x-2)^2}\\)",
+        "\\(\\dfrac{2x}{(x-2)^2}\\)",
+        "\\(\\dfrac{x^2-4x+1}{(x-2)^2}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con \\(u=x^2+1,u'=2x\\) y \\(v=x-2,v'=1\\): \\(f'(x)=\\dfrac{2x(x-2)-(x^2+1)}{(x-2)^2}=\\dfrac{2x^2-4x-x^2-1}{(x-2)^2}=\\dfrac{x^2-4x-1}{(x-2)^2}\\).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Regla del Producto y del Cociente"
+    },
+    {
+      "question": "Un método alternativo para derivar \\(\\dfrac{f(x)}{g(x)}\\) es reescribirlo como \\(f(x)\\cdot[g(x)]^{-1}\\) y usar la regla del producto combinada con la de la cadena. ¿Es un método válido?",
+      "options": [
+        "No, solo la regla del cociente es válida",
+        "Sí, es un método alternativo equivalente que da el mismo resultado",
+        "Solo funciona si \\(g(x)\\) es constante",
+        "Solo funciona para funciones trigonométricas"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ambos métodos son matemáticamente equivalentes y llevan al mismo resultado; reescribir como producto con exponente \\(-1\\) es una alternativa válida a la regla del cociente.",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla del Producto y del Cociente"
+    },
+    {
+      "question": "¿Cuál es la derivada de \\(\\sin x\\)?",
+      "options": [
+        "\\(\\cos x\\)",
+        "\\(-\\cos x\\)",
+        "\\(-\\sin x\\)",
+        "\\(\\sec^2 x\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(\\dfrac{d}{dx}(\\sin x) = \\cos x\\).",
+      "difficulty": "facil",
+      "topic": "Derivadas: Funciones Trigonométricas"
+    },
+    {
+      "question": "¿Cuál es la derivada de \\(\\cos x\\)?",
+      "options": [
+        "\\(\\sin x\\)",
+        "\\(-\\sin x\\)",
+        "\\(-\\cos x\\)",
+        "\\(\\csc^2 x\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\dfrac{d}{dx}(\\cos x) = -\\sin x\\). Olvidar el signo negativo es uno de los errores más comunes del tema.",
+      "difficulty": "facil",
+      "topic": "Derivadas: Funciones Trigonométricas"
+    },
+    {
+      "question": "¿Cuál es la derivada de \\(\\tan x\\)?",
+      "options": [
+        "\\(\\sec x\\)",
+        "\\(\\sec x \\tan x\\)",
+        "\\(\\sec^2 x\\)",
+        "\\(-\\csc^2 x\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "\\(\\dfrac{d}{dx}(\\tan x) = \\sec^2 x\\), obtenida escribiendo \\(\\tan x = \\sin x/\\cos x\\) y aplicando la regla del cociente.",
+      "difficulty": "facil",
+      "topic": "Derivadas: Funciones Trigonométricas"
+    },
+    {
+      "question": "¿Cuál es la derivada de \\(\\sec x\\)?",
+      "options": [
+        "\\(\\sec x \\tan x\\)",
+        "\\(-\\sec x \\tan x\\)",
+        "\\(\\sec^2 x\\)",
+        "\\(\\csc x \\cot x\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(\\dfrac{d}{dx}(\\sec x) = \\sec x \\tan x\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Funciones Trigonométricas"
+    },
+    {
+      "question": "¿Cuál es la derivada de \\(\\cot x\\)?",
+      "options": [
+        "\\(\\csc^2 x\\)",
+        "\\(-\\csc^2 x\\)",
+        "\\(-\\csc x \\cot x\\)",
+        "\\(\\sec^2 x\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\dfrac{d}{dx}(\\cot x) = -\\csc^2 x\\); confundir el signo con la derivada de \\(\\tan x\\) es un error frecuente.",
+      "difficulty": "medio",
+      "topic": "Derivadas: Funciones Trigonométricas"
+    },
+    {
+      "question": "Si \\(f(x) = 3\\sin x + 2\\cos x\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(3\\cos x + 2\\sin x\\)",
+        "\\(3\\cos x - 2\\sin x\\)",
+        "\\(-3\\cos x-2\\sin x\\)",
+        "\\(3\\sin x-2\\cos x\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Derivando término a término: \\(\\dfrac{d}{dx}[3\\sin x]=3\\cos x\\); \\(\\dfrac{d}{dx}[2\\cos x]=-2\\sin x\\). Suma: \\(3\\cos x - 2\\sin x\\).",
+      "difficulty": "facil",
+      "topic": "Derivadas: Funciones Trigonométricas"
+    },
+    {
+      "question": "Si \\(f(x) = x^2\\sin x\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(2x\\sin x + x^2\\cos x\\)",
+        "\\(2x\\cos x\\)",
+        "\\(x^2\\cos x\\)",
+        "\\(2x\\sin x - x^2\\cos x\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Aplicando la regla del producto con \\(u=x^2,u'=2x\\) y \\(v=\\sin x, v'=\\cos x\\): \\(f'(x)=2x\\sin x + x^2\\cos x\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Funciones Trigonométricas"
+    },
+    {
+      "question": "Si \\(f(x) = \\sec x + 3x^2\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(\\sec x\\tan x + 6x\\)",
+        "\\(\\sec x\\tan x + 3x\\)",
+        "\\(\\tan x + 6x\\)",
+        "\\(\\sec^2 x + 6x\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(\\dfrac{d}{dx}[\\sec x]=\\sec x\\tan x\\) y \\(\\dfrac{d}{dx}[3x^2]=6x\\); sumando: \\(\\sec x\\tan x + 6x\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Funciones Trigonométricas"
+    },
+    {
+      "question": "Si \\(f(x) = \\dfrac{\\tan x}{x}\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(\\dfrac{x\\sec^2 x - \\tan x}{x^2}\\)",
+        "\\(\\dfrac{\\sec^2 x}{1}\\)",
+        "\\(\\dfrac{x\\sec^2x+\\tan x}{x^2}\\)",
+        "\\(\\sec^2 x - \\dfrac{\\tan x}{x}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con \\(u=\\tan x, u'=\\sec^2x\\) y \\(v=x, v'=1\\): \\(f'(x) = \\dfrac{\\sec^2x\\cdot x - \\tan x\\cdot1}{x^2} = \\dfrac{x\\sec^2x-\\tan x}{x^2}\\).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Funciones Trigonométricas"
+    },
+    {
+      "question": "¿Cuál es la fórmula de la regla de la cadena para derivar \\(F(x)=f(g(x))\\)?",
+      "options": [
+        "\\(F'(x) = f'(x)\\cdot g'(x)\\)",
+        "\\(F'(x) = f'(g(x))\\cdot g'(x)\\)",
+        "\\(F'(x) = f(g'(x))\\)",
+        "\\(F'(x) = f'(g(x))\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La regla de la cadena establece que se deriva la función externa evaluada en la interna, multiplicado por la derivada de la interna: \\(F'(x)=f'(g(x))\\cdot g'(x)\\).",
+      "difficulty": "facil",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "Al aplicar la regla de la cadena, ¿cuál es el error más frecuente que se comete?",
+      "options": [
+        "Derivar primero la función interna en vez de la externa",
+        "Olvidar multiplicar por la derivada de la función interna al final",
+        "Aplicar la regla del producto en vez de la de la cadena",
+        "Usar la regla de la potencia quando no corresponde"
+      ],
+      "answerIndex": 1,
+      "explanation": "Un error muy común es derivar solo la función \"externa\" evaluada en la interna, y olvidar el último factor: la derivada de la función interna.",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "Si \\(f(x) = (3x+2)^5\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(5(3x+2)^4\\)",
+        "\\(15(3x+2)^4\\)",
+        "\\(5(3x+2)^4 \\cdot 3x\\)",
+        "\\(3(3x+2)^4\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Derivando la potencia externa: \\(5(3x+2)^4\\), multiplicado por la derivada interna \\(3\\): \\(f'(x)=15(3x+2)^4\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "Si \\(y = \\sin(x^2)\\), ¿cuál es \\(y'\\)?",
+      "options": [
+        "\\(\\cos(x^2)\\)",
+        "\\(2x\\cos(x^2)\\)",
+        "\\(2x\\sin(x^2)\\)",
+        "\\(\\cos(2x)\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Derivando la función externa \\(\\sin(u)\\) da \\(\\cos(u)\\); multiplicando por la derivada interna \\(u'=2x\\): \\(y'=2x\\cos(x^2)\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "Si \\(f(x) = \\sqrt{4x^2+1}\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(\\dfrac{4x}{\\sqrt{4x^2+1}}\\)",
+        "\\(\\dfrac{8x}{\\sqrt{4x^2+1}}\\)",
+        "\\(\\dfrac{1}{2\\sqrt{4x^2+1}}\\)",
+        "\\(\\dfrac{8x}{2\\sqrt{4x^2+1}}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Reescribiendo \\(f(x)=(4x^2+1)^{1/2}\\): \\(f'(x)=\\frac12(4x^2+1)^{-1/2}\\cdot8x = \\dfrac{8x}{2\\sqrt{4x^2+1}} = \\dfrac{4x}{\\sqrt{4x^2+1}}\\).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "Si \\(f(x) = (x^2+3x)^3\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(3(x^2+3x)^2\\)",
+        "\\(3(x^2+3x)^2(2x+3)\\)",
+        "\\((2x+3)^3\\)",
+        "\\(3(2x+3)^2\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Derivando la potencia externa: \\(3(x^2+3x)^2\\), multiplicado por la derivada interna \\((2x+3)\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "Si \\(y = \\sin^2(x)\\) (es decir, \\([\\sin(x)]^2\\)), ¿cuál es \\(y'\\)?",
+      "options": [
+        "\\(2\\sin(x)\\)",
+        "\\(\\cos^2(x)\\)",
+        "\\(2\\sin(x)\\cos(x)\\)",
+        "\\(-2\\sin(x)\\cos(x)\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Con \\(u=\\sin x\\): \\(y=u^2 \\Rightarrow y'=2u\\cdot u' = 2\\sin(x)\\cos(x)\\) (equivalente a \\(\\sin(2x)\\)).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "Si \\(f(x) = e^{x^2}\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(e^{x^2}\\)",
+        "\\(2x\\,e^{x^2}\\)",
+        "\\(x^2e^{x^2-1}\\)",
+        "\\(2x\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La derivada de \\(e^u\\) es \\(e^u\\cdot u'\\); con \\(u=x^2, u'=2x\\): \\(f'(x)=2x\\,e^{x^2}\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "Si \\(f(x) = \\ln(x^2+1)\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(\\dfrac{1}{x^2+1}\\)",
+        "\\(\\dfrac{2x}{x^2+1}\\)",
+        "\\(2x\\ln(x^2+1)\\)",
+        "\\(\\dfrac{2x}{x}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La derivada de \\(\\ln(u)\\) es \\(u'/u\\); con \\(u=x^2+1, u'=2x\\): \\(f'(x)=\\dfrac{2x}{x^2+1}\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "Si \\(f(x) = x\\cos(x^2)\\) (combina regla del producto y regla de la cadena), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(\\cos(x^2) - 2x^2\\sin(x^2)\\)",
+        "\\(-2x\\sin(x^2)\\)",
+        "\\(\\cos(x^2) + 2x^2\\sin(x^2)\\)",
+        "\\(-\\sin(x^2)\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con \\(u=x, v=\\cos(x^2)\\) (donde \\(v'=-2x\\sin(x^2)\\) por la cadena): \\(f'(x)=u'v+uv' = \\cos(x^2) + x(-2x\\sin(x^2)) = \\cos(x^2)-2x^2\\sin(x^2)\\).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "Al derivar \\(f(x) = \\sqrt{\\sin x}\\), ¿cuántas veces se debe aplicar la regla de la cadena (número de \"capas\" de composición)?",
+      "options": [
+        "Ninguna, se deriva directamente",
+        "Una vez",
+        "Dos veces (la raíz, y luego dentro el seno)",
+        "Tres veces"
+      ],
+      "answerIndex": 2,
+      "explanation": "Hay dos capas: la función raíz por fuera y la función seno por dentro; se deriva de afuera hacia adentro, aplicando la cadena en cada capa.",
+      "difficulty": "medio",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "¿Cuál es la derivada de \\(f(x) = \\sqrt{\\sin x}\\)?",
+      "options": [
+        "\\(\\dfrac{\\cos x}{2\\sqrt{\\sin x}}\\)",
+        "\\(\\dfrac{1}{2\\sqrt{\\sin x}}\\)",
+        "\\(\\cos x\\sqrt{\\sin x}\\)",
+        "\\(\\dfrac{-\\cos x}{2\\sqrt{\\sin x}}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Reescribiendo \\(f(x)=(\\sin x)^{1/2}\\): \\(f'(x) = \\frac12(\\sin x)^{-1/2}\\cdot\\cos x = \\dfrac{\\cos x}{2\\sqrt{\\sin x}}\\).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Regla de la Cadena"
+    },
+    {
+      "question": "Al derivar implícitamente una ecuación como \\(x^2+y^2=25\\) (donde \\(y\\) se trata como función de \\(x\\)), ¿qué regla es indispensable aplicar a cada término que contiene \\(y\\)?",
+      "options": [
+        "La regla del producto solamente",
+        "La regla de la cadena, ya que \\(y=y(x)\\)",
+        "La regla de la potencia sin modificaciones",
+        "Ninguna regla especial"
+      ],
+      "answerIndex": 1,
+      "explanation": "Como \\(y\\) es una función implícita de \\(x\\), cada vez que se deriva un término con \\(y\\) hay que multiplicar por \\(dy/dx\\) (regla de la cadena), por ejemplo \\(\\dfrac{d}{dx}[y^2] = 2y\\dfrac{dy}{dx}\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Derivación Implícita"
+    },
+    {
+      "question": "Derivando implícitamente \\(x^2+y^2=25\\), ¿cuál es \\(\\dfrac{dy}{dx}\\)?",
+      "options": [
+        "\\(\\dfrac{x}{y}\\)",
+        "\\(-\\dfrac{x}{y}\\)",
+        "\\(-\\dfrac{y}{x}\\)",
+        "\\(\\dfrac{y}{x}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Derivando ambos lados: \\(2x+2y\\dfrac{dy}{dx}=0 \\Rightarrow \\dfrac{dy}{dx} = -\\dfrac{x}{y}\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Derivación Implícita"
+    },
+    {
+      "question": "Para la circunferencia \\(x^2+y^2=25\\) en el punto \\(P(3,4)\\), ¿cuál es la pendiente de la recta tangente?",
+      "options": [
+        "\\(\\dfrac{3}{4}\\)",
+        "\\(-\\dfrac{3}{4}\\)",
+        "\\(-\\dfrac{4}{3}\\)",
+        "\\(\\dfrac{4}{3}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Usando \\(dy/dx=-x/y\\) en \\((3,4)\\): \\(m=-3/4\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Derivación Implícita"
+    },
+    {
+      "question": "Para derivar implícitamente el término \\(6xy\\) en una ecuación como \\(x^3+y^3=6xy\\), ¿qué regla se necesita además de la cadena?",
+      "options": [
+        "La regla del cociente",
+        "La regla del producto, porque \\(6xy\\) es un producto de \\(x\\) y de \\(y(x)\\)",
+        "No se necesita ninguna regla adicional",
+        "La regla de la potencia únicamente"
+      ],
+      "answerIndex": 1,
+      "explanation": "Como \\(6xy\\) es un producto entre \\(x\\) y la función implícita \\(y\\), se necesita la regla del producto: \\(\\dfrac{d}{dx}[6xy] = 6y + 6x\\dfrac{dy}{dx}\\).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Derivación Implícita"
+    },
+    {
+      "question": "Para el Folium de Descartes \\(x^3+y^3=6xy\\) en el punto \\(P(3,3)\\), la derivada implícita es \\(\\dfrac{dy}{dx}=\\dfrac{2y-x^2}{y^2-2x}\\). ¿Cuál es la pendiente de la recta tangente en ese punto?",
+      "options": [
+        "\\(1\\)",
+        "\\(-1\\)",
+        "\\(0\\)",
+        "\\(-3\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sustituyendo \\(x=3,y=3\\): \\(\\dfrac{2(3)-3^2}{3^2-2(3)} = \\dfrac{6-9}{9-6} = \\dfrac{-3}{3}=-1\\).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Derivación Implícita"
+    },
+    {
+      "question": "¿Cuál es la derivada de \\(\\arcsin(x)\\)?",
+      "options": [
+        "\\(\\dfrac{1}{\\sqrt{1-x^2}}\\)",
+        "\\(\\dfrac{-1}{\\sqrt{1-x^2}}\\)",
+        "\\(\\dfrac{1}{1+x^2}\\)",
+        "\\(\\dfrac{1}{1-x^2}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(\\dfrac{d}{dx}(\\arcsin x) = \\dfrac{1}{\\sqrt{1-x^2}}\\), obtenida derivando implícitamente \\(\\sin y = x\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Funciones Trigonométricas Inversas"
+    },
+    {
+      "question": "¿Cuál es la derivada de \\(\\arctan(x)\\)?",
+      "options": [
+        "\\(\\dfrac{1}{\\sqrt{1-x^2}}\\)",
+        "\\(\\dfrac{1}{1+x^2}\\)",
+        "\\(\\dfrac{-1}{1+x^2}\\)",
+        "\\(\\dfrac{1}{x^2-1}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\dfrac{d}{dx}(\\arctan x) = \\dfrac{1}{1+x^2}\\), obtenida derivando implícitamente \\(\\tan y=x\\) y usando la identidad \\(\\sec^2y=1+\\tan^2y\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Funciones Trigonométricas Inversas"
+    },
+    {
+      "question": "Para derivar \\(y=\\arcsin(x)\\) mediante derivación implícita a partir de \\(\\sin y = x\\), se usa \\(\\cos y = \\sqrt{1-\\sin^2y}\\) tomando la raíz positiva. ¿Por qué se elige la raíz positiva y no la negativa?",
+      "options": [
+        "Por convención arbitraria, sin justificación",
+        "Porque el rango de \\(\\arcsin\\) es \\([-\\pi/2,\\pi/2]\\), donde el coseno siempre es no negativo",
+        "Porque \\(\\cos y\\) siempre es positivo para cualquier \\(y\\)",
+        "Porque \\(x\\) siempre es positivo"
+      ],
+      "answerIndex": 1,
+      "explanation": "El rango de la función arcoseno se restringe a \\([-\\pi/2,\\pi/2]\\) precisamente para que sea inyectiva; en ese intervalo el coseno nunca es negativo, así que se justifica tomar la raíz positiva.",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Funciones Trigonométricas Inversas"
+    },
+    {
+      "question": "Si \\(f(x) = \\arcsin(e^{5x})\\), ¿cuál es \\(f'(x)\\)?",
+      "options": [
+        "\\(\\dfrac{5e^{5x}}{\\sqrt{1-e^{10x}}}\\)",
+        "\\(\\dfrac{e^{5x}}{\\sqrt{1-e^{5x}}}\\)",
+        "\\(\\dfrac{5}{\\sqrt{1-e^{10x}}}\\)",
+        "\\(\\dfrac{5e^{5x}}{1-e^{10x}}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con \\(u=e^{5x}\\): \\(f'(x)=\\dfrac{u'}{\\sqrt{1-u^2}} = \\dfrac{5e^{5x}}{\\sqrt{1-(e^{5x})^2}} = \\dfrac{5e^{5x}}{\\sqrt{1-e^{10x}}}\\).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Funciones Trigonométricas Inversas"
+    },
+    {
+      "question": "¿Por qué la derivación logarítmica es necesaria para derivar \\(y = x^x\\), en vez de aplicar directamente la regla de la potencia?",
+      "options": [
+        "Porque \\(x^x\\) no es una función real",
+        "Porque en la regla de la potencia el exponente debe ser constante, y aquí el exponente también depende de \\(x\\)",
+        "Porque \\(x^x\\) siempre es negativa",
+        "No es necesaria, se puede usar la regla de la potencia normal"
+      ],
+      "answerIndex": 1,
+      "explanation": "La regla de la potencia \\(\\frac{d}{dx}[x^n]=nx^{n-1}\\) exige que \\(n\\) sea constante. Como en \\(x^x\\) tanto la base como el exponente dependen de \\(x\\), se necesita otra técnica: la derivación logarítmica.",
+      "difficulty": "medio",
+      "topic": "Derivadas: Derivación Logarítmica"
+    },
+    {
+      "question": "¿Cuál es el primer paso del método de derivación logarítmica para derivar \\(y=f(x)\\)?",
+      "options": [
+        "Derivar directamente ambos lados",
+        "Tomar logaritmo natural en ambos lados: \\(\\ln y = \\ln[f(x)]\\)",
+        "Elevar ambos lados al cuadrado",
+        "Sustituir \\(x\\) por un valor numérico"
+      ],
+      "answerIndex": 1,
+      "explanation": "El método comienza tomando \\(\\ln\\) en ambos lados de \\(y=f(x)\\), lo que permite usar las leyes de los logaritmos para simplificar productos, cocientes y exponentes antes de derivar.",
+      "difficulty": "medio",
+      "topic": "Derivadas: Derivación Logarítmica"
+    },
+    {
+      "question": "En la derivación logarítmica, después de derivar implícitamente \\(\\ln y = \\ln[f(x)]\\) se obtiene \\(\\dfrac{1}{y}\\dfrac{dy}{dx} = \\dfrac{d}{dx}\\ln[f(x)]\\). ¿Cómo se despeja \\(\\dfrac{dy}{dx}\\)?",
+      "options": [
+        "\\(\\dfrac{dy}{dx} = \\dfrac{d}{dx}\\ln[f(x)]\\)",
+        "\\(\\dfrac{dy}{dx} = f(x)\\cdot\\dfrac{d}{dx}\\ln[f(x)]\\)",
+        "\\(\\dfrac{dy}{dx} = \\dfrac{1}{f(x)}\\)",
+        "\\(\\dfrac{dy}{dx} = y^2\\cdot\\dfrac{d}{dx}\\ln[f(x)]\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Se multiplica ambos lados por \\(y\\), y como \\(y=f(x)\\), resulta \\(\\dfrac{dy}{dx} = f(x)\\cdot\\dfrac{d}{dx}\\ln[f(x)]\\).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Derivación Logarítmica"
+    },
+    {
+      "question": "Usando derivación logarítmica, ¿cuál es \\(\\dfrac{dy}{dx}\\) para \\(y=x^x\\) (con \\(x>0\\))?",
+      "options": [
+        "\\(x^x(\\ln x + 1)\\)",
+        "\\(x\\cdot x^{x-1}\\)",
+        "\\(x^x \\ln x\\)",
+        "\\(x^{x-1}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con \\(\\ln y = x\\ln x\\), derivando: \\(\\dfrac1y y' = \\ln x + 1\\), así que \\(y' = y(\\ln x+1) = x^x(\\ln x+1)\\).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Derivación Logarítmica"
+    },
+    {
+      "question": "La razón de cambio promedio de \\(y=f(x)\\) entre \\(x_1\\) y \\(x_2\\) se define como...",
+      "options": [
+        "\\(f(x_2)-f(x_1)\\)",
+        "\\(\\dfrac{f(x_2)-f(x_1)}{x_2-x_1}\\)",
+        "\\(f'(x_1)\\)",
+        "\\(\\dfrac{x_2-x_1}{f(x_2)-f(x_1)}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Es el cociente entre el cambio en \\(y\\) y el cambio en \\(x\\): \\(\\Delta y/\\Delta x = \\dfrac{f(x_2)-f(x_1)}{x_2-x_1}\\).",
+      "difficulty": "facil",
+      "topic": "Derivadas: Aplicaciones y Razón de Cambio"
+    },
+    {
+      "question": "La razón de cambio instantánea de \\(f\\) en \\(x\\) es, por definición, igual a...",
+      "options": [
+        "\\(f(x)\\)",
+        "\\(f'(x)\\)",
+        "\\(\\Delta x\\)",
+        "El promedio de \\(f\\) en un intervalo"
+      ],
+      "answerIndex": 1,
+      "explanation": "La derivada \\(f'(x)\\) es precisamente el límite de la razón de cambio promedio cuando \\(\\Delta x\\to0\\), es decir, la razón de cambio instantánea.",
+      "difficulty": "facil",
+      "topic": "Derivadas: Aplicaciones y Razón de Cambio"
+    },
+    {
+      "question": "Si \\(s(t)\\) es la posición de un objeto en función del tiempo, ¿qué representa \\(s'(t)\\)?",
+      "options": [
+        "La aceleración",
+        "La velocidad instantánea",
+        "La posición inicial",
+        "El desplazamiento total"
+      ],
+      "answerIndex": 1,
+      "explanation": "La derivada de la función de posición respecto al tiempo es la velocidad instantánea.",
+      "difficulty": "facil",
+      "topic": "Derivadas: Aplicaciones y Razón de Cambio"
+    },
+    {
+      "question": "Para \\(s(t) = 2t^3-9t^2+12t+3\\) (posición en metros), la velocidad es \\(v(t)=6t^2-18t+12\\). ¿En qué instantes \\(v(t)=0\\)?",
+      "options": [
+        "\\(t=0\\) y \\(t=3\\)",
+        "\\(t=1\\) y \\(t=2\\)",
+        "\\(t=-1\\) y \\(t=-2\\)",
+        "\\(t=6\\) y \\(t=12\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Factorizando \\(6t^2-18t+12=6(t-1)(t-2)=0\\), las raíces son \\(t=1\\) y \\(t=2\\): la partícula cambia de dirección en esos instantes.",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Aplicaciones y Razón de Cambio"
+    },
+    {
+      "question": "Si la velocidad es \\(v(t)=s'(t)\\), ¿qué representa la aceleración \\(a(t)\\)?",
+      "options": [
+        "\\(a(t) = s(t)\\)",
+        "\\(a(t) = v'(t) = s''(t)\\)",
+        "\\(a(t) = \\dfrac{1}{v(t)}\\)",
+        "\\(a(t)\\) siempre es constante"
+      ],
+      "answerIndex": 1,
+      "explanation": "La aceleración es la derivada de la velocidad respecto al tiempo (y por lo tanto la segunda derivada de la posición).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Aplicaciones y Razón de Cambio"
+    },
+    {
+      "question": "Para el costo de producción \\(C(x) = 2600+8x-0{.}04x^2+0{.}0002x^3\\), se interpreta \\(C'(100)\\) como...",
+      "options": [
+        "El costo total de producir 100 unidades",
+        "El costo aproximado de producir la unidad número 101",
+        "El número de unidades que se pueden producir con \\$100",
+        "La ganancia total"
+      ],
+      "answerIndex": 1,
+      "explanation": "El costo marginal \\(C'(x)\\) en \\(x=100\\) aproxima el costo de producir una unidad adicional (la unidad 101), no el costo total acumulado.",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Aplicaciones y Razón de Cambio"
+    },
+    {
+      "question": "Para hallar la ecuación de la recta tangente a \\(y=f(x)\\) en el punto \\((a,f(a))\\), ¿qué dos datos se necesitan calcular primero?",
+      "options": [
+        "Solo el valor de \\(f(a)\\)",
+        "El valor \\(f(a)\\) y la pendiente \\(f'(a)\\)",
+        "Solo la pendiente \\(f'(a)\\)",
+        "El dominio y el rango de \\(f\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La recta tangente en \\((a,f(a))\\) tiene pendiente \\(m=f'(a)\\) y pasa por el punto \\((a,f(a))\\); con ambos datos se usa la forma punto-pendiente \\(y-f(a)=f'(a)(x-a)\\).",
+      "difficulty": "medio",
+      "topic": "Derivadas: Aplicaciones y Razón de Cambio"
+    },
+    {
+      "question": "Para \\(y=\\dfrac{e^x}{x}\\), se calcula \\(f'(x) = \\dfrac{e^x}{x}-\\dfrac{e^x}{x^2}\\). ¿Cuál es la pendiente de la recta tangente en \\(x=1\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(e\\)",
+        "\\(1\\)",
+        "\\(-e\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(f'(1) = e - e = 0\\): la recta tangente en \\(x=1\\) es horizontal, de ecuación \\(y=e\\).",
+      "difficulty": "dificil",
+      "topic": "Derivadas: Aplicaciones y Razón de Cambio"
+    }
+  ]
+}

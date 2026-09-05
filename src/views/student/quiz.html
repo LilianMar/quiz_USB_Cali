@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try{var _qt=localStorage.getItem("quiz-theme");if(_qt)document.documentElement.dataset.theme=_qt;}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluación | Buenaventura Quiz</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/arcade.css" />
+    <link rel="stylesheet" href="{{BASE}}/vendor/katex/katex.min.css" />
+    <script defer src="{{BASE}}/vendor/katex/katex.min.js"></script>
+    <script defer src="{{BASE}}/vendor/katex/contrib/auto-render.min.js"></script>
+  </head>
+  <body class="arcade">
+    <header class="hud" id="hud"></header>
+
+    <main class="arcade-shell">
+      <div class="arcade-main">
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <!-- ============ Inicio ============ -->
+      <section class="panel" id="introCard" hidden style="margin-top: 1.5rem">
+        <p class="label">▸ Ready</p>
+        <h1 class="display text-glow" id="introTitle" style="font-size: 1.3rem; margin: 0.7rem 0">
+          Cargando…
+        </h1>
+        <p class="muted" id="introMeta"></p>
+        <p id="introInstructions" style="white-space: pre-wrap; margin: 1rem 0"></p>
+
+        <div
+          style="border-left: 3px solid var(--primary); background: var(--muted); border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1.3rem 0"
+        >
+          <p class="label" style="margin: 0 0 0.5rem">◆ Reglas de la partida</p>
+          <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.93rem">
+            <li>El tiempo lo controla el servidor: cerrar la página no lo detiene.</li>
+            <li>Las preguntas llegan de una en una y no se puede retroceder.</li>
+            <li>
+              Tienes <b id="introLives">5</b> vidas.
+              Al agotarlas, el intento se cierra con lo que lleves respondido.
+            </li>
+            <li>Fallar una pregunta <b>no</b> cuesta vidas.</li>
+          </ul>
+        </div>
+
+        <!-- Aviso de Safe Exam Browser. Se muestra solo si la evaluación lo exige. -->
+        <div id="sebNotice" class="alert" role="alert" hidden></div>
+
+        <!--
+          Declaración de integridad. El texto lo entrega el servidor junto a su
+          hash de versión: así queda registrado qué redacción exacta aceptó cada
+          estudiante, y no la que esté vigente el día de una reclamación.
+        -->
+        <div id="declarationBox" hidden>
+          <p class="label" style="margin: 1.3rem 0 0.5rem">◆ Declaración de integridad</p>
+          <p class="muted" id="declarationIntro" style="font-size: 0.9rem; margin: 0 0 0.6rem"></p>
+          <ul
+            id="declarationPoints"
+            style="margin: 0 0 1rem; padding-left: 1.1rem; font-size: 0.88rem; line-height: 1.55"
+          ></ul>
+
+          <label class="checkbox" style="align-items: flex-start; gap: 0.7rem; font-size: 0.9rem">
+            <input type="checkbox" id="declarationCheck" style="margin-top: 0.3rem" />
+            <span>He leído y acepto.</span>
+          </label>
+        </div>
+
+        <div style="margin-top: 1.3rem">
+          <button class="btn-arcade" id="startBtn" type="button" disabled>Insert coin</button>
+        </div>
+      </section>
+
+      <!-- ============ Pregunta ============ -->
+      <section id="questionCard" hidden style="margin-top: 1.2rem">
+        <div class="quiz-topbar quiz-topbar-v2">
+          <span></span>
+          <span class="quiz-topbar-title" id="courseTag"></span>
+          <div class="quiz-topbar-right">
+            <span class="lives" id="lives"></span>
+            <span class="timer-tag" id="timer">--:--</span>
+          </div>
+        </div>
+
+        <div class="qprogress">
+          <span class="qprogress-label">Pregunta <b id="qCurrent">1</b> de <span id="qTotal">1</span></span>
+          <span class="qprogress-track"><span class="qprogress-fill" id="qFill"></span></span>
+        </div>
+
+        <p class="label" id="topicLabel"></p>
+        <h2 class="question-stem" id="questionStem"></h2>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="field" id="numericField" hidden style="margin-top: 1rem">
+          <label class="label" for="numericAnswer">Tu respuesta</label>
+          <input
+            id="numericAnswer"
+            type="number"
+            step="any"
+            inputmode="decimal"
+            style="width: 100%; padding: 0.85rem 1rem; border-radius: 12px; border: 2px solid var(--border); background: var(--card); color: var(--foreground); font-family: inherit; font-size: 1.1rem"
+          />
+        </div>
+
+        <div id="feedback"></div>
+
+        <div style="margin-top: 1.4rem">
+          <button class="btn-arcade btn-arcade--accent" id="nextBtn" type="button" disabled>Responder</button>
+        </div>
+      </section>
+
+      <!-- ============ Resultado ============ -->
+      <section class="panel" id="resultCard" hidden style="margin-top: 1.5rem">
+        <p class="label" id="resultLabel">▸ Partida finalizada</p>
+        <div id="resultSummary" style="text-align:center"></div>
+        <div id="resultTopics" style="text-align:left;margin-top:1rem" hidden></div>
+        <div id="resultDots" style="text-align:left;margin-top:1rem" hidden></div>
+        <div id="resultDetail" hidden></div>
+        <div class="result-actions">
+          <a class="btn-arcade" href="{{BASE}}/estudiante">Volver al menú</a>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <!-- ============ Aviso de vida perdida ============ -->
+    <dialog id="lifeDialog" class="arcade-modal">
+      <div class="arcade-modal-body">
+        <div style="font-size: 2.5rem">💔</div>
+        <h2 class="display">Perdiste una vida</h2>
+        <p class="muted" id="lifeMessage" style="max-width: 42ch; margin: 0 auto 1.2rem"></p>
+        <span class="lives" id="lifeDialogHearts" style="justify-content: center; margin-bottom: 1.3rem"></span>
+        <button class="btn-arcade" id="lifeContinueBtn" type="button">Reactivar</button>
+      </div>
+    </dialog>
+
+    <!-- ============ Game over ============ -->
+    <dialog id="gameOverDialog" class="arcade-modal">
+      <div class="arcade-modal-body">
+        <div style="font-size: 2.5rem">🛑</div>
+        <h2 class="display">Game over</h2>
+        <p class="muted" style="max-width: 42ch; margin: 0 auto 1.3rem">
+          Te quedaste sin vidas. El intento se cerró y se calificó con las respuestas
+          que alcanzaste a dar. Queda registrado para tu docente.
+        </p>
+        <button class="btn-arcade" id="gameOverBtn" type="button">Ver resultado</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="{{BASE}}/js/pages/quiz.js"></script>
+  </body>
+</html>

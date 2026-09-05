@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banco de preguntas | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+    <link rel="stylesheet" href="{{BASE}}/vendor/katex/katex.min.css" />
+    <script defer src="{{BASE}}/vendor/katex/katex.min.js"></script>
+    <script defer src="{{BASE}}/vendor/katex/contrib/auto-render.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            <a href="{{BASE}}/docente">Mis materias</a> › <a id="courseLink" href="#">Materia</a> ›
+          </div>
+          <h1 id="bankName">Cargando…</h1>
+          <p id="bankMeta"></p>
+        </div>
+        <div class="btn-row">
+          <button class="btn danger" id="deleteBankBtn" type="button">Eliminar banco</button>
+          <button class="btn" id="importBtn" type="button">Importar JSON</button>
+          <button class="btn primary" id="newQuestionBtn" type="button">Nueva pregunta</button>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <section class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Enunciado</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Dificultad</th>
+                <th scope="col">Tema</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="questionsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="questionDialog">
+      <form class="dialog-body" id="questionForm" method="dialog">
+        <h2 id="questionDialogTitle">Nueva pregunta</h2>
+        <div id="questionAlert" class="alert" role="alert"></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="qType">Tipo</label>
+            <select id="qType">
+              <option value="multiple_choice">Selección múltiple</option>
+              <option value="true_false">Verdadero / Falso</option>
+              <option value="numeric">Respuesta numérica</option>
+              <option value="parametric">Paramétrica (varía por estudiante)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Paramétrica: el enunciado lo produce un generador -->
+        <div id="parametricSection" hidden>
+          <div class="field">
+            <label for="qGenerator">Generador</label>
+            <select id="qGenerator"></select>
+            <p class="hint">
+              Cada estudiante recibe valores distintos, así que compartir la
+              respuesta no le sirve a nadie.
+            </p>
+          </div>
+
+          <div class="card" style="background: var(--subtle); box-shadow: none">
+            <div class="toolbar" style="margin-bottom: 0.6rem">
+              <strong style="font-size: 0.92rem">Vista previa</strong>
+              <button class="btn small" id="previewBtn" type="button">Generar ejemplos</button>
+            </div>
+            <div id="previewBox" class="muted" style="font-size: 0.9rem">
+              Pulsa «Generar ejemplos» para ver tres muestras de lo que recibirán
+              tus estudiantes.
+            </div>
+          </div>
+        </div>
+
+        <div class="field" id="stemSection">
+          <label for="qStem">Enunciado</label>
+          <textarea id="qStem" maxlength="2000"></textarea>
+          <p class="hint">
+            Para matemáticas usa LaTeX: <code class="inline">\( ... \)</code>
+            en línea o <code class="inline">\[ ... \]</code> en bloque. Ej.:
+            <code class="inline">\(\sqrt{a^2 + b^2}\)</code>.
+          </p>
+        </div>
+
+        <div class="field-row">
+          <div class="field" hidden>
+            <label for="qTypeHidden">Tipo</label>
+          </div>
+          <div class="field">
+            <label for="qDifficulty">Dificultad</label>
+            <select id="qDifficulty">
+              <option value="facil">Fácil</option>
+              <option value="medio" selected>Medio</option>
+              <option value="dificil">Difícil</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qPoints">Puntos</label>
+            <input id="qPoints" type="number" min="0.1" step="0.1" value="1" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="qTopic">Tema <span class="muted">(opcional)</span></label>
+            <input id="qTopic" type="text" maxlength="120" placeholder="Ej: Identidades" />
+          </div>
+          <div class="field">
+            <label for="qGoal">Objetivo de aprendizaje <span class="muted">(opcional)</span></label>
+            <input id="qGoal" type="text" maxlength="500" />
+          </div>
+        </div>
+
+        <div id="optionsSection">
+          <label class="field-label"><strong>Opciones</strong></label>
+          <p class="hint">Marca cuál es la correcta. Se necesitan al menos dos.</p>
+          <div id="optionsList"></div>
+          <button class="btn small" id="addOptionBtn" type="button">Añadir opción</button>
+        </div>
+
+        <div class="field-row" id="numericSection" hidden>
+          <div class="field">
+            <label for="qNumeric">Respuesta correcta</label>
+            <input id="qNumeric" type="number" step="any" />
+          </div>
+          <div class="field">
+            <label for="qTolerance">Tolerancia</label>
+            <input id="qTolerance" type="number" min="0" step="any" value="0" />
+            <p class="hint">0 exige el valor exacto.</p>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 1rem">
+          <label for="qExplanation">Explicación <span class="muted">(opcional)</span></label>
+          <textarea id="qExplanation" maxlength="2000"></textarea>
+          <p class="hint">
+            Se muestra al estudiante solo cuando la retroalimentación esté habilitada.
+          </p>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="questionSaveBtn" type="submit">Guardar</button>
+          <button class="btn" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="importDialog">
+      <form class="dialog-body" id="importForm" method="dialog">
+        <h2>Importar preguntas</h2>
+        <p class="card-hint">
+          Sube o pega un JSON con las preguntas. Archivos grandes se envían en
+          lotes automáticamente.
+        </p>
+
+        <details class="import-format-details">
+          <summary>Ver formato JSON esperado</summary>
+          <div class="import-format-body">
+            <p class="import-format-desc">
+              El JSON debe ser un arreglo de objetos. Campos obligatorios:
+              <code class="inline">question</code>,
+              <code class="inline">options</code>,
+              <code class="inline">answerIndex</code>.<br>
+              Campos opcionales:
+              <code class="inline">explanation</code>,
+              <code class="inline">difficulty</code>
+              (<code class="inline">facil</code> /
+              <code class="inline">medio</code> /
+              <code class="inline">dificil</code>),
+              <code class="inline">topic</code>.
+              Las fórmulas usan <code class="inline">\( ... \)</code> (inline)
+              y <code class="inline">\[ ... \]</code> (bloque).
+            </p>
+            <pre class="import-format-pre"><code>[
+  {
+    "question": "¿Cuál es el dominio de \\(f(x) = \\sqrt{x+2}\\)?",
+    "options": [
+      "\\((-\\infty, -2]\\)",
+      "\\([-2, \\infty)\\)",
+      "\\((-2, \\infty)\\)",
+      "\\((-\\infty, \\infty)\\)"
+    ],
+    "answerIndex": 1,
+    "explanation": "El radicando debe ser \\(\\geq 0\\): \\(x+2 \\geq 0 \\Rightarrow x \\geq -2\\).",
+    "difficulty": "facil",
+    "topic": "Funciones: Dominio y Rango"
+  },
+  {
+    "question": "¿Cuál es la derivada de \\(f(x) = x^3\\)?",
+    "options": [
+      "\\(x^2\\)",
+      "\\(2x^2\\)",
+      "\\(3x^2\\)",
+      "\\(3x^3\\)"
+    ],
+    "answerIndex": 2,
+    "difficulty": "medio"
+  }
+]</code></pre>
+          </div>
+        </details>
+
+        <div id="importAlert" class="alert" role="alert"></div>
+
+        <div class="field">
+          <label for="importFile">Archivo</label>
+          <input id="importFile" type="file" accept=".json,.js,text/plain" />
+        </div>
+
+        <div class="field">
+          <label for="importText">O pega el contenido</label>
+          <textarea id="importText" placeholder='[{"question":"...","options":["a","b","c"],"answerIndex":0,"difficulty":"medio"}]'></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="importSaveBtn" type="submit">Importar</button>
+          <button class="btn" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-bank.js"></script>
+  </body>
+</html>

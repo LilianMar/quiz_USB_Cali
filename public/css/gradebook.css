@@ -1,0 +1,91 @@
+/* ================================================================
+   Libro de calificaciones (Fase 5)
+   ================================================================
+
+   Depende de panel.css. Solo añade lo que la matriz necesita.
+
+   El color de las celdas señala QUÉ FALTA, no quién va mal: gris
+   para «no presentó», ámbar para «calificada pero sin publicar».
+   Distinguir las dos importa — la primera es del estudiante, la
+   segunda es de la docente. */
+
+.gb-cell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gb-cell.missing {
+  color: var(--muted-foreground);
+}
+
+.gb-cell.unpublished {
+  color: var(--warning);
+}
+
+/* La columna de la definitiva es la que se lee; el resto es contexto. */
+.gb-final {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.gb-final.fails {
+  color: var(--danger);
+}
+
+.gb-projected {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+#matrix th.gb-assessment {
+  max-width: 110px;
+  white-space: normal;
+  line-height: 1.2;
+  font-size: 0.8rem;
+  vertical-align: bottom;
+}
+
+#matrix th .gb-weight {
+  display: block;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+/* ---------------- Distribución ---------------- */
+
+.dist-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.35rem 0;
+}
+
+.dist-bar {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--subtle);
+  overflow: hidden;
+}
+
+.dist-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+  background: var(--success);
+}
+
+/* Las franjas bajo la nota de aprobación se marcan aparte: es lo que
+   se mira primero al abrir el libro. */
+.dist-bar.fails > span {
+  background: var(--danger);
+}
+
+.dist-count {
+  font-variant-numeric: tabular-nums;
+  min-width: 2.5rem;
+  text-align: right;
+}

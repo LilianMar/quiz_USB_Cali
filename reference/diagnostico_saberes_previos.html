@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Saberes Previos</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --primary:#4f46e5;
+    --primary-dark:#4338ca;
+    --primary-light:#eef2ff;
+    --text:#1e293b;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --success:#16a34a;
+    --success-bg:#f0fdf4;
+    --danger:#dc2626;
+    --danger-bg:#fef2f2;
+    --radius:14px;
+    --shadow:0 1px 3px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.05);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  .app{max-width:820px;margin:0 auto;padding:24px 16px 60px;}
+  header.top{text-align:center;margin-bottom:20px;}
+  header.top h1{font-size:1.5rem;margin:0 0 4px;}
+  header.top p{color:var(--muted);margin:0;font-size:.92rem;}
+
+  .tabs{display:flex;gap:8px;background:var(--card);padding:6px;border-radius:999px;box-shadow:var(--shadow);margin-bottom:24px;}
+  .tab-btn{flex:1;border:none;background:transparent;padding:10px 14px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--muted);cursor:pointer;transition:.15s;}
+  .tab-btn.active{background:var(--primary);color:#fff;}
+  .tab-btn:disabled{opacity:.55;cursor:not-allowed;}
+
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:18px;}
+  label.field-label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px;}
+  textarea, select, input[type=text]{
+    width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;
+    font-size:.95rem;font-family:inherit;color:var(--text);background:#fff;
+  }
+  textarea{resize:vertical;min-height:78px;}
+  textarea:focus, select:focus, input:focus{outline:2px solid var(--primary-light);border-color:var(--primary);}
+  .field{margin-bottom:18px;}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:4px;}
+
+  .tipo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  @media (max-width:640px){.tipo-grid{grid-template-columns:1fr;}}
+  .tipo-card{border:1.5px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:.15s;text-align:center;}
+  .tipo-card:hover{border-color:var(--primary);}
+  .tipo-card.selected{border-color:var(--primary);background:var(--primary-light);}
+  .tipo-card .emoji{font-size:1.4rem;display:block;margin-bottom:6px;}
+  .tipo-card .name{font-weight:600;font-size:.88rem;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:none;border-radius:10px;padding:13px 20px;font-size:.95rem;font-weight:700;
+    cursor:pointer;transition:.15s;
+  }
+  .btn-primary{background:var(--primary);color:#fff;width:100%;}
+  .btn-primary:hover{background:var(--primary-dark);}
+  .btn-primary:disabled{background:#c7cbe8;cursor:not-allowed;}
+  .btn-secondary{background:var(--primary-light);color:var(--primary-dark);}
+  .btn-secondary:hover{background:#e0e4fb;}
+  .btn-outline{background:#fff;border:1.5px solid var(--border);color:var(--text);}
+  .btn-outline:disabled{opacity:.45;cursor:not-allowed;}
+
+  .error-box{background:var(--danger-bg);color:var(--danger);padding:10px 14px;border-radius:10px;font-size:.85rem;margin-bottom:14px;display:none;}
+  .quality-box{background:var(--success-bg);color:var(--success);padding:12px 14px;border-radius:10px;font-size:.83rem;margin-top:16px;display:none;}
+  .quality-box ul{margin:6px 0 0;padding-left:18px;}
+
+  .empty-state{text-align:center;color:var(--muted);padding:50px 20px;}
+  .empty-state .emoji{font-size:2.2rem;display:block;margin-bottom:10px;}
+
+  .badge{display:inline-block;background:var(--primary-light);color:var(--primary-dark);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;}
+
+  .progress-wrap{margin-bottom:18px;}
+  .progress-track{background:var(--border);height:8px;border-radius:999px;overflow:hidden;margin-top:6px;}
+  .progress-fill{background:var(--primary);height:100%;border-radius:999px;transition:width .25s;}
+  .progress-label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);}
+
+  details.context-box{background:var(--primary-light);border-radius:12px;padding:14px 16px;margin-bottom:18px;}
+  details.context-box summary{cursor:pointer;font-weight:700;color:var(--primary-dark);font-size:.88rem;}
+  details.context-box p{margin:10px 0 0;font-size:.88rem;color:var(--text);}
+
+  .reto-label{display:inline-block;font-size:.75rem;font-weight:700;color:var(--primary-dark);background:#fff;border:1px solid var(--primary-light);padding:3px 10px;border-radius:999px;margin-bottom:10px;}
+  .question-text{font-size:1.02rem;font-weight:600;margin:0 0 16px;}
+
+  .option-btn{
+    display:block;width:100%;text-align:left;padding:13px 14px;margin-bottom:10px;
+    border:1.5px solid var(--border);border-radius:12px;background:#fff;font-size:.92rem;
+    cursor:pointer;transition:.15s;color:var(--text);
+  }
+  .option-btn:hover{border-color:var(--primary);}
+  .option-btn.selected{border-color:var(--primary);background:var(--primary-light);font-weight:600;}
+  .vf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .vf-btn{padding:22px 10px;font-size:1rem;font-weight:700;border-radius:12px;border:1.5px solid var(--border);background:#fff;cursor:pointer;transition:.15s;}
+  .vf-btn:hover{border-color:var(--primary);}
+  .vf-btn.selected{border-color:var(--primary);background:var(--primary-light);}
+
+  .nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:20px;}
+  .nav-row .btn{flex:1;}
+  .finish-row{margin-top:14px;text-align:center;}
+  .finish-hint{font-size:.8rem;color:var(--muted);margin-top:6px;}
+
+  .score-circle{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--primary) var(--pct,0%), var(--border) 0);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+  .score-circle span{background:#fff;width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;}
+  .score-circle span small{font-weight:600;font-size:.68rem;color:var(--muted);}
+  .result-summary{text-align:center;margin-bottom:22px;}
+
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+  .tag{font-size:.78rem;font-weight:600;padding:5px 11px;border-radius:999px;}
+  .tag.good{background:var(--success-bg);color:var(--success);}
+  .tag.bad{background:var(--danger-bg);color:var(--danger);}
+
+  details.q-detail{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+  details.q-detail summary{cursor:pointer;font-weight:600;font-size:.88rem;display:flex;gap:8px;align-items:center;}
+  details.q-detail .body{margin-top:10px;font-size:.85rem;}
+  details.q-detail .row{margin-bottom:6px;}
+  details.q-detail .row b{color:var(--muted);font-weight:600;}
+  .icon-ok{color:var(--success);}
+  .icon-bad{color:var(--danger);}
+
+  .callout{background:var(--primary-light);border-radius:12px;padding:16px;margin-top:8px;font-size:.9rem;color:var(--text);}
+  .section-title{font-size:.95rem;font-weight:700;margin:22px 0 8px;}
+  ul.simple-list{margin:0;padding-left:18px;font-size:.88rem;}
+  ul.simple-list li{margin-bottom:5px;}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>🎓 Diagnóstico de Saberes Previos</h1>
+    <p>Genera y resuelve actividades de evaluación diagnóstica en segundos</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" id="tabBtnConfig" onclick="irATab('config')">1. Configuración</button>
+    <button class="tab-btn" id="tabBtnResolve" onclick="irATab('resolve')">2. Resolver diagnóstico</button>
+  </nav>
+
+  <section class="panel active" id="panelConfig">
+    <div class="card">
+      <div class="error-box" id="errorBox"></div>
+
+      <div class="field">
+        <label class="field-label">Objetivo de aprendizaje</label>
+        <textarea id="inputObjetivo" placeholder="Ej: Explicar los principios básicos de la contabilidad financiera para la toma de decisiones."></textarea>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Temática</label>
+        <input type="text" id="inputTematica" placeholder="Ej: Estados financieros básicos">
+      </div>
+
+      <div class="field">
+        <label class="field-label">Tipo de diagnóstico</label>
+        <div class="tipo-grid" id="tipoGrid">
+          <div class="tipo-card" data-tipo="mc" onclick="seleccionarTipo('mc')">
+            <span class="emoji">📋</span>
+            <span class="name">Selección múltiple basada en caso</span>
+          </div>
+          <div class="tipo-card" data-tipo="vf" onclick="seleccionarTipo('vf')">
+            <span class="emoji">✅</span>
+            <span class="name">Verdadero / Falso</span>
+          </div>
+          <div class="tipo-card" data-tipo="gamificado" onclick="seleccionarTipo('gamificado')">
+            <span class="emoji">🎮</span>
+            <span class="name">Diagnóstico gamificado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Cantidad de preguntas</label>
+        <select id="inputCantidad">
+          <option value="5">5</option>
+          <option value="8">8</option>
+          <option value="10" selected>10</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" id="btnGenerar" onclick="onGenerar()">Generar diagnóstico</button>
+
+      <div class="quality-box" id="qualityBox">
+        ✅ Verificación de calidad superada
+        <ul>
+          <li>Preguntas alineadas con el objetivo de aprendizaje</li>
+          <li>La temática se refleja en todos los ítems</li>
+          <li>Nivel de dificultad coherente para educación superior</li>
+          <li>Sin preguntas repetidas ni ambiguas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panelResolve">
+    <div id="resolveContent"></div>
+  </section>
+</div>
+
+<script>
+/* ===================== ESTADO ===================== */
+const state = {
+  diagnostic: null,
+  answers: [],
+  currentIndex: 0,
+  finished: false,
+  results: null,
+  tipoSeleccionado: null
+};
+
+/* ===================== BANCOS DE PLANTILLAS (GENÉRICO / TEMAS NO RECONOCIDOS) ===================== */
+const ASPECTS = [
+  {short:"Fundamentos teóricos"},
+  {short:"Aplicación práctica"},
+  {short:"Análisis crítico"},
+  {short:"Terminología clave"},
+  {short:"Relaciones conceptuales"},
+  {short:"Procesos principales"},
+  {short:"Buenas prácticas"},
+  {short:"Criterios de evaluación"},
+  {short:"Características esenciales"},
+  {short:"Antecedentes y contexto"}
+];
+
+const CASE_TPLS = [
+  "En un contexto de educación superior, un estudiante debe abordar una situación relacionada con {tema}. Una institución busca aplicar los principios de {tema} para resolver un problema vinculado al objetivo de aprendizaje: \"{objetivo}\". El estudiante cuenta con información parcial y debe usar sus conocimientos previos para tomar decisiones fundamentadas.",
+  "Un equipo de trabajo enfrenta un desafío directamente relacionado con {tema} y necesita tomar decisiones antes de avanzar. La situación exige comprender los elementos clave de {tema} en función del objetivo de aprendizaje: \"{objetivo}\", considerando tanto la teoría como la práctica.",
+  "Durante una actividad práctica vinculada a {tema}, se presenta un caso donde deben aplicarse criterios sólidos para lograr el objetivo de aprendizaje: \"{objetivo}\". El caso requiere identificar qué conocimientos previos son pertinentes y cuáles no aplican a la situación."
+];
+
+const NARRATIVE_TPLS = [
+  "Te embarcas en la aventura \"{tema}: la misión del saber\". Cada reto que completes te acercará a dominar los conocimientos necesarios para alcanzar tu objetivo: \"{objetivo}\". ¡Supera cada desafío y desbloquea tu progreso!",
+  "Bienvenido/a a la expedición de {tema}. A lo largo de este viaje enfrentarás retos que ponen a prueba tus saberes previos, todo en función del objetivo: \"{objetivo}\". ¡Cada respuesta correcta te acerca a la meta final!",
+  "Un nuevo desafío te espera en el mundo de {tema}. Como explorador/a del conocimiento, deberás superar una serie de retos relacionados con el objetivo de aprendizaje: \"{objetivo}\". ¡Prepárate para poner a prueba lo que ya sabes!"
+];
+
+const MC_STEMS = [
+  "Según el caso presentado, ¿cuál de las siguientes opciones aplica correctamente el concepto de \"{concepto}\" en {tema}?",
+  "De acuerdo con la situación descrita, ¿qué alternativa refleja una aplicación adecuada del concepto de \"{concepto}\" en {tema}?",
+  "En el escenario planteado, ¿cuál de las siguientes opciones es coherente con el concepto de \"{concepto}\" dentro de {tema}?",
+  "Con base en el caso, ¿qué opción identifica correctamente el papel del concepto de \"{concepto}\" en {tema}?"
+];
+
+const GAM_STEMS = [
+  "🎯 Reto: para avanzar en la misión debes resolver el siguiente desafío relacionado con \"{concepto}\" en {tema}. ¿Qué opción te permite superarlo correctamente?",
+  "⚡ Desafío: un obstáculo relacionado con \"{concepto}\" en {tema} bloquea tu camino. ¿Cuál de las siguientes opciones te ayuda a avanzar?",
+  "🏆 Misión: para ganar esta insignia, demuestra tu dominio de \"{concepto}\" en {tema} eligiendo la opción correcta.",
+  "🔑 Llave del conocimiento: solo una opción abre la puerta al siguiente nivel aplicando correctamente \"{concepto}\" en {tema}."
+];
+
+const MC_CORRECT_TPLS = [
+  "Aplica correctamente el concepto de \"{concepto}\" considerando el objetivo de aprendizaje planteado.",
+  "Refleja de forma adecuada el concepto de \"{concepto}\" según la situación presentada.",
+  "Integra correctamente el concepto de \"{concepto}\" con las exigencias del caso descrito."
+];
+
+const MC_DISTRACTOR_TPLS = [
+  "Ignora por completo el concepto de \"{concepto}\", centrándose en aspectos irrelevantes del caso.",
+  "Aplica el concepto de \"{concepto}\" de manera invertida, contradiciendo su propósito original.",
+  "Confunde el concepto de \"{concepto}\" con una idea distinta no relacionada con el caso.",
+  "Utiliza el concepto de \"{concepto}\" de forma parcial, sin considerar el contexto completo.",
+  "Supone que el concepto de \"{concepto}\" no aplica a la situación planteada.",
+  "Generaliza el concepto de \"{concepto}\" sin ajustarse a las particularidades del caso descrito."
+];
+
+const MC_EXPL_TPL = "La opción correcta refleja una aplicación adecuada del concepto de \"{concepto}\" en {tema}, en coherencia con el objetivo de aprendizaje: \"{objetivo}\". Las demás opciones representan errores conceptuales frecuentes al abordar este contenido.";
+const MC_JUST_TPL = "Este ítem evalúa el saber previo relacionado con \"{concepto}\" dentro de {tema}, necesario para alcanzar el objetivo de aprendizaje antes de iniciar el curso.";
+
+const VF_TRUE_TPLS = [
+  "El concepto de \"{concepto}\" es esencial para comprender {tema} y alcanzar el objetivo de aprendizaje planteado.",
+  "Dominar \"{concepto}\" permite avanzar adecuadamente hacia el objetivo de aprendizaje del curso.",
+  "\"{concepto}\" se relaciona directamente con los saberes previos necesarios antes de iniciar el curso.",
+  "\"{concepto}\" constituye una base fundamental dentro de {tema} para el desarrollo del curso."
+];
+const VF_FALSE_TPLS = [
+  "El concepto de \"{concepto}\" no tiene ninguna relación con {tema} ni con el objetivo de aprendizaje planteado.",
+  "\"{concepto}\" puede omitirse por completo sin afectar el logro del objetivo de aprendizaje.",
+  "\"{concepto}\" es irrelevante para los saberes previos requeridos antes de iniciar el curso.",
+  "\"{concepto}\" contradice los principios básicos que se buscan desarrollar en {tema}."
+];
+const VF_EXPL_TRUE_TPL = "La afirmación es verdadera porque \"{concepto}\" contribuye directamente al logro del objetivo de aprendizaje: \"{objetivo}\".";
+const VF_EXPL_FALSE_TPL = "La afirmación es falsa porque \"{concepto}\" sí es relevante y necesario para alcanzar el objetivo de aprendizaje: \"{objetivo}\".";
+const VF_JUST_TPL = "Este ítem evalúa el reconocimiento de la importancia de \"{concepto}\" dentro de {tema} como saber previo indispensable para el curso.";
+
+/* ===================== BANCOS DE SUBTEMAS REALES POR DOMINIO ===================== */
+const DOMAIN_KEYWORDS = {
+  matematicas: ['matematic','algebra','aritmetic','calculo diferencial','calculo integral','geometria','trigonometri','numeros reales','numeros enteros','razonamiento cuantitativo'],
+  estadistica: ['estadistic','probabilidad'],
+  programacion: ['programacion','algoritmo','informatica','codigo','software','desarrollo de software','logica computacional'],
+  contabilidad: ['contabilidad','contable','finanza','financier'],
+  fisica: ['fisica','mecanica clasica','cinematica'],
+  quimica: ['quimica'],
+  biologia: ['biologia','genetica'],
+  lengua: ['lengua materna','comunicacion','redaccion','comprension lectora','ortografia','lenguaje'],
+  administracion: ['administracion','gestion empresarial','gestion de negocios',' negocios'],
+  marketing: ['marketing','mercadeo','mercadotecnia']
+};
+
+const DOMAIN_SUBTOPICS = {
+  estadistica: ["Media, mediana y moda","Distribución de frecuencias","Probabilidad básica","Variables cualitativas y cuantitativas","Desviación estándar","Muestra y población","Representación gráfica de datos","Correlación básica"],
+  programacion: ["Variables y tipos de datos","Estructuras condicionales","Estructuras de repetición (bucles)","Funciones y procedimientos","Arreglos y listas","Lógica booleana","Depuración de errores","Algoritmos básicos"],
+  contabilidad: ["Activos, pasivos y patrimonio","Estados financieros básicos","Partida doble","Cuentas por cobrar y pagar","Depreciación","Flujo de caja","Costos fijos y variables","Punto de equilibrio"],
+  fisica: ["Cinemática: velocidad y aceleración","Leyes de Newton","Energía cinética y potencial","Unidades de medida (SI)","Fuerza y masa","Movimiento rectilíneo uniforme","Trabajo y potencia"],
+  quimica: ["Tabla periódica","Enlaces químicos","Estados de la materia","Reacciones químicas","Concepto de mol","Ácidos y bases (pH)","Fórmulas químicas básicas"],
+  biologia: ["Célula y sus partes","ADN y herencia genética","Fotosíntesis","Sistemas del cuerpo humano","Clasificación de los seres vivos","Ecosistemas"],
+  lengua: ["Ortografía y acentuación","Estructura del párrafo","Comprensión lectora","Tipos de textos","Coherencia y cohesión","Gramática básica (sujeto y predicado)"],
+  administracion: ["Planeación estratégica","Proceso administrativo","Estructura organizacional","Toma de decisiones","Liderazgo y trabajo en equipo","Análisis FODA"],
+  marketing: ["Segmentación de mercado","Las 4P del marketing","Comportamiento del consumidor","Posicionamiento de marca","Marketing digital básico","Investigación de mercados"]
+};
+
+/* ===================== UTILIDADES ===================== */
+function escapeHtml(str){
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function fill(tpl, vars){
+  return tpl.replace(/\{(\w+)\}/g, (m,k)=> vars[k]!==undefined ? vars[k] : m);
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function pickRandom(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function cycleToLength(pool, len){
+  let out = [];
+  while(out.length < len) out.push(...shuffle(pool));
+  return out.slice(0, len);
+}
+function normalize(s){
+  return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+}
+function detectDomain(objetivo, tema){
+  const text = normalize(`${objetivo} ${tema}`);
+  for(const [domain, keywords] of Object.entries(DOMAIN_KEYWORDS)){
+    if(keywords.some(k=>text.includes(k))) return domain;
+  }
+  return null;
+}
+function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function randNonZero(min,max){ let v; do{ v=randInt(min,max); }while(v===0); return v; }
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+function simplifyFraction(num, den){
+  if(den<0){ den=-den; num=-num; }
+  const g = gcd(num,den) || 1;
+  num = num/g; den = den/g;
+  if(den===1) return `${num}`;
+  if(num===0) return '0';
+  return `${num}/${den}`;
+}
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++){ if(n%i===0) return false; } return true; }
+function finalizeDistractors(correctVal, rawCandidates, count){
+  count = count || 3;
+  const correctStr = String(correctVal);
+  const set = [];
+  for(const c of rawCandidates){
+    const s = String(c);
+    if(s !== correctStr && !set.includes(s)) set.push(s);
+    if(set.length >= count) break;
+  }
+  let extra = 1;
+  while(set.length < count && extra < 60){
+    let val = (typeof correctVal === 'number') ? correctVal + extra*3 + (extra%2===0?1:-1) : `${correctVal}_${extra}`;
+    const s = String(val);
+    if(s !== correctStr && !set.includes(s)) set.push(s);
+    extra++;
+  }
+  return set.slice(0,count);
+}
+
+/* ===================== GENERADORES DE MATEMÁTICAS (CONTENIDO REAL Y CALCULADO) ===================== */
+function genFactNegativos(){
+  const a = randNonZero(-20,20);
+  const b = randNonZero(-20,20);
+  const opKey = pickRandom(['+','-','×']);
+  let correct, sym=opKey;
+  if(opKey==='+') correct = a+b;
+  else if(opKey==='-') correct = a-b;
+  else correct = a*b;
+  const raw = [Math.abs(a)+Math.abs(b), Math.abs(a)-Math.abs(b), -correct, correct+randInt(2,5)];
+  const distractores = finalizeDistractors(correct, raw, 3);
+  const enunciadoPregunta = `¿Cuál es el resultado de (${a}) ${sym} (${b})?`;
+  return {
+    concepto: "Operaciones con números negativos",
+    enunciadoPregunta,
+    respuestaCorrecta: String(correct),
+    distractores,
+    explicacion: `Al operar con números negativos se deben aplicar las reglas de los signos: (${a}) ${sym} (${b}) = ${correct}.`,
+    justificacion: "Este ítem evalúa el manejo de las reglas de signos en operaciones con números negativos, un saber previo esencial en matemáticas fundamentales.",
+    statementTrue: `(${a}) ${sym} (${b}) = ${correct}`,
+    statementFalse: `(${a}) ${sym} (${b}) = ${distractores[0]}`
+  };
+}
+
+function genFactFracciones(){
+  const a = randNonZero(-9,9), b = randInt(2,9), c = randNonZero(-9,9), d = randInt(2,9);
+  const opKey = pickRandom(['+','-','×','÷']);
+  let correctText, distractoresRaw = [];
+  if(opKey==='+'){
+    correctText = simplifyFraction(a*d + c*b, b*d);
+    distractoresRaw = [simplifyFraction(a+c, b+d), simplifyFraction(a*d - c*b, b*d), simplifyFraction(a*c, b*d)];
+  } else if(opKey==='-'){
+    correctText = simplifyFraction(a*d - c*b, b*d);
+    distractoresRaw = [simplifyFraction(a-c, Math.abs(b-d)||(b+d)), simplifyFraction(a*d + c*b, b*d), simplifyFraction(a*c, b*d)];
+  } else if(opKey==='×'){
+    correctText = simplifyFraction(a*c, b*d);
+    distractoresRaw = [simplifyFraction(a*d, b*c || 1), simplifyFraction(a+c, b+d), simplifyFraction(a*c, b+d)];
+  } else {
+    correctText = simplifyFraction(a*d, b*c || 1);
+    distractoresRaw = [simplifyFraction(a*c, b*d), simplifyFraction(a+d, b+c || 1), simplifyFraction(a*d, b*d)];
+  }
+  const distractores = finalizeDistractors(correctText, distractoresRaw, 3);
+  const enunciadoPregunta = `¿Cuál es el resultado de ${a}/${b} ${opKey} ${c}/${d}? (expresa el resultado como fracción simplificada)`;
+  return {
+    concepto: "Operaciones con fracciones",
+    enunciadoPregunta,
+    respuestaCorrecta: correctText,
+    distractores,
+    explicacion: `Para resolver ${a}/${b} ${opKey} ${c}/${d} se aplica el procedimiento correspondiente a la operación y se simplifica el resultado, obteniendo ${correctText}.`,
+    justificacion: "Este ítem evalúa el manejo de operaciones con fracciones, un saber previo esencial en matemáticas fundamentales.",
+    statementTrue: `${a}/${b} ${opKey} ${c}/${d} = ${correctText}`,
+    statementFalse: `${a}/${b} ${opKey} ${c}/${d} = ${distractores[0]}`
+  };
+}
+
+function genFactValorAbsoluto(){
+  const n = randNonZero(-20,20);
+  const correct = Math.abs(n);
+  const raw = [-correct, n, correct+randInt(1,3)];
+  const distractores = finalizeDistractors(correct, raw, 3);
+  return {
+    concepto: "Valor absoluto",
+    enunciadoPregunta: `¿Cuál es el valor absoluto de ${n}?`,
+    respuestaCorrecta: String(correct),
+    distractores,
+    explicacion: `El valor absoluto representa la distancia de un número al cero en la recta numérica, por lo que siempre es positivo o cero. |${n}| = ${correct}.`,
+    justificacion: "Este ítem evalúa la comprensión del valor absoluto como saber previo esencial en matemáticas fundamentales.",
+    statementTrue: `|${n}| = ${correct}`,
+    statementFalse: `|${n}| = ${distractores[0]}`
+  };
+}
+
+function genFactFunciones(){
+  const a = randNonZero(-6,6), b = randInt(-10,10), x0 = randInt(-6,6);
+  const correct = a*x0 + b;
+  const bTerm = b>=0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+  const raw = [a*x0, a*(x0+b), correct+randInt(2,4), a+x0+b];
+  const distractores = finalizeDistractors(correct, raw, 3);
+  return {
+    concepto: "Definición y evaluación de funciones",
+    enunciadoPregunta: `Si f(x) = ${a}x ${bTerm}, ¿cuál es el valor de f(${x0})?`,
+    respuestaCorrecta: String(correct),
+    distractores,
+    explicacion: `Para evaluar la función se sustituye x por ${x0}: f(${x0}) = ${a}(${x0}) ${bTerm} = ${correct}.`,
+    justificacion: "Este ítem evalúa la comprensión de la definición y evaluación de funciones, un saber previo esencial en matemáticas fundamentales.",
+    statementTrue: `Si f(x) = ${a}x ${bTerm}, entonces f(${x0}) = ${correct}.`,
+    statementFalse: `Si f(x) = ${a}x ${bTerm}, entonces f(${x0}) = ${distractores[0]}.`
+  };
+}
+
+function genFactPotencias(){
+  if(Math.random()<0.5){
+    const base = randInt(2,6), exp = randInt(2,4);
+    const correct = Math.pow(base,exp);
+    const raw = [base*exp, Math.pow(base,exp-1), Math.pow(base+1,exp)];
+    const distractores = finalizeDistractors(correct, raw, 3);
+    return {
+      concepto: "Potenciación y radicación",
+      enunciadoPregunta: `¿Cuál es el resultado de ${base}^${exp}?`,
+      respuestaCorrecta: String(correct),
+      distractores,
+      explicacion: `${base}^${exp} significa multiplicar ${base} por sí mismo ${exp} veces, lo cual da como resultado ${correct}.`,
+      justificacion: "Este ítem evalúa el manejo de la potenciación, un saber previo esencial en matemáticas fundamentales.",
+      statementTrue: `${base}^${exp} = ${correct}`,
+      statementFalse: `${base}^${exp} = ${distractores[0]}`
+    };
+  } else {
+    const squares = [4,9,16,25,36,49,64,81,100,121,144,169];
+    const n = pickRandom(squares);
+    const correct = Math.sqrt(n);
+    const raw = [correct+1, Math.max(correct-1,0), correct+2];
+    const distractores = finalizeDistractors(correct, raw, 3);
+    return {
+      concepto: "Potenciación y radicación",
+      enunciadoPregunta: `¿Cuál es la raíz cuadrada de ${n}?`,
+      respuestaCorrecta: String(correct),
+      distractores,
+      explicacion: `La raíz cuadrada de ${n} es ${correct}, ya que ${correct} × ${correct} = ${n}.`,
+      justificacion: "Este ítem evalúa el manejo de la radicación, un saber previo esencial en matemáticas fundamentales.",
+      statementTrue: `√${n} = ${correct}`,
+      statementFalse: `√${n} = ${distractores[0]}`
+    };
+  }
+}
+
+function genFactPorcentajes(){
+  const base = randInt(2,50)*10;
+  const percent = pickRandom([5,10,15,20,25,30,40,50,75]);
+  const correct = Math.round(base*percent/100);
+  const raw = [Math.round(base*percent), Math.round(base-percent), Math.round(base*percent/10), Math.round(base+percent)];
+  const distractores = finalizeDistractors(correct, raw, 3);
+  return {
+    concepto: "Porcentajes",
+    enunciadoPregunta: `¿Cuánto es el ${percent}% de ${base}?`,
+    respuestaCorrecta: String(correct),
+    distractores,
+    explicacion: `Para calcular el ${percent}% de ${base}, se multiplica ${base} × ${percent}/100 = ${correct}.`,
+    justificacion: "Este ítem evalúa el manejo del cálculo de porcentajes, un saber previo esencial en matemáticas fundamentales.",
+    statementTrue: `El ${percent}% de ${base} es ${correct}.`,
+    statementFalse: `El ${percent}% de ${base} es ${distractores[0]}.`
+  };
+}
+
+function genFactEcuaciones(){
+  const xSol = randInt(-10,10);
+  const a = randInt(2,9);
+  const b = randInt(-15,15);
+  const c = a*xSol + b;
+  const bTerm = b>=0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+  const raw = [xSol+1, xSol-1, -xSol, Math.round(c/a)];
+  const distractores = finalizeDistractors(xSol, raw, 3);
+  return {
+    concepto: "Ecuaciones lineales simples",
+    enunciadoPregunta: `Resuelve para x: ${a}x ${bTerm} = ${c}`,
+    respuestaCorrecta: String(xSol),
+    distractores,
+    explicacion: `Para resolver, se despeja x: ${a}x = ${c - b} → x = ${c-b} / ${a} = ${xSol}.`,
+    justificacion: "Este ítem evalúa la resolución de ecuaciones lineales simples, un saber previo esencial en matemáticas fundamentales.",
+    statementTrue: `La solución de ${a}x ${bTerm} = ${c} es x = ${xSol}.`,
+    statementFalse: `La solución de ${a}x ${bTerm} = ${c} es x = ${distractores[0]}.`
+  };
+}
+
+function genFactJerarquia(){
+  const a = randInt(2,9), b = randInt(2,9), c = randInt(2,9), d = randInt(2,9);
+  const variant = pickRandom(['t1','t2','t3']);
+  let expr, correct, wrong;
+  if(variant==='t1'){ expr = `${a} + ${b} × ${c}`; correct = a + b*c; wrong = (a+b)*c; }
+  else if(variant==='t2'){ expr = `${a} × ${b} + ${c}`; correct = a*b + c; wrong = a*(b+c); }
+  else { expr = `${a} + ${b} × ${c} - ${d}`; correct = a + b*c - d; wrong = ((a+b)*c) - d; }
+  const raw = [wrong, correct+randInt(2,4), correct-randInt(2,4)];
+  const distractores = finalizeDistractors(correct, raw, 3);
+  return {
+    concepto: "Jerarquía de operaciones (PEMDAS)",
+    enunciadoPregunta: `¿Cuál es el resultado de ${expr}?`,
+    respuestaCorrecta: String(correct),
+    distractores,
+    explicacion: `Según la jerarquía de operaciones, primero se resuelven las multiplicaciones y divisiones, y luego las sumas y restas de izquierda a derecha: ${expr} = ${correct}.`,
+    justificacion: "Este ítem evalúa la aplicación correcta de la jerarquía de operaciones, un saber previo esencial en matemáticas fundamentales.",
+    statementTrue: `${expr} = ${correct}`,
+    statementFalse: `${expr} = ${wrong}`
+  };
+}
+
+function genFactProporciones(){
+  const cantidadBase = randInt(2,9);
+  const precioUnitario = randInt(2,9);
+  const valorBase = cantidadBase * precioUnitario;
+  let cantidadPregunta = randInt(2,15);
+  while(cantidadPregunta === cantidadBase) cantidadPregunta = randInt(2,15);
+  const correct = precioUnitario * cantidadPregunta;
+  const raw = [valorBase + cantidadPregunta, cantidadPregunta*cantidadBase, correct+randInt(2,6), Math.round(valorBase*cantidadPregunta/(cantidadBase+1))];
+  const distractores = finalizeDistractors(correct, raw, 3);
+  return {
+    concepto: "Razones y proporciones",
+    enunciadoPregunta: `Si ${cantidadBase} unidades de un producto cuestan $${valorBase}, ¿cuánto cuestan ${cantidadPregunta} unidades del mismo producto al mismo precio por unidad?`,
+    respuestaCorrecta: `$${correct}`,
+    distractores: distractores.map(d=>`$${d}`),
+    explicacion: `El precio por unidad es $${valorBase}/${cantidadBase} = $${precioUnitario}. Multiplicando por ${cantidadPregunta} unidades se obtiene $${correct}.`,
+    justificacion: "Este ítem evalúa el razonamiento proporcional, un saber previo esencial en matemáticas fundamentales.",
+    statementTrue: `Si ${cantidadBase} unidades cuestan $${valorBase}, entonces ${cantidadPregunta} unidades cuestan $${correct}.`,
+    statementFalse: `Si ${cantidadBase} unidades cuestan $${valorBase}, entonces ${cantidadPregunta} unidades cuestan $${distractores[0]}.`
+  };
+}
+
+function genFactPrimos(){
+  const primos = [2,3,5,7,11,13,17,19,23,29,31,37,41,43];
+  const correct = pickRandom(primos);
+  const compuestos = [];
+  while(compuestos.length < 3){
+    const n = randInt(4,50);
+    if(!isPrime(n) && n!==correct && !compuestos.includes(n)) compuestos.push(n);
+  }
+  return {
+    concepto: "Números primos",
+    enunciadoPregunta: `¿Cuál de los siguientes números es un número primo?`,
+    respuestaCorrecta: String(correct),
+    distractores: compuestos.map(String),
+    explicacion: `Un número primo es aquel que solo es divisible por 1 y por sí mismo. ${correct} cumple esta condición, mientras que los demás tienen otros divisores.`,
+    justificacion: "Este ítem evalúa el reconocimiento de números primos, un saber previo esencial en matemáticas fundamentales.",
+    statementTrue: `${correct} es un número primo.`,
+    statementFalse: `${compuestos[0]} es un número primo.`
+  };
+}
+
+function genFactConjuntos(){
+  const pares = [
+    ["-5","Números enteros"], ["3/4","Números racionales"], ["√2","Números irracionales"],
+    ["7","Números naturales"], ["-2/3","Números racionales"], ["π","Números irracionales"],
+    ["0","Números enteros"], ["-10","Números enteros"]
+  ];
+  const [numero, correcto] = pickRandom(pares);
+  const todos = ["Números naturales","Números enteros","Números racionales","Números irracionales"];
+  const distractores = todos.filter(s=>s!==correcto);
+  return {
+    concepto: "Conjuntos numéricos",
+    enunciadoPregunta: `¿A qué conjunto numérico pertenece principalmente el número ${numero}?`,
+    respuestaCorrecta: correcto,
+    distractores,
+    explicacion: `El número ${numero} pertenece al conjunto de los ${correcto.toLowerCase()}, de acuerdo con sus propiedades matemáticas.`,
+    justificacion: "Este ítem evalúa el reconocimiento de los conjuntos numéricos, un saber previo esencial en matemáticas fundamentales.",
+    statementTrue: `${numero} pertenece al conjunto de los ${correcto.toLowerCase()}.`,
+    statementFalse: `${numero} pertenece al conjunto de los ${distractores[0].toLowerCase()}.`
+  };
+}
+
+function genFactNotacionCientifica(){
+  const exp = randInt(2,6);
+  const d1 = randInt(1,9), d2 = randInt(0,9);
+  const numero = d1*Math.pow(10,exp) + d2*Math.pow(10,exp-1);
+  const mantisa = `${d1}.${d2}`;
+  const raw = [exp-1, exp+1, exp+2];
+  const distractores = finalizeDistractors(exp, raw, 3);
+  return {
+    concepto: "Notación científica",
+    enunciadoPregunta: `Al expresar el número ${numero} en notación científica estándar (un solo dígito distinto de cero antes del punto decimal), ¿cuál es el exponente de 10?`,
+    respuestaCorrecta: String(exp),
+    distractores,
+    explicacion: `${numero} en notación científica se escribe como ${mantisa} × 10^${exp}, ya que se desplaza el punto decimal ${exp} lugares para dejar un solo dígito antes de él.`,
+    justificacion: "Este ítem evalúa el manejo de la notación científica, un saber previo esencial en matemáticas fundamentales.",
+    statementTrue: `El número ${numero} equivale a ${mantisa} × 10^${exp}.`,
+    statementFalse: `El número ${numero} equivale a ${mantisa} × 10^${distractores[0]}.`
+  };
+}
+
+const MATH_GENERATORS = [
+  genFactNegativos, genFactFracciones, genFactValorAbsoluto, genFactFunciones,
+  genFactPotencias, genFactPorcentajes, genFactEcuaciones, genFactJerarquia,
+  genFactProporciones, genFactPrimos, genFactConjuntos, genFactNotacionCientifica
+];
+
+function buildMCFromFact(fact){
+  let opciones = shuffle([
+    {text: fact.respuestaCorrecta, correct:true},
+    ...fact.distractores.slice(0,3).map(d=>({text:d, correct:false}))
+  ]);
+  const correctIndex = opciones.findIndex(o=>o.correct);
+  return {
+    aspectShort: fact.concepto,
+    retoLabel: null,
+    enunciado: fact.enunciadoPregunta,
+    opciones: opciones.map(o=>o.text),
+    correctIndex,
+    explicacion: fact.explicacion,
+    justificacion: fact.justificacion
+  };
+}
+function buildVFFromFact(fact, wantTrue){
+  return {
+    aspectShort: fact.concepto,
+    enunciado: wantTrue ? fact.statementTrue : fact.statementFalse,
+    correctBool: wantTrue,
+    explicacion: wantTrue ? `Es correcto: ${fact.explicacion}` : `Es incorrecto: ${fact.explicacion}`,
+    justificacion: fact.justificacion
+  };
+}
+
+/* ===================== GENERACIÓN DEL DIAGNÓSTICO ===================== */
+function generarPreguntasMatematicas(tipo, cantidad){
+  const genCycle = cycleToLength(MATH_GENERATORS, cantidad);
+  let preguntas = [];
+  if(tipo === 'mc' || tipo === 'gamificado'){
+    for(let i=0;i<cantidad;i++){
+      const fact = genCycle[i]();
+      const built = buildMCFromFact(fact);
+      built.retoLabel = tipo==='gamificado' ? `Reto ${i+1}: ${fact.concepto}` : null;
+      preguntas.push(built);
+    }
+  } else if(tipo === 'vf'){
+    let trueCount = Math.floor(cantidad/2), falseCount = cantidad - trueCount;
+    if(Math.random() < 0.5){ const t=trueCount; trueCount=falseCount; falseCount=t; }
+    const truthArray = shuffle([...Array(trueCount).fill(true), ...Array(falseCount).fill(false)]);
+    for(let i=0;i<cantidad;i++){
+      const fact = genCycle[i]();
+      preguntas.push(buildVFFromFact(fact, truthArray[i]));
+    }
+  }
+  return preguntas;
+}
+
+function generarPreguntasGenericas(tipo, cantidad, objetivo, tema, conceptPool){
+  const items = [];
+  if(conceptPool){
+    const cycled = cycleToLength(conceptPool, cantidad);
+    for(let i=0;i<cantidad;i++) items.push({aspectShort: cycled[i], concepto: cycled[i]});
+  } else {
+    const aspectsCycled = cycleToLength(ASPECTS, cantidad);
+    for(let i=0;i<cantidad;i++) items.push({aspectShort: aspectsCycled[i].short, concepto: `${aspectsCycled[i].short} de ${tema}`});
+  }
+
+  let preguntas = [];
+  if(tipo === 'mc' || tipo === 'gamificado'){
+    const stemPool = tipo === 'mc' ? MC_STEMS : GAM_STEMS;
+    const stems = cycleToLength(stemPool, cantidad);
+    for(let i=0;i<cantidad;i++){
+      const {aspectShort, concepto} = items[i];
+      const enunciado = fill(stems[i], {concepto, tema});
+      const correctTpl = pickRandom(MC_CORRECT_TPLS);
+      const distractorTpls = shuffle(MC_DISTRACTOR_TPLS).slice(0,3);
+      let opciones = [
+        {text: fill(correctTpl, {concepto}), correct:true},
+        ...distractorTpls.map(t=>({text: fill(t,{concepto}), correct:false}))
+      ];
+      opciones = shuffle(opciones);
+      const correctIndex = opciones.findIndex(o=>o.correct);
+      preguntas.push({
+        aspectShort,
+        retoLabel: tipo==='gamificado' ? `Reto ${i+1}: ${aspectShort}` : null,
+        enunciado,
+        opciones: opciones.map(o=>o.text),
+        correctIndex,
+        explicacion: fill(MC_EXPL_TPL, {concepto, tema, objetivo}),
+        justificacion: fill(MC_JUST_TPL, {concepto, tema})
+      });
+    }
+  } else if (tipo === 'vf'){
+    let trueCount = Math.floor(cantidad/2);
+    let falseCount = cantidad - trueCount;
+    if(Math.random() < 0.5){ const t=trueCount; trueCount=falseCount; falseCount=t; }
+    const truthArray = shuffle([...Array(trueCount).fill(true), ...Array(falseCount).fill(false)]);
+    for(let i=0;i<cantidad;i++){
+      const {aspectShort, concepto} = items[i];
+      const isTrue = truthArray[i];
+      const tpl = isTrue ? pickRandom(VF_TRUE_TPLS) : pickRandom(VF_FALSE_TPLS);
+      preguntas.push({
+        aspectShort,
+        enunciado: fill(tpl, {concepto, tema}),
+        correctBool: isTrue,
+        explicacion: fill(isTrue?VF_EXPL_TRUE_TPL:VF_EXPL_FALSE_TPL, {concepto, tema, objetivo}),
+        justificacion: fill(VF_JUST_TPL, {concepto, tema})
+      });
+    }
+  }
+  return preguntas;
+}
+
+function generarDiagnostico(objetivoRaw, tematicaRaw, tipo, cantidad){
+  const objetivo = escapeHtml(objetivoRaw.trim());
+  const tema = escapeHtml(tematicaRaw.trim());
+  const domain = detectDomain(objetivoRaw, tematicaRaw);
+
+  let preguntas;
+  if(domain === 'matematicas'){
+    preguntas = generarPreguntasMatematicas(tipo, cantidad);
+  } else {
+    const conceptPool = (domain && DOMAIN_SUBTOPICS[domain]) ? DOMAIN_SUBTOPICS[domain] : null;
+    preguntas = generarPreguntasGenericas(tipo, cantidad, objetivo, tema, conceptPool);
+  }
+
+  // Verificación de calidad: eliminar posibles duplicados de enunciado
+  const seen = new Set();
+  preguntas.forEach((p, idx)=>{
+    let key = p.enunciado;
+    let n = 1;
+    while(seen.has(key)){
+      key = p.enunciado + ` (variante ${n+1})`;
+      n++;
+    }
+    seen.add(key);
+    p.enunciado = key;
+  });
+
+  const diagnostic = { tipo, objetivo, tema, cantidad, preguntas, domain };
+  if(tipo === 'mc') diagnostic.caso = fill(pickRandom(CASE_TPLS), {tema, objetivo});
+  if(tipo === 'gamificado') diagnostic.narrativa = fill(pickRandom(NARRATIVE_TPLS), {tema, objetivo});
+  return diagnostic;
+}
+
+/* ===================== PERSISTENCIA LOCAL ===================== */
+function saveState(){
+  try{ localStorage.setItem('diag_app_state', JSON.stringify(state)); }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem('diag_app_state');
+    if(raw){
+      const saved = JSON.parse(raw);
+      Object.assign(state, saved);
+    }
+  }catch(e){}
+}
+
+/* ===================== NAVEGACIÓN DE PESTAÑAS ===================== */
+function irATab(name){
+  document.getElementById('panelConfig').classList.toggle('active', name==='config');
+  document.getElementById('panelResolve').classList.toggle('active', name==='resolve');
+  document.getElementById('tabBtnConfig').classList.toggle('active', name==='config');
+  document.getElementById('tabBtnResolve').classList.toggle('active', name==='resolve');
+  if(name==='resolve') renderResolve();
+}
+
+function seleccionarTipo(tipo){
+  state.tipoSeleccionado = tipo;
+  document.querySelectorAll('.tipo-card').forEach(c=>{
+    c.classList.toggle('selected', c.dataset.tipo === tipo);
+  });
+}
+
+/* ===================== GENERAR (BOTÓN) ===================== */
+function onGenerar(){
+  const objetivo = document.getElementById('inputObjetivo').value;
+  const tematica = document.getElementById('inputTematica').value;
+  const cantidad = parseInt(document.getElementById('inputCantidad').value, 10);
+  const tipo = state.tipoSeleccionado;
+  const errorBox = document.getElementById('errorBox');
+  const qualityBox = document.getElementById('qualityBox');
+
+  if(!objetivo.trim() || !tematica.trim() || !tipo){
+    errorBox.style.display = 'block';
+    errorBox.textContent = 'Por favor completa el objetivo de aprendizaje, la temática y selecciona un tipo de diagnóstico.';
+    qualityBox.style.display = 'none';
+    return;
+  }
+  errorBox.style.display = 'none';
+
+  const btn = document.getElementById('btnGenerar');
+  btn.disabled = true;
+  btn.textContent = 'Generando actividad...';
+
+  setTimeout(()=>{
+    const diagnostic = generarDiagnostico(objetivo, tematica, tipo, cantidad);
+    state.diagnostic = diagnostic;
+    state.answers = new Array(cantidad).fill(null);
+    state.currentIndex = 0;
+    state.finished = false;
+    state.results = null;
+    saveState();
+
+    btn.disabled = false;
+    btn.textContent = 'Generar diagnóstico';
+    qualityBox.style.display = 'block';
+
+    irATab('resolve');
+  }, 500);
+}
+
+/* ===================== RENDER: RESOLVER ===================== */
+function tipoLabel(tipo){
+  return tipo==='mc' ? 'Selección múltiple basada en caso' : tipo==='vf' ? 'Verdadero / Falso' : 'Diagnóstico gamificado';
+}
+
+function renderResolve(){
+  const container = document.getElementById('resolveContent');
+  const diag = state.diagnostic;
+
+  if(!diag){
+    container.innerHTML = `
+      <div class="card empty-state">
+        <span class="emoji">🧭</span>
+        <p>Aún no has generado ninguna actividad.<br>Ve a la pestaña <b>1. Configuración</b> para crear tu diagnóstico.</p>
+      </div>`;
+    return;
+  }
+
+  if(state.finished && state.results){
+    renderResultados(container, diag, state.results);
+    return;
+  }
+
+  const total = diag.preguntas.length;
+  const answeredCount = state.answers.filter(a=>a!==null && a!==undefined).length;
+  const idx = state.currentIndex;
+  const p = diag.preguntas[idx];
+  const pct = Math.round((answeredCount/total)*100);
+
+  let contextBox = '';
+  if(diag.tipo === 'mc'){
+    contextBox = `<details class="context-box" open><summary>📄 Caso contextualizado</summary><p>${diag.caso}</p></details>`;
+  } else if(diag.tipo === 'gamificado'){
+    contextBox = `<details class="context-box" open><summary>🗺️ Narrativa de la misión</summary><p>${diag.narrativa}</p></details>`;
+  }
+
+  let optionsHtml = '';
+  if(diag.tipo === 'vf'){
+    const sel = state.answers[idx];
+    optionsHtml = `
+      <div class="vf-grid">
+        <button class="vf-btn ${sel===true?'selected':''}" onclick="selectVF(true)">✅ Verdadero</button>
+        <button class="vf-btn ${sel===false?'selected':''}" onclick="selectVF(false)">❌ Falso</button>
+      </div>`;
+  } else {
+    const sel = state.answers[idx];
+    optionsHtml = p.opciones.map((opt,i)=>`
+      <button class="option-btn ${sel===i?'selected':''}" onclick="selectOption(${i})">${String.fromCharCode(65+i)}. ${opt}</button>
+    `).join('');
+  }
+
+  const retoHtml = p.retoLabel ? `<span class="reto-label">${p.retoLabel}</span>` : '';
+  const allAnswered = answeredCount === total;
+
+  container.innerHTML = `
+    <div class="card">
+      <span class="badge">${tipoLabel(diag.tipo)}</span>
+      <div class="progress-wrap" style="margin-top:14px;">
+        <div class="progress-label"><span>Progreso</span><span>${answeredCount} / ${total} respondidas</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>
+
+      ${contextBox}
+
+      <div class="progress-label" style="margin-bottom:10px;"><span>Pregunta ${idx+1} de ${total}</span></div>
+      ${retoHtml}
+      <p class="question-text">${p.enunciado}</p>
+      ${optionsHtml}
+
+      <div class="nav-row">
+        <button class="btn btn-outline" onclick="goPrev()" ${idx===0?'disabled':''}>← Anterior</button>
+        <button class="btn btn-outline" onclick="goNext()" ${idx===total-1?'disabled':''}>Siguiente →</button>
+      </div>
+      <div class="finish-row">
+        <button class="btn btn-primary" onclick="finalizarDiagnostico()" ${allAnswered?'':'disabled'}>Finalizar diagnóstico</button>
+        ${allAnswered ? '' : `<div class="finish-hint">Responde todas las preguntas para poder finalizar.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(i){
+  state.answers[state.currentIndex] = i;
+  saveState();
+  renderResolve();
+}
+function selectVF(val){
+  state.answers[state.currentIndex] = val;
+  saveState();
+  renderResolve();
+}
+function goPrev(){
+  if(state.currentIndex > 0){ state.currentIndex--; saveState(); renderResolve(); }
+}
+function goNext(){
+  const total = state.diagnostic.preguntas.length;
+  if(state.currentIndex < total-1){ state.currentIndex++; saveState(); renderResolve(); }
+}
+
+/* ===================== FINALIZAR Y RETROALIMENTACIÓN ===================== */
+function finalizarDiagnostico(){
+  const diag = state.diagnostic;
+  const total = diag.preguntas.length;
+  let score = 0;
+  const detalle = diag.preguntas.map((p,i)=>{
+    const userAns = state.answers[i];
+    let correct, userText, correctText;
+    if(diag.tipo === 'vf'){
+      correct = userAns === p.correctBool;
+      userText = userAns===true ? 'Verdadero' : (userAns===false ? 'Falso' : 'Sin responder');
+      correctText = p.correctBool ? 'Verdadero' : 'Falso';
+    } else {
+      correct = userAns === p.correctIndex;
+      userText = (userAns!==null && userAns!==undefined) ? p.opciones[userAns] : 'Sin responder';
+      correctText = p.opciones[p.correctIndex];
+    }
+    if(correct) score++;
+    return { pregunta:p, userText, correctText, correct };
+  });
+
+  const pct = Math.round((score/total)*100);
+
+  const statsMap = {};
+  diag.preguntas.forEach((p,i)=>{
+    if(!statsMap[p.aspectShort]) statsMap[p.aspectShort] = {correct:0, total:0};
+    statsMap[p.aspectShort].total++;
+    if(detalle[i].correct) statsMap[p.aspectShort].correct++;
+  });
+
+  const dominio = [], fortalecer = [];
+  Object.entries(statsMap).forEach(([aspect, s])=>{
+    const ratio = s.correct / s.total;
+    if(ratio >= 0.7) dominio.push(aspect); else fortalecer.push(aspect);
+  });
+
+  let sugerencias = fortalecer.slice(0,4).map(a=>
+    `Repasa material introductorio sobre ${a.toLowerCase()} relacionado con ${diag.tema} antes de iniciar el curso.`
+  );
+  if(sugerencias.length === 0){
+    sugerencias = [`Continúa profundizando en ${diag.tema} para consolidar tus conocimientos antes de iniciar el curso.`];
+  }
+  if(dominio.length === 0){
+    dominio.push('Aún no se identifican dominios consolidados; se recomienda un repaso general antes de iniciar el curso.');
+  }
+
+  state.results = { score, total, pct, detalle, dominio, fortalecer, sugerencias };
+  state.finished = true;
+  saveState();
+  renderResolve();
+}
+
+function renderResultados(container, diag, results){
+  const dominioTags = results.dominio.map(d=>`<span class="tag good">✔ ${d}</span>`).join('');
+  const fortalecerTags = results.fortalecer.length
+    ? results.fortalecer.map(d=>`<span class="tag bad">⚠ ${d}</span>`).join('')
+    : `<span class="tag good">Sin aspectos críticos por reforzar</span>`;
+  const sugerenciasList = results.sugerencias.map(s=>`<li>${s}</li>`).join('');
+
+  const detalleHtml = results.detalle.map((d,i)=>`
+    <details class="q-detail">
+      <summary><span class="${d.correct?'icon-ok':'icon-bad'}">${d.correct?'✅':'❌'}</span> Pregunta ${i+1}: ${d.pregunta.enunciado}</summary>
+      <div class="body">
+        <div class="row"><b>Tu respuesta:</b> ${d.userText}</div>
+        <div class="row"><b>Respuesta correcta:</b> ${d.correctText}</div>
+        <div class="row"><b>Explicación:</b> ${d.pregunta.explicacion}</div>
+        <div class="row"><b>Justificación conceptual:</b> ${d.pregunta.justificacion}</div>
+      </div>
+    </details>
+  `).join('');
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="result-summary">
+        <div class="score-circle" style="--pct:${results.pct}%">
+          <span>${results.pct}%<small>${results.score} / ${results.total} correctas</small></span>
+        </div>
+        <span class="badge">${tipoLabel(diag.tipo)}</span>
+      </div>
+
+      <div class="section-title">Conocimientos que demuestras dominar</div>
+      <div class="tag-row">${dominioTags}</div>
+
+      <div class="section-title">Aspectos que requieren fortalecimiento</div>
+      <div class="tag-row">${fortalecerTags}</div>
+
+      <div class="section-title">Sugerencias de estudio antes de iniciar el curso</div>
+      <ul class="simple-list">${sugerenciasList}</ul>
+
+      <div class="callout">
+        🌱 Recuerda: el propósito de este diagnóstico es <b>orientar tu aprendizaje</b> y reconocer tus saberes previos, no asignar una calificación. ¡Cada respuesta te acerca más a tu objetivo de aprendizaje!
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-top:0;">Retroalimentación por pregunta</div>
+      ${detalleHtml}
+    </div>
+
+    <button class="btn btn-secondary" style="width:100%;" onclick="irATab('config')">← Volver a Configuración para generar un nuevo diagnóstico</button>
+  `;
+}
+
+/* ===================== INICIALIZACIÓN ===================== */
+window.addEventListener('DOMContentLoaded', ()=>{
+  loadState();
+  if(state.diagnostic){
+    document.getElementById('qualityBox').style.display = 'block';
+  }
+  renderResolve();
+});
+</script>
+</body>
+</html>

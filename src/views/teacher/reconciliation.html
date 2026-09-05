@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resultados históricos | Panel docente</title>
+    <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
+    <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
+    <link rel="stylesheet" href="{{BASE}}/css/panel.css" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar"></header>
+
+    <main class="shell">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb"><a href="{{BASE}}/docente">Mis materias</a> ›</div>
+          <h1>Resultados históricos</h1>
+          <p>
+            Resultados del quiz anterior, importados sin modificar. Asócialos a
+            estudiantes reales o márcalos como no asignables.
+          </p>
+        </div>
+      </div>
+
+      <div id="alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <section class="card">
+        <div class="stat-row">
+          <div class="stat">
+            <div class="value" id="statTotal">—</div>
+            <div class="label">Registros</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statAssigned">—</div>
+            <div class="label">Asociados</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statUnassignable">—</div>
+            <div class="label">No asignables</div>
+          </div>
+          <div class="stat">
+            <div class="value" id="statPending">—</div>
+            <div class="label">Pendientes</div>
+          </div>
+        </div>
+
+        <p class="card-hint">
+          Los registros marcados como <span class="badge warn">Parece grupo</span> nombran a
+          varios estudiantes a la vez. Estos no se pueden asociar a una sola persona; márcalos
+          como no asignables para dejar constancia de que los revisaste.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Nombre registrado</th>
+                <th scope="col" class="numeric">Nota</th>
+                <th scope="col">Asociado a</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="assignDialog">
+      <form class="dialog-body" id="assignForm" method="dialog">
+        <h2>Asociar resultado</h2>
+        <p class="card-hint" id="assignSubtitle"></p>
+
+        <div id="assignAlert" class="alert" role="alert"></div>
+
+        <div class="field">
+          <label for="searchInput">Buscar estudiante</label>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Nombre o correo"
+            autocomplete="off"
+          />
+          <p class="hint">Escribe al menos 2 caracteres.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <tbody id="candidatesBody"></tbody>
+          </table>
+        </div>
+
+        <div class="btn-row" style="margin-top: 1rem">
+          <button class="btn danger" id="markUnassignableBtn" type="button">
+            Marcar como no asignable
+          </button>
+          <button class="btn" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="{{BASE}}/js/pages/teacher-reconciliation.js"></script>
+  </body>
+</html>

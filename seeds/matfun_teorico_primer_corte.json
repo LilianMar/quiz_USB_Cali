@@ -1,0 +1,1044 @@
+{
+  "questions": [
+    {
+      "question": "¿Cual es el simbolo que representa al conjunto de los numeros naturales?",
+      "options": [
+        "\\(\\mathbb{Z}\\)",
+        "\\(\\mathbb{N}\\)",
+        "\\(\\mathbb{Q}\\)",
+        "\\(\\mathbb{R}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El simbolo \\(\\mathbb{N}\\) representa al conjunto de los numeros naturales: \\(\\{1, 2, 3, 4, \\ldots\\}\\).",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "¿Cual de los siguientes conjuntos incluye a los numeros negativos, el cero y los positivos enteros?",
+      "options": [
+        "Naturales \\(\\mathbb{N}\\)",
+        "Enteros \\(\\mathbb{Z}\\)",
+        "Irracionales (I)",
+        "Complejos \\(\\mathbb{C}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El conjunto de los numeros enteros \\(\\mathbb{Z} = \\{\\ldots, -3, -2, -1, 0, 1, 2, 3, \\ldots\\}\\) incluye negativos, cero y positivos.",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "Los numeros racionales se representan con el simbolo:",
+      "options": [
+        "\\(\\mathbb{R}\\)",
+        "\\(\\mathbb{Z}\\)",
+        "\\(\\mathbb{Q}\\)",
+        "\\(\\mathbb{N}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "El conjunto de los numeros racionales se denota con \\(\\mathbb{Q}\\), del ingles 'quotient' (cociente).",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "Un numero racional se define como el cociente de dos numeros enteros donde:",
+      "options": [
+        "El numerador debe ser diferente de cero",
+        "Ambos deben ser positivos",
+        "El denominador debe ser diferente de cero",
+        "Ambos deben ser negativos"
+      ],
+      "answerIndex": 2,
+      "explanation": "\\(\\mathbb{Q} = \\{m/n \\mid m, n \\in \\mathbb{Z},\\, n \\neq 0\\}\\). El denominador nunca puede ser cero porque la division entre cero no esta definida.",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "¿Cual de los siguientes numeros es IRRACIONAL?",
+      "options": [
+        "0.75",
+        "\\(\\frac{3}{4}\\)",
+        "\\(\\sqrt{2}\\)",
+        "-5"
+      ],
+      "answerIndex": 2,
+      "explanation": "\\(\\sqrt{2} = 1.414213...\\) tiene una expansion decimal infinita y no periodica, por lo que es irracional.",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "La union de los numeros racionales e irracionales forma:",
+      "options": [
+        "Los numeros complejos \\(\\mathbb{C}\\)",
+        "Los numeros enteros \\(\\mathbb{Z}\\)",
+        "Los numeros reales \\(\\mathbb{R}\\)",
+        "Los numeros naturales \\(\\mathbb{N}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Por definicion, \\(\\mathbb{R} = \\mathbb{Q} \\cup I\\), es decir, los numeros reales son la union de racionales e irracionales.",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "El valor absoluto de un numero representa:",
+      "options": [
+        "El opuesto del numero",
+        "La distancia del numero al cero en la recta real",
+        "El inverso multiplicativo del numero",
+        "El cuadrado del numero"
+      ],
+      "answerIndex": 1,
+      "explanation": "El valor absoluto |a| es la distancia del numero 'a' al cero en la recta real, por eso siempre es no negativo.",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "El valor de \\(|-7|\\) es:",
+      "options": [
+        "-7",
+        "7",
+        "0",
+        "\\(\\frac{1}{7}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El valor absoluto de un numero negativo es su opuesto (positivo): \\(|-7| = 7\\).",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "La propiedad conmutativa de la adicion establece que:",
+      "options": [
+        "\\(a + (b + c) = (a + b) + c\\)",
+        "\\(a + b = b + a\\)",
+        "\\(a \\cdot (b + c) = ab + ac\\)",
+        "\\(a + 0 = a\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La propiedad conmutativa de la adicion dice que el orden de los sumandos no altera la suma: \\(a + b = b + a\\).",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "El elemento neutro de la multiplicacion es:",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "El mismo numero"
+      ],
+      "answerIndex": 1,
+      "explanation": "El elemento neutro multiplicativo es 1, porque a · 1 = a para todo numero real a.",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "En la notacion de intervalos, (a, b) representa:",
+      "options": [
+        "Un intervalo cerrado que incluye a los extremos",
+        "Un intervalo abierto que NO incluye a los extremos",
+        "Un intervalo semiabierto",
+        "Un solo punto (a, b)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El intervalo (a, b) es abierto: {x | a < x < b}. Los parentesis indican que los extremos NO estan incluidos.",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "¿Cual es el elemento neutro de la adicion?",
+      "options": [
+        "1",
+        "0",
+        "-1",
+        "No existe"
+      ],
+      "answerIndex": 1,
+      "explanation": "El elemento neutro aditivo es 0, porque a + 0 = a para todo numero real a.",
+      "difficulty": "facil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "La jerarquia CORRECTA de los conjuntos numericos es:",
+      "options": [
+        "\\(\\mathbb{R} \\subset \\mathbb{Q} \\subset \\mathbb{Z} \\subset \\mathbb{N}\\)",
+        "\\(\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}\\)",
+        "\\(\\mathbb{Z} \\subset \\mathbb{N} \\subset \\mathbb{Q} \\subset \\mathbb{R}\\)",
+        "\\(\\mathbb{Q} \\subset \\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{R}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La jerarquia correcta es \\(\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}\\): cada conjunto esta contenido en el siguiente.",
+      "difficulty": "medio",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "¿Cual de las siguientes afirmaciones sobre los numeros naturales es FALSA?",
+      "options": [
+        "Son cerrados bajo la adicion",
+        "Son cerrados bajo la multiplicacion",
+        "Son cerrados bajo la sustraccion",
+        "Son infinitos"
+      ],
+      "answerIndex": 2,
+      "explanation": "Los naturales NO son cerrados bajo la sustraccion: por ejemplo, 5 - 8 = -3 no es natural.",
+      "difficulty": "medio",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "Un numero racional siempre tiene una expansion decimal:",
+      "options": [
+        "Infinita y no periodica",
+        "Finita o periodica",
+        "Solo finita",
+        "Solo periodica pura"
+      ],
+      "answerIndex": 1,
+      "explanation": "Caracteristica fundamental: todo racional tiene expansion decimal finita (\\(\\frac{1}{2} = 0.5\\)) o periodica (\\(\\frac{1}{3} = 0.333...\\)).",
+      "difficulty": "medio",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "El axioma de tricotomia establece que para dos numeros reales a y b:",
+      "options": [
+        "Se cumple exactamente una: a < b, a = b, o a > b",
+        "Siempre se cumple a = b",
+        "Se cumplen las tres relaciones al mismo tiempo",
+        "Nunca se cumple ninguna relacion"
+      ],
+      "answerIndex": 0,
+      "explanation": "La tricotomia afirma que dados dos reales, exactamente UNA de las tres relaciones (menor, igual, mayor) es verdadera.",
+      "difficulty": "medio",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "La distancia entre dos numeros reales a y b en la recta real se define como:",
+      "options": [
+        "\\(a + b\\)",
+        "\\(|a - b|\\)",
+        "\\(a \\cdot b\\)",
+        "\\(a / b\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La distancia entre dos puntos en la recta real es \\(d(a, b) = |b - a| = |a - b|\\).",
+      "difficulty": "medio",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "¿Cual de los siguientes numeros NO es racional?",
+      "options": [
+        "\\(\\sqrt{25}\\)",
+        "0.333...",
+        "\\(-\\frac{7}{2}\\)",
+        "\\(\\pi\\)"
+      ],
+      "answerIndex": 3,
+      "explanation": "\\(\\pi\\) es irracional (expansion infinita no periodica). \\(\\sqrt{25} = 5\\) (entero), \\(0.333... = \\frac{1}{3}\\) y \\(-\\frac{7}{2}\\) son racionales.",
+      "difficulty": "medio",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "La propiedad \\(-(-a) = a\\) se conoce como:",
+      "options": [
+        "Propiedad conmutativa",
+        "Propiedad del doble negativo",
+        "Propiedad distributiva",
+        "Propiedad asociativa"
+      ],
+      "answerIndex": 1,
+      "explanation": "La propiedad del doble negativo (o inverso del inverso aditivo): el opuesto del opuesto de un numero es el mismo numero.",
+      "difficulty": "medio",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "Segun las propiedades de los negativos, \\((-a)(-b)\\) es igual a:",
+      "options": [
+        "\\(-(ab)\\)",
+        "ab",
+        "\\(-(a + b)\\)",
+        "\\(a - b\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El producto de dos numeros negativos es positivo: \\((-a)(-b) = ab\\). Regla de signos: \\((-)(-)=(+)\\).",
+      "difficulty": "medio",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "El intervalo \\([a, \\infty)\\) representa el conjunto:",
+      "options": [
+        "\\(\\{x \\mid x < a\\}\\)",
+        "\\(\\{x \\mid x \\leq a\\}\\)",
+        "\\(\\{x \\mid x \\geq a\\}\\)",
+        "\\(\\{x \\mid x > a\\}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "El corchete indica que \\(a\\) esta incluido, y el simbolo \\(\\infty\\) es siempre abierto: \\([a, \\infty) = \\{x \\mid x \\geq a\\}\\).",
+      "difficulty": "medio",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "La propiedad \\(-(a + b) = -a - b\\) se debe a:",
+      "options": [
+        "La propiedad conmutativa",
+        "La propiedad distributiva del signo negativo",
+        "La propiedad asociativa",
+        "Un caso especial del cero"
+      ],
+      "answerIndex": 1,
+      "explanation": "Al aplicar el signo negativo a una suma, este se distribuye a cada termino: \\(-(a + b) = -a + (-b) = -a - b\\).",
+      "difficulty": "medio",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "La propiedad de completitud de los numeros reales establece que:",
+      "options": [
+        "Los reales son finitos",
+        "Cada punto de la recta corresponde a un numero real y viceversa",
+        "Solo los racionales completan la recta",
+        "Los reales son iguales a los enteros"
+      ],
+      "answerIndex": 1,
+      "explanation": "La propiedad de completitud indica que los reales 'llenan' completamente la recta numerica sin dejar huecos.",
+      "difficulty": "dificil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "Los numeros complejos \\(\\mathbb{C}\\) surgen porque:",
+      "options": [
+        "Los reales no pueden multiplicarse",
+        "Ecuaciones como \\(x^2 + 1 = 0\\) no tienen solucion en \\(\\mathbb{R}\\)",
+        "Los reales no son cerrados bajo la adicion",
+        "Los reales son finitos"
+      ],
+      "answerIndex": 1,
+      "explanation": "Los complejos surgen para resolver ecuaciones sin solucion real, como \\(x^2 + 1 = 0\\), usando la unidad imaginaria \\(i^2 = -1\\).",
+      "difficulty": "dificil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "¿Cual afirmacion sobre el conjunto \\(\\mathbb{Q}\\) es CORRECTA?",
+      "options": [
+        "Es cerrado bajo la division (excepto entre cero)",
+        "No incluye a los enteros",
+        "Solo contiene fracciones propias",
+        "Es identico a los reales"
+      ],
+      "answerIndex": 0,
+      "explanation": "Los racionales son cerrados bajo la division (siempre que no se divida por cero), lo que resuelve la limitacion de los enteros.",
+      "difficulty": "dificil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "Segun el axioma de multiplicacion del orden: si \\(a < b\\) y \\(c > 0\\), entonces:",
+      "options": [
+        "\\(a \\cdot c > b \\cdot c\\)",
+        "\\(a \\cdot c < b \\cdot c\\)",
+        "\\(a \\cdot c = b \\cdot c\\)",
+        "El signo se invierte"
+      ],
+      "answerIndex": 1,
+      "explanation": "Al multiplicar una desigualdad por un numero POSITIVO, el sentido de la desigualdad se conserva: si \\(a < b\\) y \\(c > 0\\), entonces \\(ac < bc\\).",
+      "difficulty": "dificil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "En la propiedad del inverso multiplicativo, todo numero real 'a' tiene inverso \\(\\frac{1}{a}\\) excepto:",
+      "options": [
+        "Los numeros negativos",
+        "El numero 1",
+        "El numero 0",
+        "Los numeros irracionales"
+      ],
+      "answerIndex": 2,
+      "explanation": "El cero es el UNICO real sin inverso multiplicativo porque \\(\\frac{1}{0}\\) no esta definido (division entre cero).",
+      "difficulty": "dificil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "La propiedad \\(|a \\cdot b| = |a| \\cdot |b|\\) indica que el valor absoluto:",
+      "options": [
+        "Es distributivo sobre la suma",
+        "Es multiplicativo (distribuye sobre el producto)",
+        "Es siempre negativo",
+        "Solo aplica a numeros enteros"
+      ],
+      "answerIndex": 1,
+      "explanation": "El valor absoluto de un producto es igual al producto de los valores absolutos, propiedad conocida como multiplicatividad.",
+      "difficulty": "dificil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "Para sumar dos fracciones con denominadores diferentes \\(\\frac{a}{b} + \\frac{c}{d}\\), el resultado es:",
+      "options": [
+        "\\(\\frac{a + c}{b + d}\\)",
+        "\\(\\frac{ad + bc}{bd}\\)",
+        "\\(\\frac{a + c}{bd}\\)",
+        "\\(\\frac{ac + bd}{bd}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Para sumar fracciones con denominadores diferentes se usa el comun denominador: \\(\\frac{a}{b} + \\frac{c}{d} = \\frac{ad + bc}{bd}\\).",
+      "difficulty": "dificil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "Si \\(\\frac{a}{b} = \\frac{c}{d}\\), la multiplicacion cruzada establece que:",
+      "options": [
+        "\\(a + d = b + c\\)",
+        "\\(a \\cdot d = b \\cdot c\\)",
+        "\\(a - c = b - d\\)",
+        "\\(\\frac{a}{c} = \\frac{b}{d}\\) siempre"
+      ],
+      "answerIndex": 1,
+      "explanation": "La multiplicacion cruzada: si dos fracciones son iguales, el producto de los extremos es igual al producto de los medios \\((a \\cdot d = b \\cdot c)\\).",
+      "difficulty": "dificil",
+      "topic": "Numeros Reales"
+    },
+    {
+      "question": "En la expresion \\(5^3\\), el numero 5 se llama:",
+      "options": [
+        "Exponente",
+        "Base",
+        "Radicando",
+        "Indice"
+      ],
+      "answerIndex": 1,
+      "explanation": "En una potencia \\(a^n\\), 'a' es la BASE (numero que se multiplica por si mismo) y 'n' es el EXPONENTE.",
+      "difficulty": "facil",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "En la expresion \\(5^3\\), el numero 3 se llama:",
+      "options": [
+        "Base",
+        "Exponente",
+        "Radicando",
+        "Coeficiente"
+      ],
+      "answerIndex": 1,
+      "explanation": "El exponente indica cuantas veces se multiplica la base por si misma: \\(5^3 = 5 \\cdot 5 \\cdot 5 = 125\\).",
+      "difficulty": "facil",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "Todo numero (distinto de cero) elevado a la potencia cero es igual a:",
+      "options": [
+        "0",
+        "1",
+        "El mismo numero",
+        "No esta definido"
+      ],
+      "answerIndex": 1,
+      "explanation": "Por definicion, \\(a^0 = 1\\) para todo \\(a \\neq 0\\). El caso \\(0^0\\) es indeterminado.",
+      "difficulty": "facil",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "La expresion \\(a^{-n}\\) es equivalente a:",
+      "options": [
+        "\\(-a^n\\)",
+        "\\(\\frac{1}{a^n}\\)",
+        "\\(-an\\)",
+        "\\(\\frac{n}{a}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Un exponente negativo indica el reciproco: \\(a^{-n} = \\frac{1}{a^n}\\) (con \\(a \\neq 0\\)).",
+      "difficulty": "facil",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "El valor de \\(2^{-3}\\) es:",
+      "options": [
+        "-8",
+        "-6",
+        "\\(\\frac{1}{8}\\)",
+        "\\(\\frac{1}{6}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "\\(2^{-3} = \\frac{1}{2^3} = \\frac{1}{8}\\). El exponente negativo invierte la base y la eleva al exponente positivo.",
+      "difficulty": "facil",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "En un radical \\(\\sqrt[n]{a}\\), el numero 'n' se llama:",
+      "options": [
+        "Radicando",
+        "Base",
+        "Indice del radical",
+        "Coeficiente"
+      ],
+      "answerIndex": 2,
+      "explanation": "En \\(\\sqrt[n]{a}\\): \\(\\surd\\) es el simbolo radical, \\(n\\) es el indice y \\(a\\) es el radicando.",
+      "difficulty": "facil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "En un radical \\(\\sqrt[n]{a}\\), el numero 'a' se llama:",
+      "options": [
+        "Indice",
+        "Base",
+        "Radicando",
+        "Exponente"
+      ],
+      "answerIndex": 2,
+      "explanation": "El radicando es el numero o expresion dentro del simbolo radical del cual se extrae la raiz.",
+      "difficulty": "facil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "¿Cual es el valor de \\(\\sqrt{49}\\)?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\sqrt{49} = 7\\) porque \\(7^2 = 49\\).",
+      "difficulty": "facil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "La raiz cubica de 27 es:",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "27"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(\\sqrt[3]{27} = 3\\) porque \\(3^3 = 27\\).",
+      "difficulty": "facil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "Un numero esta en notacion cientifica cuando se escribe como \\(a \\times 10^n\\), donde:",
+      "options": [
+        "a puede ser cualquier numero real",
+        "\\(1 \\leq |a| < 10\\) y n es entero",
+        "a debe ser mayor que 10",
+        "n debe ser positivo"
+      ],
+      "answerIndex": 1,
+      "explanation": "En notacion cientifica \\(a \\times 10^n\\), el coeficiente debe cumplir \\(1 \\leq |a| < 10\\) y el exponente \\(n\\) debe ser un numero entero. Por ejemplo: \\(4.5 \\times 10^{-5}\\).",
+      "difficulty": "facil",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "El exponente fraccionario \\(a^{1/n}\\) es equivalente a:",
+      "options": [
+        "\\(\\dfrac{a}{n}\\)",
+        "\\(a^n\\)",
+        "\\(\\sqrt[n]{a}\\)",
+        "\\(na\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Por definicion, un exponente 1/n indica la raiz n-esima: \\(a^{1/n} = \\sqrt[n]{a}\\).",
+      "difficulty": "facil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "¿Cual es el resultado de \\((-3)^2\\)?",
+      "options": [
+        "-6",
+        "-9",
+        "6",
+        "9"
+      ],
+      "answerIndex": 3,
+      "explanation": "\\((-3)^2 = (-3)\\cdot(-3) = 9\\). Un numero negativo elevado a exponente PAR da resultado positivo.",
+      "difficulty": "facil",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "La ley del producto de potencias de igual base establece que \\(a^m \\cdot a^n =\\)",
+      "options": [
+        "\\(a^{m \\cdot n}\\)",
+        "\\(a^{m+n}\\)",
+        "\\(a^{m-n}\\)",
+        "\\(a^{m/n}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Producto de potencias con igual base: se conserva la base y se SUMAN los exponentes.",
+      "difficulty": "medio",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "La ley del cociente de potencias de igual base establece que \\(a^m / a^n =\\)",
+      "options": [
+        "\\(a^{m+n}\\)",
+        "\\(a^{m-n}\\)",
+        "\\(a^{m \\cdot n}\\)",
+        "\\(a^{n-m}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cociente de potencias con igual base: se conserva la base y se RESTAN los exponentes (m - n).",
+      "difficulty": "medio",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "La ley de potencia de una potencia establece que \\((a^m)^n =\\)",
+      "options": [
+        "\\(a^{m+n}\\)",
+        "\\(a^{m \\cdot n}\\)",
+        "\\(a^{m-n}\\)",
+        "\\(a^m + a^n\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Potencia de una potencia: se conserva la base y se MULTIPLICAN los exponentes: \\((a^m)^n = a^{m \\cdot n}\\). Por ejemplo \\((2^3)^2 = 2^6 = 64\\).",
+      "difficulty": "medio",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "La expresion \\((a \\cdot b)^n\\) es equivalente a:",
+      "options": [
+        "\\(a^n + b^n\\)",
+        "\\(a^n \\cdot b^n\\)",
+        "\\(a^{nb}\\)",
+        "\\((ab)^{2n}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Potencia de un producto: el exponente se distribuye a cada factor: \\((ab)^n = a^n \\cdot b^n\\).",
+      "difficulty": "medio",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "La expresion \\(\\left(\\dfrac{a}{b}\\right)^n\\) es equivalente a:",
+      "options": [
+        "\\(\\dfrac{a^n}{b^n}\\)",
+        "\\(a^n - b^n\\)",
+        "\\((a - b)^n\\)",
+        "\\(\\dfrac{a^n}{b}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Potencia de un cociente: el exponente se distribuye al numerador y al denominador: \\(\\left(\\dfrac{a}{b}\\right)^n = \\dfrac{a^n}{b^n}\\).",
+      "difficulty": "medio",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "El valor de \\(27^{2/3}\\) es:",
+      "options": [
+        "6",
+        "9",
+        "18",
+        "54"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(27^{2/3} = (\\sqrt[3]{27})^2 = 3^2 = 9\\). Primero se aplica la raiz cubica y luego se eleva al cuadrado.",
+      "difficulty": "medio",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "¿Cual de las siguientes raices NO existe en el conjunto de los numeros reales?",
+      "options": [
+        "\\(\\sqrt{25}\\)",
+        "\\(\\sqrt[3]{-27}\\)",
+        "\\(\\sqrt{-16}\\)",
+        "\\(\\sqrt[5]{-32}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "\\(\\sqrt{-16}\\) no existe en \\(\\mathbb{R}\\) porque ningun real elevado al cuadrado da negativo. Las raices con indice IMPAR si aceptan radicandos negativos.",
+      "difficulty": "medio",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "La propiedad del producto de raices con igual indice establece que \\(\\sqrt[n]{a} \\cdot \\sqrt[n]{b} =\\)",
+      "options": [
+        "\\(\\sqrt[n]{a+b}\\)",
+        "\\(\\sqrt[n]{a \\cdot b}\\)",
+        "\\(\\sqrt[n]{a} + \\sqrt[n]{b}\\)",
+        "\\(2\\sqrt[n]{ab}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Producto de raices con igual indice: se multiplican los radicandos y se conserva el indice: \\(\\sqrt[n]{a} \\cdot \\sqrt[n]{b} = \\sqrt[n]{ab}\\).",
+      "difficulty": "medio",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "La expresion \\(a^{m/n}\\) es equivalente a:",
+      "options": [
+        "\\(a \\cdot \\dfrac{m}{n}\\)",
+        "\\(\\sqrt[n]{a^m}\\)",
+        "\\(\\sqrt[m]{a^n}\\)",
+        "\\(a + \\dfrac{m}{n}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Un exponente fraccionario \\(m/n\\) se convierte en radical: \\(a^{m/n} = \\sqrt[n]{a^m} = (\\sqrt[n]{a})^m\\).",
+      "difficulty": "medio",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "El numero 0.000045 en notacion cientifica es:",
+      "options": [
+        "\\(4.5 \\times 10^{-5}\\)",
+        "\\(4.5 \\times 10^5\\)",
+        "\\(45 \\times 10^{-6}\\)",
+        "\\(0.45 \\times 10^{-4}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(0.000045 = 4.5 \\times 10^{-5}\\). El coeficiente debe cumplir \\(1 \\leq |a| < 10\\), y el exponente es -5 porque movemos la coma 5 lugares.",
+      "difficulty": "medio",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "Al elevar un numero negativo a un exponente IMPAR, el resultado es:",
+      "options": [
+        "Siempre positivo",
+        "Siempre negativo",
+        "Siempre cero",
+        "Puede ser positivo o negativo"
+      ],
+      "answerIndex": 1,
+      "explanation": "Un numero negativo elevado a exponente IMPAR mantiene el signo negativo: \\((-2)^3 = -8\\).",
+      "difficulty": "medio",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "La propiedad de raiz de raiz establece que \\(\\sqrt{\\sqrt[m]{a}} =\\)",
+      "options": [
+        "\\(\\sqrt[m]{a}\\)",
+        "\\((n \\cdot m)\\sqrt{a}\\)",
+        "\\((n + m)\\sqrt{a}\\)",
+        "\\(\\sqrt{a} \\cdot \\sqrt{m}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Raiz de raiz: se multiplican los indices: \\(\\sqrt[n]{\\sqrt[m]{a}} = (n \\cdot m)\\sqrt{a}\\).",
+      "difficulty": "medio",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "El objetivo de racionalizar el denominador de una fraccion es:",
+      "options": [
+        "Simplificar el numerador",
+        "Eliminar los radicales del denominador",
+        "Convertir la fraccion en un entero",
+        "Aumentar el valor de la fraccion"
+      ],
+      "answerIndex": 1,
+      "explanation": "La racionalizacion busca ELIMINAR los radicales del denominador, obteniendo una expresion equivalente pero mas manejable.",
+      "difficulty": "dificil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "Para racionalizar \\(\\frac{1}{\\sqrt{5} + \\sqrt{3}}\\) se debe multiplicar por:",
+      "options": [
+        "\\(\\frac{\\sqrt{5} + \\sqrt{3}}{\\sqrt{5} + \\sqrt{3}}\\)",
+        "\\(\\frac{\\sqrt{5} - \\sqrt{3}}{\\sqrt{5} - \\sqrt{3}}\\)",
+        "\\(\\frac{\\sqrt{5}}{\\sqrt{5}}\\)",
+        "\\(\\frac{\\sqrt{3}}{\\sqrt{3}}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Para racionalizar un denominador binomio con radicales, se multiplica por el CONJUGADO: \\(\\frac{\\sqrt{5} - \\sqrt{3}}{\\sqrt{5} - \\sqrt{3}}\\).",
+      "difficulty": "dificil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "La propiedad \\((a + b)(a - b) = a^2 - b^2\\) es fundamental en racionalizacion porque:",
+      "options": [
+        "Permite simplificar sumas",
+        "Elimina radicales al elevar al cuadrado",
+        "Convierte productos en cocientes",
+        "Duplica los terminos"
+      ],
+      "answerIndex": 1,
+      "explanation": "Al multiplicar por el conjugado, la diferencia de cuadrados hace que los radicales se eleven al cuadrado, eliminandolos.",
+      "difficulty": "dificil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "Si \\(a^m = a^n\\) y \\(a \\neq 0, 1, -1\\), entonces necesariamente:",
+      "options": [
+        "\\(m + n = 0\\)",
+        "\\(m = n\\)",
+        "\\(m = -n\\)",
+        "\\(m \\cdot n = 1\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Por la propiedad de inyectividad de la funcion exponencial: si las bases son iguales (y \\(\\neq 0, 1, -1\\)), los exponentes deben ser iguales.",
+      "difficulty": "dificil",
+      "topic": "Potenciacion"
+    },
+    {
+      "question": "La propiedad de conversion de raiz a potencia establece que \\(\\sqrt[n]{a^m}\\) es igual a:",
+      "options": [
+        "\\(a^{n/m}\\)",
+        "\\(a^{m/n}\\)",
+        "\\(a^{m \\cdot n}\\)",
+        "\\(a^{m-n}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La conversion es: \\(\\sqrt[n]{a^m} = a^{m/n}\\). El indice de la raiz pasa al denominador del exponente fraccionario.",
+      "difficulty": "dificil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "Para racionalizar \\(\\frac{1}{\\sqrt[3]{2}}\\) se debe multiplicar por:",
+      "options": [
+        "\\(\\frac{\\sqrt[3]{2}}{\\sqrt[3]{2}}\\)",
+        "\\(\\frac{\\sqrt[3]{4}}{\\sqrt[3]{4}}\\)",
+        "\\(\\frac{\\sqrt{2}}{\\sqrt{2}}\\)",
+        "\\(\\frac{2}{2}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Para completar el cubo se necesita \\(\\sqrt[3]{2^2} = \\sqrt[3]{4}\\), porque \\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2\\), eliminando el radical.",
+      "difficulty": "dificil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "La propiedad de cambio de indice establece que \\(\\sqrt[n]{a^m}\\) es equivalente a:",
+      "options": [
+        "\\(\\sqrt[n \\cdot p]{a^{m \\cdot p}}\\)",
+        "\\(\\sqrt[n+p]{a^{m+p}}\\)",
+        "\\(\\sqrt[n-p]{a^{m-p}}\\)",
+        "\\(\\sqrt[n/p]{a^{m/p}}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Se pueden multiplicar el indice y el exponente por el mismo numero \\(p\\): \\(\\sqrt[n]{a^m} = \\sqrt[n \\cdot p]{a^{m \\cdot p}}\\).",
+      "difficulty": "dificil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "La expresion \\(16^{3/4}\\) es equivalente a:",
+      "options": [
+        "12",
+        "8",
+        "6",
+        "48"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(16^{3/4} = (\\sqrt[4]{16})^3 = 2^3 = 8\\). Se aplica primero la raiz cuarta y luego se eleva al cubo.",
+      "difficulty": "dificil",
+      "topic": "Radicacion"
+    },
+    {
+      "question": "Una ecuacion lineal (o de primer grado) es aquella donde la variable esta elevada al exponente:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Cualquier numero"
+      ],
+      "answerIndex": 1,
+      "explanation": "En una ecuacion lineal, la variable aparece elevada a la potencia 1 (primer grado): ax + b = c.",
+      "difficulty": "facil",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "En una ecuacion, resolver significa:",
+      "options": [
+        "Sumar todos los terminos",
+        "Encontrar el valor de la incognita que hace la igualdad verdadera",
+        "Multiplicar ambos lados por cero",
+        "Eliminar la variable"
+      ],
+      "answerIndex": 1,
+      "explanation": "Resolver una ecuacion es encontrar el valor (o valores) de la incognita que satisfacen la igualdad.",
+      "difficulty": "facil",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "En la ecuacion 2x + 5 = 13, la incognita es:",
+      "options": [
+        "2",
+        "5",
+        "x",
+        "13"
+      ],
+      "answerIndex": 2,
+      "explanation": "La incognita es la variable a determinar, en este caso 'x'. Los demas son coeficientes o constantes.",
+      "difficulty": "facil",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "Al resolver una ecuacion, si sumamos un mismo numero a ambos lados de la igualdad:",
+      "options": [
+        "La igualdad se rompe",
+        "La igualdad se conserva",
+        "La incognita cambia de valor",
+        "Se debe multiplicar por dos"
+      ],
+      "answerIndex": 1,
+      "explanation": "La propiedad uniforme de la adicion: si a = b, entonces a + c = b + c. Es la base para resolver ecuaciones.",
+      "difficulty": "facil",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "Al multiplicar (o dividir) ambos lados de una ecuacion por un mismo numero NO NULO:",
+      "options": [
+        "La ecuacion cambia de solucion",
+        "La igualdad se conserva",
+        "La incognita se elimina",
+        "Solo funciona con enteros"
+      ],
+      "answerIndex": 1,
+      "explanation": "Si \\(a = b\\) y \\(c \\neq 0\\), entonces \\(a \\cdot c = b \\cdot c\\). Esta propiedad permite despejar la incognita.",
+      "difficulty": "facil",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "En la ecuacion 3(x + 2) = 15, para eliminar el parentesis se aplica:",
+      "options": [
+        "La propiedad conmutativa",
+        "La propiedad distributiva",
+        "La propiedad asociativa",
+        "La ley de exponentes"
+      ],
+      "answerIndex": 1,
+      "explanation": "Se aplica la propiedad distributiva: 3(x + 2) = 3x + 6.",
+      "difficulty": "facil",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "Los terminos semejantes en una expresion son aquellos que:",
+      "options": [
+        "Tienen el mismo coeficiente",
+        "Tienen la misma parte literal (misma variable elevada al mismo exponente)",
+        "Son todos numeros positivos",
+        "Estan en el mismo lado de la ecuacion"
+      ],
+      "answerIndex": 1,
+      "explanation": "Los terminos semejantes tienen la misma variable con el mismo exponente, por ejemplo 3x y 5x son semejantes.",
+      "difficulty": "facil",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "Al pasar un termino de un lado al otro de una ecuacion:",
+      "options": [
+        "Se conserva su signo",
+        "Cambia de signo (transposicion de terminos)",
+        "Se duplica su valor",
+        "Se elimina"
+      ],
+      "answerIndex": 1,
+      "explanation": "La transposicion de terminos: al pasar un termino de un lado al otro de la igualdad, cambia de signo.",
+      "difficulty": "facil",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "En la ecuacion x + 7 = 12, el valor de x es:",
+      "options": [
+        "5",
+        "-5",
+        "19",
+        "84"
+      ],
+      "answerIndex": 0,
+      "explanation": "Despejando: \\(x = 12 - 7 = 5\\).",
+      "difficulty": "facil",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "La forma general de una ecuacion lineal en una variable es:",
+      "options": [
+        "\\(ax^2 + bx + c = 0\\)",
+        "\\(ax + b = 0\\) (con \\(a \\neq 0\\))",
+        "\\(\\frac{a}{x} + b = c\\)",
+        "\\(a^x + b = 0\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Una ecuacion lineal en una variable tiene la forma \\(ax + b = 0\\), donde \\(a\\) y \\(b\\) son constantes y \\(a \\neq 0\\).",
+      "difficulty": "facil",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "En una ecuacion con fracciones, el primer paso comun para simplificarla es:",
+      "options": [
+        "Elevar todo al cuadrado",
+        "Multiplicar ambos lados por el MCM de los denominadores",
+        "Sumar todos los numeradores",
+        "Restar la incognita en ambos lados"
+      ],
+      "answerIndex": 1,
+      "explanation": "Multiplicar ambos lados por el Minimo Comun Multiplo (MCM) de los denominadores elimina las fracciones, simplificando la ecuacion.",
+      "difficulty": "medio",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "Al resolver 4x - 3 = 2x + 5, el objetivo es:",
+      "options": [
+        "Sumar todos los terminos en un solo lado",
+        "Agrupar los terminos con x en un lado y las constantes en el otro",
+        "Eliminar la variable",
+        "Duplicar los coeficientes"
+      ],
+      "answerIndex": 1,
+      "explanation": "El objetivo es separar: variables (terminos con x) en un lado, constantes (numeros) en el otro, para luego despejar x.",
+      "difficulty": "medio",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "Si al resolver una ecuacion lineal se llega a una igualdad como 5 = 5, la ecuacion:",
+      "options": [
+        "No tiene solucion",
+        "Tiene una unica solucion",
+        "Tiene infinitas soluciones (identidad)",
+        "Es una contradiccion"
+      ],
+      "answerIndex": 2,
+      "explanation": "Si se obtiene una identidad verdadera (como 5 = 5), la ecuacion se cumple para CUALQUIER valor de x: infinitas soluciones.",
+      "difficulty": "medio",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "Si al resolver una ecuacion lineal se llega a una igualdad como 3 = 7, la ecuacion:",
+      "options": [
+        "Tiene una unica solucion",
+        "Tiene infinitas soluciones",
+        "No tiene solucion (es incompatible)",
+        "Tiene solucion \\(x = 0\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Si se llega a una contradiccion (una igualdad falsa), la ecuacion NO tiene solucion: es incompatible.",
+      "difficulty": "medio",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "En un problema de modelacion, el PRIMER paso es:",
+      "options": [
+        "Resolver la ecuacion",
+        "Identificar la incognita y asignarle una variable",
+        "Verificar la respuesta",
+        "Escribir la respuesta final"
+      ],
+      "answerIndex": 1,
+      "explanation": "Antes de plantear cualquier ecuacion, se debe identificar QUE se busca (incognita) y asignarle una variable.",
+      "difficulty": "medio",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "En un problema de modelacion, DESPUES de resolver la ecuacion, es importante:",
+      "options": [
+        "Cambiar la variable",
+        "Reformular el problema",
+        "Verificar que la respuesta tenga sentido en el contexto",
+        "Elevar la respuesta al cuadrado"
+      ],
+      "answerIndex": 2,
+      "explanation": "La verificacion es crucial: una respuesta puede ser matematicamente correcta pero absurda (edades negativas, distancias imposibles, etc.).",
+      "difficulty": "medio",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "Al plantear la ecuacion 'tres numeros consecutivos', si el primero es x, los otros dos son:",
+      "options": [
+        "\\(x,\\ 2x\\)",
+        "\\(x+1,\\ x+2\\)",
+        "\\(x+2,\\ x+4\\)",
+        "\\(2x,\\ 3x\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Numeros consecutivos difieren en 1 unidad: \\(x,\\ x+1,\\ x+2\\). (Los consecutivos pares o impares serian \\(x,\\ x+2,\\ x+4\\)).",
+      "difficulty": "medio",
+      "topic": "Ecuaciones Lineales"
+    },
+    {
+      "question": "En un problema de mezclas, la ecuacion se plantea considerando que:",
+      "options": [
+        "La suma de volumenes es siempre cero",
+        "La cantidad de sustancia pura se conserva",
+        "El precio total es constante",
+        "Las concentraciones se suman directamente"
+      ],
+      "answerIndex": 1,
+      "explanation": "En mezclas, la cantidad de sustancia pura antes y despues de mezclar se conserva: \\(C_1 V_1 + C_2 V_2 = C_{\\text{final}} \\cdot V_{\\text{final}}\\).",
+      "difficulty": "medio",
+      "topic": "Ecuaciones Lineales"
+    }
+  ]
+}

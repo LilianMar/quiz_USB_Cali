@@ -1,0 +1,42 @@
+# ============================================================
+# Lo que NUNCA debe entrar en la imagen
+# ============================================================
+#
+# Lo primero de la lista no es tamaño, es privacidad: storage/ y data/
+# contienen notas, cuentas y las fotos de los examenes a mano. Una imagen
+# se copia, se sube a un registro y se comparte; los datos de los
+# estudiantes no pueden viajar dentro.
+
+storage/
+data/
+backups/
+*.db
+*.db-wal
+*.db-shm
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Se reinstalan dentro de la imagen para la arquitectura correcta:
+# los modulos nativos compilados en macOS no sirven en Linux.
+node_modules/
+
+# Ruido del repositorio
+.git/
+.gitignore
+.vscode/
+*.code-workspace
+
+# No hacen falta en produccion
+tests/
+reference/
+"interfaz grafica"/
+proyecto-quiz/
+PLAN.md
+EVALUACION_ANTITRAMPAS.md
+
+# Basura de macOS (ver PLAN.md, H-035)
+.DS_Store
+._*

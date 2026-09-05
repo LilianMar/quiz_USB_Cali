@@ -1,0 +1,784 @@
+{
+  "questions": [
+    {
+      "question": "En la palabra 'trigonometria', el termino 'trigon' proviene del griego y significa:",
+      "options": [
+        "Circulo",
+        "Angulo",
+        "Triangulo",
+        "Medida"
+      ],
+      "answerIndex": 2,
+      "explanation": "La palabra trigonometria proviene del griego 'trigonon' (triangulo) y 'metron' (medida).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "¿Cuantos grados hay en media vuelta (semicircunferencia)?",
+      "options": [
+        "\\(90^\\circ\\)",
+        "\\(180^\\circ\\)",
+        "\\(270^\\circ\\)",
+        "\\(360^\\circ\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Media vuelta corresponde a \\(180^\\circ\\), que en radianes equivale a \\(\\pi\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El angulo de \\(60^\\circ\\) expresado en radianes es:",
+      "options": [
+        "\\(\\frac{\\pi}{6}\\)",
+        "\\(\\frac{\\pi}{4}\\)",
+        "\\(\\frac{\\pi}{3}\\)",
+        "\\(\\frac{\\pi}{2}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Aplicando la conversion \\(60^\\circ \\times \\frac{\\pi}{180} = \\frac{\\pi}{3}\\) radianes.",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El valor de \\(\\cos(0^\\circ)\\) es:",
+      "options": [
+        "0",
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{\\sqrt{2}}{2}\\)",
+        "1"
+      ],
+      "answerIndex": 3,
+      "explanation": "En el circulo unitario, el punto para \\(0^\\circ\\) es (1,0), y la coordenada x es el coseno.",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "En un triangulo rectangulo, la razon coseno se define como:",
+      "options": [
+        "\\(\\frac{\\text{opuesto}}{\\text{hipotenusa}}\\)",
+        "\\(\\frac{\\text{adyacente}}{\\text{hipotenusa}}\\)",
+        "\\(\\frac{\\text{opuesto}}{\\text{adyacente}}\\)",
+        "\\(\\frac{\\text{adyacente}}{\\text{opuesto}}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Por definicion, \\(\\cos = \\frac{\\text{cateto adyacente}}{\\text{hipotenusa}}\\) (regla CAH).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El valor de \\(\\operatorname{sen}(90^\\circ)\\) es:",
+      "options": [
+        "0",
+        "\\(\\frac{1}{2}\\)",
+        "1",
+        "\\(\\frac{\\sqrt{3}}{2}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "En el circulo unitario, \\(90^\\circ\\) corresponde al punto (0,1), por lo que la coordenada y es 1.",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "¿Que significa la palabra 'trigonometria'?",
+      "options": [
+        "Medida del tiempo",
+        "Medida de triangulos",
+        "Medida de circulos",
+        "Medida de angulos"
+      ],
+      "answerIndex": 1,
+      "explanation": "La trigonometria estudia las relaciones entre los lados y angulos de los triangulos.",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "¿Cuantos radianes hay en una circunferencia completa?",
+      "options": [
+        "\\(\\pi\\)",
+        "180",
+        "\\(2\\pi\\)",
+        "360"
+      ],
+      "answerIndex": 2,
+      "explanation": "Una vuelta completa equivale a \\(360^\\circ\\), y en radianes eso corresponde a \\(2\\pi\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El angulo de \\(90^\\circ\\) expresado en radianes es:",
+      "options": [
+        "\\(\\pi\\)",
+        "\\(\\frac{\\pi}{2}\\)",
+        "\\(\\frac{\\pi}{3}\\)",
+        "\\(2\\pi\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Si \\(180^\\circ = \\pi\\), entonces \\(90^\\circ\\) es la mitad, es decir \\(\\frac{\\pi}{2}\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El valor de \\(\\operatorname{sen}(0^\\circ)\\) es:",
+      "options": [
+        "0",
+        "1",
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{\\sqrt{2}}{2}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "En el circulo unitario, el punto para \\(0^\\circ\\) es (1,0), y la coordenada y es el seno.",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "En un triangulo rectangulo, la razon seno se define como:",
+      "options": [
+        "\\(\\frac{\\text{adyacente}}{\\text{hipotenusa}}\\)",
+        "\\(\\frac{\\text{opuesto}}{\\text{hipotenusa}}\\)",
+        "\\(\\frac{\\text{opuesto}}{\\text{adyacente}}\\)",
+        "\\(\\frac{\\text{hipotenusa}}{\\text{opuesto}}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Por definicion, \\(\\operatorname{sen} = \\frac{\\text{cateto opuesto}}{\\text{hipotenusa}}\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El valor de \\(\\cos(90^\\circ)\\) es:",
+      "options": [
+        "1",
+        "0",
+        "-1",
+        "\\(\\frac{1}{2}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "En el circulo unitario, \\(90^\\circ\\) apunta al eje y, por lo que la coordenada x es 0.",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El cuadrante II del plano cartesiano contiene los angulos entre:",
+      "options": [
+        "\\(0^\\circ\\) y \\(90^\\circ\\)",
+        "\\(90^\\circ\\) y \\(180^\\circ\\)",
+        "\\(180^\\circ\\) y \\(270^\\circ\\)",
+        "\\(270^\\circ\\) y \\(360^\\circ\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Por convencion, el cuadrante II esta entre \\(90^\\circ\\) y \\(180^\\circ\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "En un triangulo rectangulo, la HIPOTENUSA es:",
+      "options": [
+        "Cualquiera de los catetos",
+        "El lado mas corto",
+        "El lado opuesto al angulo recto",
+        "El lado adyacente al angulo recto"
+      ],
+      "answerIndex": 2,
+      "explanation": "La hipotenusa siempre es el lado opuesto al angulo recto y el mas largo del triangulo.",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La ecuacion del circulo unitario es:",
+      "options": [
+        "\\(x + y = 1\\)",
+        "\\(x^2 + y^2 = 1\\)",
+        "\\(x^2 - y^2 = 1\\)",
+        "\\(x^2 + y^2 = 2\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "En el circulo unitario, cualquier punto cumple \\(x^2 + y^2 = 1\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El valor de \\(\\tan(45^\\circ)\\) es:",
+      "options": [
+        "0",
+        "\\(\\frac{1}{2}\\)",
+        "1",
+        "\\(\\sqrt{3}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "En un triangulo \\(45^\\circ\\)-\\(45^\\circ\\)-\\(90^\\circ\\) los catetos son iguales, asi que \\(\\tan = \\frac{\\text{opuesto}}{\\text{adyacente}} = 1\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "¿Cual de las siguientes es la identidad pitagorica fundamental?",
+      "options": [
+        "\\(\\operatorname{sen}\\theta + \\cos\\theta = 1\\)",
+        "\\(\\operatorname{sen}^2\\theta + \\cos^2\\theta = 1\\)",
+        "\\(\\operatorname{sen}^2\\theta - \\cos^2\\theta = 1\\)",
+        "\\(\\tan^2\\theta + 1 = 1\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La identidad basica del circulo unitario es \\(\\operatorname{sen}^2\\theta + \\cos^2\\theta = 1\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La funcion cosecante (csc) es:",
+      "options": [
+        "El reciproco del coseno",
+        "El reciproco del seno",
+        "El reciproco de la tangente",
+        "Igual al seno"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\csc\\theta\\) se define como \\(\\frac{1}{\\operatorname{sen}\\theta}\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Un angulo recto mide:",
+      "options": [
+        "\\(45^\\circ\\)",
+        "\\(60^\\circ\\)",
+        "\\(90^\\circ\\)",
+        "\\(180^\\circ\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Un angulo recto es exactamente \\(90^\\circ\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Si \\(\\operatorname{sen}\\theta = \\frac{1}{2}\\) y \\(\\theta\\) esta en el primer cuadrante, entonces \\(\\theta\\) es:",
+      "options": [
+        "\\(30^\\circ\\)",
+        "\\(45^\\circ\\)",
+        "\\(60^\\circ\\)",
+        "\\(90^\\circ\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "En el primer cuadrante, \\(\\operatorname{sen} 30^\\circ = \\frac{1}{2}\\), por eso \\(\\theta = 30^\\circ\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El angulo de \\(\\pi\\) radianes equivale a:",
+      "options": [
+        "\\(90^\\circ\\)",
+        "\\(180^\\circ\\)",
+        "\\(270^\\circ\\)",
+        "\\(360^\\circ\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\pi\\) radianes equivalen a media vuelta, es decir \\(180^\\circ\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El cuadrante IV del plano cartesiano contiene los angulos entre:",
+      "options": [
+        "\\(0^\\circ\\) y \\(90^\\circ\\)",
+        "\\(90^\\circ\\) y \\(180^\\circ\\)",
+        "\\(180^\\circ\\) y \\(270^\\circ\\)",
+        "\\(270^\\circ\\) y \\(360^\\circ\\)"
+      ],
+      "answerIndex": 3,
+      "explanation": "Por convencion, el cuadrante IV esta entre \\(270^\\circ\\) y \\(360^\\circ\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Un triangulo rectangulo tiene:",
+      "options": [
+        "1 cateto y 2 hipotenusas",
+        "2 catetos y 1 hipotenusa",
+        "3 catetos",
+        "2 hipotenusas y 1 cateto"
+      ],
+      "answerIndex": 1,
+      "explanation": "Un triangulo rectangulo tiene 2 catetos (lados que forman el angulo recto) y 1 hipotenusa.",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "¿Cual es el radio del circulo unitario?",
+      "options": [
+        "0",
+        "1",
+        "\\(\\pi\\)",
+        "2"
+      ],
+      "answerIndex": 1,
+      "explanation": "El circulo unitario, por definicion, tiene radio igual a 1.",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El valor de \\(\\tan(0^\\circ)\\) es:",
+      "options": [
+        "0",
+        "1",
+        "Indefinida",
+        "-1"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(\\tan(0^\\circ) = \\frac{\\operatorname{sen}(0^\\circ)}{\\cos(0^\\circ)} = \\frac{0}{1} = 0\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La funcion tangente se puede expresar como:",
+      "options": [
+        "\\(\\frac{\\cos\\theta}{\\operatorname{sen}\\theta}\\)",
+        "\\(\\operatorname{sen}\\theta \\cdot \\cos\\theta\\)",
+        "\\(\\frac{\\operatorname{sen}\\theta}{\\cos\\theta}\\)",
+        "\\(\\frac{1}{\\operatorname{sen}\\theta}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "La identidad de cociente establece que \\(\\tan\\theta = \\frac{\\operatorname{sen}\\theta}{\\cos\\theta}\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La funcion secante (sec) es:",
+      "options": [
+        "El reciproco del seno",
+        "El reciproco del coseno",
+        "El reciproco de la tangente",
+        "Igual al coseno"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\sec\\theta\\) se define como \\(\\frac{1}{\\cos\\theta}\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Un angulo llano mide:",
+      "options": [
+        "\\(45^\\circ\\)",
+        "\\(90^\\circ\\)",
+        "\\(180^\\circ\\)",
+        "\\(360^\\circ\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Un angulo llano es exactamente \\(180^\\circ\\), equivalente a media vuelta.",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Si \\(\\cos\\theta = \\frac{1}{2}\\) y \\(\\theta\\) esta en el primer cuadrante, entonces \\(\\theta\\) es:",
+      "options": [
+        "\\(30^\\circ\\)",
+        "\\(45^\\circ\\)",
+        "\\(60^\\circ\\)",
+        "\\(90^\\circ\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "En el primer cuadrante, \\(\\cos 60^\\circ = \\frac{1}{2}\\), por eso \\(\\theta = 60^\\circ\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El angulo de \\(2\\pi\\) radianes equivale a:",
+      "options": [
+        "\\(90^\\circ\\)",
+        "\\(180^\\circ\\)",
+        "\\(270^\\circ\\)",
+        "\\(360^\\circ\\)"
+      ],
+      "answerIndex": 3,
+      "explanation": "\\(2\\pi\\) radianes equivalen a una vuelta completa, es decir \\(360^\\circ\\).",
+      "difficulty": "facil",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "¿Cual de los siguientes angulos NO es coterminal con \\(\\frac{2\\pi}{3}\\)?",
+      "options": [
+        "\\(\\frac{8\\pi}{3}\\)",
+        "\\(-\\frac{4\\pi}{3}\\)",
+        "\\(\\frac{14\\pi}{3}\\)",
+        "\\(\\frac{5\\pi}{3}\\)"
+      ],
+      "answerIndex": 3,
+      "explanation": "Los coterminales difieren por multiplos de \\(2\\pi\\). Pero \\(\\frac{5\\pi}{3} - \\frac{2\\pi}{3} = \\pi\\), que NO es multiplo de \\(2\\pi\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Si \\(\\cos\\theta < 0\\) y \\(\\tan\\theta > 0\\), entonces \\(\\theta\\) se encuentra en el:",
+      "options": [
+        "Cuadrante I",
+        "Cuadrante II",
+        "Cuadrante III",
+        "Cuadrante IV"
+      ],
+      "answerIndex": 2,
+      "explanation": "Si tan es positivo, sen y cos tienen el mismo signo; si cos es negativo, sen tambien lo es: cuadrante III.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Si \\(\\cos\\theta = \\frac{5}{13}\\) y \\(\\theta\\) esta en el primer cuadrante, el valor exacto de \\(\\operatorname{sen}\\theta - \\cos\\theta\\) es:",
+      "options": [
+        "\\(\\frac{7}{13}\\)",
+        "\\(\\frac{17}{13}\\)",
+        "\\(\\frac{5}{12}\\)",
+        "1"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con catetos 5 y 12 e hipotenusa 13 (triangulo 5-12-13): \\(\\operatorname{sen} = \\frac{12}{13}\\), \\(\\cos = \\frac{5}{13}\\). Resta: \\(\\frac{7}{13}\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La identidad pitagorica derivada \\(1 + \\cot^2\\theta = \\csc^2\\theta\\) se obtiene a partir de \\(\\operatorname{sen}^2\\theta + \\cos^2\\theta = 1\\) al:",
+      "options": [
+        "Sumar \\(\\cot^2\\theta\\) a ambos lados",
+        "Dividir ambos lados entre \\(\\cos^2\\theta\\)",
+        "Dividir ambos lados entre \\(\\operatorname{sen}^2\\theta\\)",
+        "Restar 1 a ambos lados"
+      ],
+      "answerIndex": 2,
+      "explanation": "Al dividir toda la identidad entre \\(\\operatorname{sen}^2\\theta\\) se obtiene \\(1 + \\cot^2\\theta = \\csc^2\\theta\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El valor exacto de \\(\\cos\\left(\\frac{7\\pi}{6}\\right)\\) es:",
+      "options": [
+        "\\(\\frac{\\sqrt{3}}{2}\\)",
+        "\\(-\\frac{\\sqrt{3}}{2}\\)",
+        "\\(\\frac{1}{2}\\)",
+        "\\(-\\frac{1}{2}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\frac{7\\pi}{6}\\) esta en el tercer cuadrante con angulo de referencia \\(\\frac{\\pi}{6}\\), donde el coseno es negativo.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El conjunto de TODAS las soluciones de la ecuacion \\(\\cos\\theta = 0\\) es:",
+      "options": [
+        "\\(\\theta = \\frac{\\pi}{2} + 2k\\pi, k \\in \\mathbb{Z}\\)",
+        "\\(\\theta = \\frac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}\\)",
+        "\\(\\theta = \\frac{\\pi}{2}, \\frac{3\\pi}{2}\\) unicamente",
+        "\\(\\theta = k\\pi, k \\in \\mathbb{Z}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "El coseno se anula cada \\(\\pi\\) unidades (en \\(\\frac{\\pi}{2}, \\frac{3\\pi}{2}, \\frac{5\\pi}{2}, ...\\)), por eso \\(\\theta = \\frac{\\pi}{2} + k\\pi\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Si en un triangulo rectangulo se conocen los DOS CATETOS, se puede:",
+      "options": [
+        "Calcular solo la hipotenusa",
+        "Calcular solo los angulos",
+        "Resolver completamente el triangulo (lados y angulos)",
+        "No se puede determinar nada mas"
+      ],
+      "answerIndex": 2,
+      "explanation": "Con los dos catetos se halla la hipotenusa por Pitagoras y los angulos agudos con arctan.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Si \\(\\cos\\theta = -\\frac{1}{4}\\), el valor exacto de \\(\\operatorname{sen}^2\\theta\\) es:",
+      "options": [
+        "\\(\\frac{3}{4}\\)",
+        "\\(\\frac{15}{16}\\)",
+        "\\(\\frac{1}{16}\\)",
+        "\\(\\frac{\\sqrt{15}}{4}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Usando \\(\\operatorname{sen}^2\\theta + \\cos^2\\theta = 1\\), se obtiene \\(\\operatorname{sen}^2\\theta = 1 - \\frac{1}{16} = \\frac{15}{16}\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "¿Cual de los siguientes angulos NO es coterminal con \\(\\frac{7\\pi}{4}\\)?",
+      "options": [
+        "\\(-\\frac{\\pi}{4}\\)",
+        "\\(\\frac{15\\pi}{4}\\)",
+        "\\(-\\frac{9\\pi}{4}\\)",
+        "\\(\\frac{5\\pi}{4}\\)"
+      ],
+      "answerIndex": 3,
+      "explanation": "Los angulos coterminales difieren por multiples de \\(2\\pi\\); \\(\\frac{5\\pi}{4}\\) no coincide con \\(\\frac{7\\pi}{4}\\) al sumar o restar \\(2\\pi\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Si \\(\\operatorname{sen}\\theta > 0\\) y \\(\\tan\\theta < 0\\), entonces \\(\\theta\\) se encuentra en el:",
+      "options": [
+        "Cuadrante I",
+        "Cuadrante II",
+        "Cuadrante III",
+        "Cuadrante IV"
+      ],
+      "answerIndex": 1,
+      "explanation": "Si sen es positivo y tan es negativo, cos debe ser negativo, lo que ubica al angulo en el cuadrante II.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Si \\(\\tan\\theta = \\frac{3}{4}\\) y \\(\\theta\\) esta en el primer cuadrante, el valor exacto de \\(\\operatorname{sen}\\theta + \\cos\\theta\\) es:",
+      "options": [
+        "1",
+        "\\(\\frac{5}{7}\\)",
+        "\\(\\frac{7}{5}\\)",
+        "\\(\\frac{7}{12}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Con catetos 3 y 4, la hipotenusa es 5; entonces \\(\\operatorname{sen} = \\frac{3}{5}\\) y \\(\\cos = \\frac{4}{5}\\), por eso la suma es \\(\\frac{7}{5}\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La identidad pitagorica derivada \\(1 + \\tan^2\\theta = \\sec^2\\theta\\) se obtiene a partir de \\(\\operatorname{sen}^2\\theta + \\cos^2\\theta = 1\\) al:",
+      "options": [
+        "Sumar 1 a ambos lados",
+        "Dividir ambos lados entre \\(\\operatorname{sen}^2\\theta\\)",
+        "Dividir ambos lados entre \\(\\cos^2\\theta\\)",
+        "Multiplicar ambos lados por \\(\\sec^2\\theta\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Al dividir toda la identidad entre \\(\\cos^2\\theta\\) se obtiene \\(1 + \\tan^2\\theta = \\sec^2\\theta\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El valor exacto de \\(\\operatorname{sen}\\left(\\frac{5\\pi}{3}\\right)\\) es:",
+      "options": [
+        "\\(\\frac{\\sqrt{3}}{2}\\)",
+        "\\(-\\frac{\\sqrt{3}}{2}\\)",
+        "\\(\\frac{1}{2}\\)",
+        "\\(-\\frac{1}{2}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(\\frac{5\\pi}{3}\\) esta en el cuarto cuadrante y su angulo de referencia es \\(\\frac{\\pi}{3}\\), donde el seno es negativo.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El conjunto de TODAS las soluciones de la ecuacion \\(\\tan\\theta = 1\\) es:",
+      "options": [
+        "\\(\\theta = \\frac{\\pi}{4} + 2k\\pi, k \\in \\mathbb{Z}\\)",
+        "\\(\\theta = \\frac{\\pi}{4} + k\\pi, k \\in \\mathbb{Z}\\)",
+        "\\(\\theta = \\frac{\\pi}{4}, \\frac{5\\pi}{4}\\) unicamente",
+        "\\(\\theta = \\frac{\\pi}{4} + k\\left(\\frac{\\pi}{2}\\right), k \\in \\mathbb{Z}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "La tangente se repite cada \\(\\pi\\), por eso todas las soluciones son \\(\\frac{\\pi}{4} + k\\pi\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Para resolver completamente un triangulo rectangulo, los datos MINIMOS que se deben conocer son:",
+      "options": [
+        "Solo los tres angulos",
+        "Solo un lado y el angulo recto",
+        "Un angulo agudo y un lado, o dos lados",
+        "Solo dos angulos agudos"
+      ],
+      "answerIndex": 2,
+      "explanation": "Con un angulo agudo y un lado, o con dos lados, se puede determinar todo el triangulo.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Si \\(\\operatorname{sen}\\theta = \\frac{1}{3}\\), el valor exacto de \\(\\cos^2\\theta\\) es:",
+      "options": [
+        "\\(\\frac{2}{3}\\)",
+        "\\(\\frac{1}{9}\\)",
+        "\\(\\frac{8}{9}\\)",
+        "\\(\\frac{\\sqrt{8}}{9}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Usando \\(\\operatorname{sen}^2\\theta + \\cos^2\\theta = 1\\), se obtiene \\(\\cos^2\\theta = 1 - \\frac{1}{9} = \\frac{8}{9}\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La expresion \\(\\cos^2\\theta - \\operatorname{sen}^2\\theta\\) es equivalente a:",
+      "options": [
+        "Una identidad fundamental",
+        "\\(1 - 2\\operatorname{sen}^2\\theta\\)",
+        "\\(2\\cos^2\\theta - 2\\)",
+        "-1"
+      ],
+      "answerIndex": 1,
+      "explanation": "Como \\(\\operatorname{sen}^2\\theta = 1 - \\cos^2\\theta\\), al reemplazar se obtiene \\(\\cos^2\\theta - \\operatorname{sen}^2\\theta = 1 - 2\\operatorname{sen}^2\\theta\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "¿Cual de las siguientes igualdades NO es una identidad trigonometrica?",
+      "options": [
+        "\\(\\operatorname{sen}^2\\theta + \\cos^2\\theta = 1\\)",
+        "\\(\\sec\\theta = \\frac{1}{\\cos\\theta}\\)",
+        "\\(\\operatorname{sen}\\theta = \\frac{1}{2}\\)",
+        "\\(\\tan\\theta = \\frac{\\operatorname{sen}\\theta}{\\cos\\theta}\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "Las otras son identidades validas para todo \\(\\theta\\); \\(\\operatorname{sen}\\theta = \\frac{1}{2}\\) solo es cierto para algunos angulos.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Un punto P(x, y) esta en el circulo unitario con \\(x = -\\frac{2}{3}\\) e \\(y > 0\\). El valor exacto de y es:",
+      "options": [
+        "\\(\\frac{\\sqrt{5}}{3}\\)",
+        "\\(\\frac{5}{9}\\)",
+        "\\(\\frac{\\sqrt{3}}{2}\\)",
+        "\\(\\frac{1}{3}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "En el circulo unitario, \\(y^2 = 1 - x^2 = 1 - \\frac{4}{9} = \\frac{5}{9}\\), y como \\(y > 0\\) entonces \\(y = \\frac{\\sqrt{5}}{3}\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La afirmacion CORRECTA sobre los angulos de elevacion y depresion es:",
+      "options": [
+        "Ambos se miden desde la vertical",
+        "El de elevacion se mide desde el suelo, el de depresion desde el techo",
+        "Ambos se miden desde la horizontal",
+        "El de elevacion es siempre mayor que el de depresion"
+      ],
+      "answerIndex": 2,
+      "explanation": "Ambos angulos se miden respecto a una linea horizontal de referencia.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La ecuacion \\(\\operatorname{sen}^2\\theta - \\operatorname{sen}\\theta = 0\\) tiene en \\([0, 2\\pi)\\) un total de:",
+      "options": [
+        "1 solucion",
+        "2 soluciones",
+        "3 soluciones",
+        "4 soluciones"
+      ],
+      "answerIndex": 2,
+      "explanation": "Factorizando \\(\\operatorname{sen}\\theta (\\operatorname{sen}\\theta - 1) = 0\\) salen \\(\\operatorname{sen}\\theta = 0\\) y \\(\\operatorname{sen}\\theta = 1\\); en \\([0, 2\\pi)\\) hay 3 soluciones.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La expresion \\((\\sec\\theta + \\tan\\theta)(\\sec\\theta - \\tan\\theta)\\) se simplifica a:",
+      "options": [
+        "0",
+        "1",
+        "\\(\\sec^2\\theta + \\tan^2\\theta\\)",
+        "\\(2\\sec\\theta\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Es una diferencia de cuadrados: \\(\\sec^2\\theta - \\tan^2\\theta = 1\\) por la identidad \\(\\sec^2\\theta = 1 + \\tan^2\\theta\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El angulo de \\(225^\\circ\\) expresado en radianes es:",
+      "options": [
+        "\\(\\frac{3\\pi}{4}\\)",
+        "\\(\\frac{5\\pi}{4}\\)",
+        "\\(\\frac{7\\pi}{4}\\)",
+        "\\(\\frac{4\\pi}{5}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "\\(225^\\circ = 180^\\circ + 45^\\circ\\); en radianes eso es \\(\\pi + \\frac{\\pi}{4} = \\frac{5\\pi}{4}\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La identidad de angulo doble para el seno establece que \\(\\operatorname{sen}(2\\theta)\\) es igual a:",
+      "options": [
+        "\\(2\\operatorname{sen}\\theta\\)",
+        "\\(\\operatorname{sen}^2\\theta - \\cos^2\\theta\\)",
+        "\\(2\\operatorname{sen}\\theta\\cos\\theta\\)",
+        "\\(\\operatorname{sen}\\theta + \\cos\\theta\\)"
+      ],
+      "answerIndex": 2,
+      "explanation": "La identidad de angulo doble del seno es \\(\\operatorname{sen}(2\\theta) = 2\\operatorname{sen}\\theta\\cos\\theta\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Si \\(\\cos\\theta = 0\\) y \\(\\theta\\) pertenece al intervalo \\([0, 2\\pi)\\), ¿cuantas soluciones tiene la ecuacion?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 1,
+      "explanation": "En \\([0, 2\\pi)\\), el coseno se anula en \\(\\theta = \\frac{\\pi}{2}\\) y \\(\\theta = \\frac{3\\pi}{2}\\), asi que hay 2 soluciones.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Un punto P(x, y) esta en el circulo unitario con \\(y = -\\frac{\\sqrt{7}}{4}\\) y \\(x < 0\\). El valor exacto de x es:",
+      "options": [
+        "\\(-\\frac{3}{4}\\)",
+        "\\(\\frac{3}{4}\\)",
+        "\\(-\\frac{\\sqrt{9}}{4}\\)",
+        "\\(-\\frac{9}{16}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "En el circulo unitario, \\(x^2 = 1 - y^2 = 1 - \\frac{7}{16} = \\frac{9}{16}\\), y como \\(x < 0\\) entonces \\(x = -\\frac{3}{4}\\).",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "Sobre el angulo de depresion, la afirmacion CORRECTA es:",
+      "options": [
+        "Se mide siempre desde la vertical",
+        "Se mide desde la horizontal hacia abajo",
+        "Es siempre mayor que \\(90^\\circ\\)",
+        "Solo existe para objetos bajo tierra"
+      ],
+      "answerIndex": 1,
+      "explanation": "El angulo de depresion se mide desde la linea horizontal del observador hacia abajo, hacia el objeto.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La ecuacion \\(\\cos^2\\theta + \\cos\\theta = 0\\) tiene en \\([0, 2\\pi)\\) un total de:",
+      "options": [
+        "1 solucion",
+        "2 soluciones",
+        "3 soluciones",
+        "4 soluciones"
+      ],
+      "answerIndex": 2,
+      "explanation": "Factorizando \\(\\cos\\theta (\\cos\\theta + 1) = 0\\): \\(\\cos\\theta = 0\\) da \\(\\frac{\\pi}{2}\\) y \\(\\frac{3\\pi}{2}\\); \\(\\cos\\theta = -1\\) da \\(\\pi\\). Total: 3 soluciones.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "La expresion \\((1 - \\operatorname{sen}\\theta)(1 + \\operatorname{sen}\\theta)\\) se simplifica a:",
+      "options": [
+        "1",
+        "\\(\\cos^2\\theta\\)",
+        "\\(\\operatorname{sen}^2\\theta\\)",
+        "\\(2\\cos\\theta\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Es una diferencia de cuadrados: \\(1 - \\operatorname{sen}^2\\theta = \\cos^2\\theta\\) por la identidad pitagorica.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    },
+    {
+      "question": "El angulo de \\(300^\\circ\\) expresado en radianes es:",
+      "options": [
+        "\\(\\frac{3\\pi}{4}\\)",
+        "\\(\\frac{5\\pi}{3}\\)",
+        "\\(\\frac{7\\pi}{6}\\)",
+        "\\(\\frac{5\\pi}{4}\\)"
+      ],
+      "answerIndex": 1,
+      "explanation": "Aplicando la conversion: \\(300^\\circ \\times \\frac{\\pi}{180} = \\frac{300\\pi}{180} = \\frac{5\\pi}{3}\\) radianes.",
+      "difficulty": "medio",
+      "topic": "Trigonometria"
+    }
+  ]
+}
