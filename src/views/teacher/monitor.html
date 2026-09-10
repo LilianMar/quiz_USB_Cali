@@ -86,6 +86,25 @@
     </main>
 
     <!-- ============ Reiniciar la evaluación de un estudiante ============ -->
+    <!-- Eventos de un intento, interpretados -->
+    <dialog id="eventsDialog" style="max-width: 46rem; width: 95vw">
+      <div class="dialog-body" style="max-height: 80vh; overflow-y: auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem">
+          <h2 id="evTitle" style="margin:0">Eventos</h2>
+          <button class="btn" type="button" id="evClose">✕ Cerrar</button>
+        </div>
+
+        <p class="hint" style="margin:.5rem 0 0">
+          Cada señal técnica puede tener varias causas. Se listan de más a menos
+          probable según la duración y lo que ocurrió alrededor —<b>no son
+          conclusiones</b>, son las posibilidades que el navegador permite distinguir.
+        </p>
+
+        <div id="evSummary" style="display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0"></div>
+        <div id="evList"></div>
+      </div>
+    </dialog>
+
     <dialog id="resetDialog">
       <form class="dialog-body" id="resetForm" method="dialog">
         <h2>Reiniciar la evaluación</h2>

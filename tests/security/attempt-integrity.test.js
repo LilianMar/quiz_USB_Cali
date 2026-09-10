@@ -161,13 +161,36 @@ describe("integridad del intento (C1 y C2)", () => {
       assert.equal(submitted.body.result.detail, undefined, "no debe viajar el detalle");
     });
 
-    test("tras cerrar la evaluacion si se publica el detalle", async () => {
+    /**
+     * Cerrar y publicar son acciones SEPARADAS.
+     *
+     * Antes, cerrar la evaluacion revelaba las notas de inmediato. La docente
+     * necesita poder cerrar —que nadie mas entregue— y revisar antes de que el
+     * grupo vea nada. Con `show_feedback = 'after_close'`, lo que abre el
+     * resultado es `results_published_at`, no el estado.
+     */
+    test("cerrar la evaluacion NO publica el detalle por si solo", async () => {
       const client = await studentClient();
       const started = await client.startAttempt(assessment.id);
       const attemptId = started.body.attempt.id;
       await client.post(`/api/v1/attempts/${attemptId}/submit`);
 
       ctx.repos.assessmentRepo.setStatus(assessment.id, "closed");
+
+      const result = await client.get(`/api/v1/attempts/${attemptId}/result`);
+
+      assert.equal(result.body.gradeAvailable, false, "cerrada pero sin publicar: nada aun");
+      assert.equal(result.body.detail, undefined, "el detalle tampoco viaja");
+    });
+
+    test("al publicar los resultados si se revela el detalle", async () => {
+      const client = await studentClient();
+      const started = await client.startAttempt(assessment.id);
+      const attemptId = started.body.attempt.id;
+      await client.post(`/api/v1/attempts/${attemptId}/submit`);
+
+      ctx.repos.assessmentRepo.setStatus(assessment.id, "closed");
+      ctx.repos.assessmentRepo.publishResults(assessment.id);
 
       const result = await client.get(`/api/v1/attempts/${attemptId}/result`);
 
@@ -509,7 +532,18 @@ describe("integridad del intento (C1 y C2)", () => {
       );
     });
 
-    test("cuenta episodios separados por mas de un segundo", async () => {
+    /**
+     * UNA infraccion por latido, no una por evento.
+     *
+     * Un solo cambio de pestana dispara `window_blur` y `visibility_hidden`
+     * casi a la vez, y ambos viajan en el mismo latido. Contandolos por
+     * separado, el estudiante perdia DOS vidas por salirse UNA vez —lo que se
+     * reporto en la prueba piloto.
+     *
+     * La deduplicacion por marca de tiempo no bastaba: dos eventos separados
+     * cinco segundos seguian siendo el mismo episodio si llegaron juntos.
+     */
+    test("varios eventos correlacionados en un latido cuestan UNA sola vida", async () => {
       const client = await studentClient();
       const started = await client.startAttempt(assessment.id);
       const attemptId = started.body.attempt.id;
@@ -521,9 +555,27 @@ describe("integridad del intento (C1 y C2)", () => {
         seq: 1,
         events: [
           { type: "window_blur", occurredAt: t1, elapsedSeconds: 5 },
+          { type: "visibility_hidden", occurredAt: t1, elapsedSeconds: 5 },
           { type: "window_blur", occurredAt: t2, elapsedSeconds: 10 }
         ]
       });
+
+      assert.equal(ctx.repos.attemptRepo.findById(attemptId).violations, 1);
+    });
+
+    test("latidos distintos si suman infracciones distintas", async () => {
+      const client = await studentClient();
+      const started = await client.startAttempt(assessment.id);
+      const attemptId = started.body.attempt.id;
+
+      // Dos salidas de verdad, reportadas por separado: el limite debe seguir
+      // funcionando o agotar las vidas seria imposible.
+      for (const seq of [1, 2]) {
+        await client.post(`/api/v1/attempts/${attemptId}/heartbeat`, {
+          seq,
+          events: [{ type: "window_blur", occurredAt: new Date().toISOString(), elapsedSeconds: 5 }]
+        });
+      }
 
       assert.equal(ctx.repos.attemptRepo.findById(attemptId).violations, 2);
     });

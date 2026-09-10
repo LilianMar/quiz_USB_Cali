@@ -12,6 +12,7 @@ const { notFound, badRequest, conflict } = require("../lib/httpError");
 const seb = require("../services/assessment/seb");
 const watermark = require("../services/assessment/watermark");
 const { toCsv } = require("../lib/csvSafe");
+const { interpretEvents, summarize } = require("../lib/proctorEvents");
 
 /**
  * Evaluaciones: creacion, contenido, publicacion y monitoreo en vivo.
@@ -790,14 +791,22 @@ function createAssessmentRoutes({
         throw notFound("Intento no encontrado.");
       }
 
-      res.json(
-        attemptRepo.listEvents(attempt.id).map((e) => ({
-          type: e.type,
-          occurredAt: e.occurred_at,
-          elapsedSeconds: e.elapsed_seconds,
-          durationMs: e.duration_ms
-        }))
-      );
+      const raw = attemptRepo.listEvents(attempt.id).map((e) => ({
+        type: e.type,
+        occurredAt: e.occurred_at,
+        elapsedSeconds: e.elapsed_seconds,
+        durationMs: e.duration_ms
+      }));
+
+      // Se devuelven interpretados: el tipo crudo (`window_blur`) no le dice
+      // nada a quien tiene que decidir si eso fue trampa o una notificacion.
+      const events = interpretEvents(raw);
+
+      res.json({
+        student: { id: attempt.student_id },
+        summary: summarize(events),
+        events
+      });
     } catch (error) {
       next(error);
     }

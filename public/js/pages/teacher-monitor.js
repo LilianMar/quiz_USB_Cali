@@ -205,15 +205,30 @@ async function load() {
 
 async function showEvents(attempt) {
   try {
-    const events = await get(`/api/v1/attempts/${attempt.id}/events`);
+    const { events, summary } = await get(`/api/v1/attempts/${attempt.id}/events`);
 
-    const lines = events.length
-      ? events
-          .map((e) => `${e.type} — ${new Date(e.occurredAt.replace(" ", "T") + "Z").toLocaleTimeString()}`)
-          .join("\n")
-      : "Sin eventos registrados.";
+    document.getElementById("evTitle").textContent = `Eventos de ${attempt.studentName}`;
 
-    window.alert(`Eventos de ${attempt.studentName}:\n\n${lines}`);
+    // Resumen por tipo: de un vistazo, qué clase de señales hubo y cuántas.
+    document.getElementById("evSummary").replaceChildren(
+      ...summary.map((s) =>
+        el("span", {
+          class: "badge",
+          style: `background:${SEV_BG[s.severity]};color:${SEV_FG[s.severity]};` +
+            "padding:.25rem .6rem;border-radius:999px;font-size:.82rem",
+          text: `${s.label} · ${s.count}`
+        })
+      )
+    );
+
+    const list = document.getElementById("evList");
+    if (!events.length) {
+      list.replaceChildren(el("p", { class: "hint", text: "Sin eventos registrados." }));
+    } else {
+      list.replaceChildren(...events.map(eventRow));
+    }
+
+    document.getElementById("eventsDialog").showModal();
   } catch (error) {
     showAlert(alertBox, error.message);
   }
@@ -315,3 +330,51 @@ const user = await requireSession();
 renderTopbar(document.getElementById("topbar"), { user, active: "materias" });
 await load();
 syncAutoRefresh();
+
+
+/* ---------------- Eventos interpretados ---------------- */
+
+const SEV_BG = { info: "#E8EAF1", warning: "#FDF3DE", alert: "#FCE7EC" };
+const SEV_FG = { info: "#4A5165", warning: "#A9700A", alert: "#BE123C" };
+const SEV_DOT = { info: "#8A90A3", warning: "#D9922B", alert: "#BE123C" };
+
+/** Una señal, con sus causas posibles ordenadas por probabilidad. */
+function eventRow(e) {
+  const hora = e.occurredAt
+    ? new Date(e.occurredAt.replace(" ", "T") + "Z").toLocaleTimeString("es-CO")
+    : "—";
+
+  const cabecera = el("div", {
+    style: "display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap"
+  }, [
+    el("span", {
+      style: `width:8px;height:8px;border-radius:50%;flex:none;background:${SEV_DOT[e.severity]}`
+    }),
+    el("strong", { text: e.label }),
+    el("span", { class: "hint", style: "font-size:.82rem", text: hora }),
+    e.duration ? el("span", { class: "hint", style: "font-size:.82rem", text: `· duró ${e.duration}` }) : null
+  ]);
+
+  const causas = el("ul", {
+    style: "margin:.4rem 0 0 1.1rem;padding:0;font-size:.88rem;color:var(--muted-foreground,#555)"
+  }, e.causes.map((c, i) =>
+    // La primera es la más probable dado el contexto; se destaca.
+    el("li", { style: i === 0 ? "font-weight:600" : "", text: c })
+  ));
+
+  const nota = e.note
+    ? el("p", {
+        class: "hint",
+        style: `margin:.4rem 0 0;font-size:.82rem;color:${SEV_DOT[e.severity]}`,
+        text: e.note
+      })
+    : null;
+
+  return el("div", {
+    style: "padding:.8rem 0;border-bottom:1px solid var(--border,#e5e5e5)"
+  }, [cabecera, causas, nota]);
+}
+
+document.getElementById("evClose").addEventListener("click", () =>
+  document.getElementById("eventsDialog").close()
+);
