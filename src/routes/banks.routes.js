@@ -71,9 +71,28 @@ function detectUndelimitedMath(questionNumber, raw) {
   // Patrón que ya tiene delimitadores correctos — lo excluimos del análisis.
   const delimited = /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g;
 
-  // Elimina las zonas ya delimitadas antes de buscar.
+  /**
+   * Dos usos de la barra que NO son fracciones sin formatear.
+   *
+   * Sin excluirlos, "el volumen crece 2 L/s" y "por factorizacion/racionalizacion"
+   * se reportan como matematicas sin delimitar. Un validador que avisa de lo que
+   * esta bien entrena a la docente a ignorar sus avisos, y entonces deja de
+   * servir para los casos reales.
+   */
+
+  // Unidades fisicas: L/s, g/h, km/h, m/s2, mol/L, rad/s, J/kg, °C/min...
+  // El orden de la alternancia importa: "mol" y "min" van antes que "m".
+  const UNIT =
+    "(?:[kMGmµμnc]?(?:mol|rad|min|cal|Hz|Pa|[gsLlmAVWJNKΩ])|°?[CFK]|atm|bar|[hd])";
+  const unitPair = new RegExp(`\\b${UNIT}\\s*\\/\\s*${UNIT}[²³0-9]?\\b`, "g");
+
+  // Barra como "o" entre palabras: factorizacion/racionalizacion, verdadero/falso.
+  const proseSlash = /[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]{4,}\s*\/\s*[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]{4,}/g;
+
+  // Elimina las zonas ya delimitadas y los falsos positivos antes de buscar.
   function stripDelimited(text) {
-    return text ? text.replace(delimited, " ") : "";
+    if (!text) return "";
+    return text.replace(delimited, " ").replace(unitPair, " ").replace(proseSlash, " ");
   }
 
   // Patrones sospechosos en texto plano.

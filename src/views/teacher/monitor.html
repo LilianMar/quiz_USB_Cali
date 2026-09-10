@@ -28,6 +28,22 @@
 
       <div id="alert" class="alert" role="alert" aria-live="polite"></div>
 
+      <!--
+        Exámenes congelados. Va ARRIBA de todo y no dentro de la tabla a
+        propósito: es lo único de esta pantalla donde hay una persona esperando.
+      -->
+      <section class="card" id="frozenCard" hidden
+               style="border-left: 4px solid var(--destructive, #BE123C)">
+        <h2 style="margin:0 0 .3rem">
+          ⏸ Exámenes en pausa <span id="frozenCount"></span>
+        </h2>
+        <p class="card-hint" style="margin:0 0 .9rem">
+          Su reloj está detenido: no pierden tiempo mientras esperan. Si nadie los
+          reactiva, se reanudan solos a los 10 minutos y queda el registro.
+        </p>
+        <div id="frozenList"></div>
+      </section>
+
       <section class="card">
         <div class="stat-row">
           <div class="stat">

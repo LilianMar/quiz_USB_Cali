@@ -129,10 +129,29 @@ function renderHeader() {
 
   const openBtn = document.getElementById("openBtn");
   const closeBtn = document.getElementById("closeBtn");
+  const publishBtn = document.getElementById("publishBtn");
 
   openBtn.hidden = assessment.status === "open";
   closeBtn.hidden = assessment.status !== "open";
   openBtn.textContent = assessment.status === "closed" ? "Reabrir" : "Abrir";
+
+  // Botón "Publicar resultados": solo visible cuando está cerrada y show_feedback es after_close
+  if (publishBtn) {
+    const isClosed = assessment.status === "closed";
+    const needsPublish = assessment.showFeedback === "after_close";
+    const alreadyPublished = Boolean(assessment.results_published_at);
+    publishBtn.hidden = !(isClosed && needsPublish);
+    publishBtn.textContent = alreadyPublished ? "Ocultar resultados" : "Publicar resultados";
+    publishBtn.className = alreadyPublished ? "btn" : "btn primary";
+  }
+
+  // Botón exportar CSV: visible cuando hay datos (open o closed, no draft)
+  const exportBtn = document.getElementById("exportCsvBtn");
+  if (exportBtn) {
+    const hasData = assessment.status === "open" || assessment.status === "closed";
+    exportBtn.hidden = !hasData;
+    exportBtn.href = url(`/api/v1/assessments/${assessmentId}/export-csv`);
+  }
 }
 
 function fillConfig() {
@@ -583,8 +602,24 @@ async function setStatus(status) {
 
 document.getElementById("openBtn").addEventListener("click", () => setStatus("open"));
 document.getElementById("closeBtn").addEventListener("click", () => {
-  if (window.confirm("¿Cerrar la evaluación? Los intentos en curso ya no podrán continuar."))
+  if (window.confirm("¿Cerrar la evaluación? Los intentos en curso se enviarán automáticamente.\n\nLos resultados NO se mostrarán a los estudiantes hasta que presiones «Publicar resultados»."))
     setStatus("closed");
+});
+
+document.getElementById("publishBtn")?.addEventListener("click", async () => {
+  const alreadyPublished = Boolean(assessment?.results_published_at);
+  const action = alreadyPublished ? "unpublish-results" : "publish-results";
+  const msg = alreadyPublished
+    ? "¿Ocultar los resultados? Los estudiantes dejarán de verlos."
+    : "¿Publicar los resultados? Los estudiantes podrán ver su nota y detalle.";
+  if (!window.confirm(msg)) return;
+  try {
+    assessment = await post(`/api/v1/assessments/${assessmentId}/${action}`, {});
+    renderHeader();
+    showAlert(alertBox, alreadyPublished ? "Resultados ocultados." : "Resultados publicados.", "success");
+  } catch (error) {
+    showAlert(alertBox, error.message, "error");
+  }
 });
 
 document.getElementById("deleteBtn").addEventListener("click", async () => {

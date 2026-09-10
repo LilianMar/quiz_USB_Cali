@@ -18,11 +18,11 @@ const COLORS = [
 ];
 
 /* ---- Gauge SVG ---- */
-function buildGauge(pct, color) {
+function buildGauge(pct, color, svgId = "resGaugeSvg") {
   const ns = "http://www.w3.org/2000/svg";
   const r = 46, cx = 60, cy = 60;
   const circ = 2 * Math.PI * r;
-  const svg  = document.getElementById("resGaugeSvg");
+  const svg  = document.getElementById(svgId);
   svg.innerHTML = "";
 
   const track = document.createElementNS(ns, "circle");
@@ -256,6 +256,102 @@ async function toggleDetail(dot, entry, panel, grid) {
   }
 }
 
+/* ---- Notas calificadas por la docente ---- */
+
+const mgModal = document.getElementById("mgModal");
+
+/**
+ * Tarjeta de una nota manual.
+ *
+ * Usa la misma `db-quest` que las evaluaciones de arriba: para el estudiante son
+ * dos cosas equivalentes —una nota de una actividad— y darles formas distintas
+ * sugeriria una diferencia que no existe.
+ */
+function manualCard(g, index) {
+  const escala = g.scaleMax || 5;
+  const pct = g.finalGrade !== null && g.finalGrade !== undefined
+    ? Math.round((g.finalGrade / escala) * 100) : 0;
+  const aprobo = g.finalGrade !== null && g.finalGrade >= escala * 0.6;
+
+  const icon = el("div", { class: "db-quest-icon", text: "✎",
+    style: `background:${COLORS[index % COLORS.length]};color:#fff` });
+  const barFill = el("div", { class: "db-quest-bar-fill",
+    style: `width:${pct}%;background:${aprobo ? "var(--success)" : "var(--accent)"}` });
+
+  const body = el("div", { class: "db-quest-body" }, [
+    el("div", { class: "db-quest-header" }, [
+      el("span", { class: "db-quest-course", text: g.courseName || "" }),
+      el("span", { class: "status-badge status-badge--done",
+        text: `${g.finalGrade ?? "—"} / ${escala}` })
+    ]),
+    el("div", { class: "db-quest-title", text: g.assessmentTitle }),
+    el("div", { class: "db-quest-progress" }, [
+      el("div", { class: "db-quest-bar" }, [barFill]),
+      el("span", { class: "db-quest-pct", text: `${pct}%` })
+    ])
+  ]);
+
+  const card = el("div", { class: "db-quest", style: "cursor:pointer" }, [
+    icon, body, el("span", { class: "db-quest-arrow", text: "›" })
+  ]);
+  card.addEventListener("click", () => openManual(g));
+  return card;
+}
+
+async function openManual(g) {
+  const escala = g.scaleMax || 5;
+  const nota = g.finalGrade;
+  const pct = nota !== null && nota !== undefined ? Math.round((nota / escala) * 100) : 0;
+  const aprobo = nota !== null && nota >= escala * 0.6;
+
+  document.getElementById("mgTitle").textContent = g.assessmentTitle;
+  document.getElementById("mgCourse").textContent = g.courseName || "";
+  document.getElementById("mgGrade").textContent = nota !== null && nota !== undefined
+    ? Number(nota).toFixed(1) : "—";
+  document.getElementById("mgScale").textContent = `NOTA SOBRE ${escala}`;
+
+  buildGauge(pct, aprobo ? "var(--success)" : "var(--destructive)", "mgGaugeSvg");
+
+  const bdWrap = document.getElementById("mgBreakdownWrap");
+  if (g.breakdown) {
+    document.getElementById("mgBreakdown").textContent = g.breakdown;
+    bdWrap.hidden = false;
+  } else {
+    bdWrap.hidden = true;
+  }
+
+  const fbWrap = document.getElementById("mgFeedbackWrap");
+  const fbBox = document.getElementById("mgFeedback");
+  if (g.feedback) {
+    // textContent y no innerHTML: la retroalimentación es texto del servidor y
+    // no debe interpretarse como HTML. Las fórmulas las compone KaTeX después,
+    // que lee \(...\) del nodo ya insertado.
+    fbBox.textContent = g.feedback;
+    fbWrap.hidden = false;
+    await renderMath(fbBox);
+  } else {
+    fbWrap.hidden = true;
+  }
+
+  mgModal.showModal();
+}
+
+document.getElementById("mgClose").addEventListener("click", () => mgModal.close());
+mgModal.addEventListener("click", (e) => { if (e.target === mgModal) mgModal.close(); });
+
+async function loadManualGrades() {
+  let grades;
+  try {
+    grades = await get("/api/v1/my/calificaciones");
+  } catch {
+    return; // Sección secundaria: si falla, el resto de la pantalla sigue sirviendo.
+  }
+  if (!grades.length) return;
+
+  document.getElementById("manualList").replaceChildren(...grades.map(manualCard));
+  document.getElementById("manualSection").hidden = false;
+}
+
 /* ---- Botones del modal ---- */
 document.getElementById("resClose").addEventListener("click", () => resModal.close());
 
@@ -301,6 +397,8 @@ try {
   } else {
     attemptsList.replaceChildren(...withResults.map((a, i) => attemptCard(a, i)));
   }
+
+  await loadManualGrades();
 } catch (err) {
   showAlert(alertBox, err.message);
   attemptsList.replaceChildren();

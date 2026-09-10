@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <script>try{var _qt=localStorage.getItem("quiz-theme");if(_qt)document.documentElement.dataset.theme=_qt;}catch(e){}</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- interactive-widget: el teclado del móvil encoge SOLO el viewport visual y
+         deja quieto innerHeight, que es el que mide la detección de pantalla
+         dividida. Sin esto, cada pregunta numérica congelaría el examen. -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, interactive-widget=resizes-visual" />
     <title>Evaluación | Buenaventura Quiz</title>
     <link rel="icon" type="image/png" href="{{BASE}}/favicon.png" />
     <link rel="stylesheet" href="{{BASE}}/css/fonts.css" />
@@ -131,6 +135,23 @@
         <p class="muted" id="lifeMessage" style="max-width: 42ch; margin: 0 auto 1.2rem"></p>
         <span class="lives" id="lifeDialogHearts" style="justify-content: center; margin-bottom: 1.3rem"></span>
         <button class="btn-arcade" id="lifeContinueBtn" type="button">Reactivar</button>
+      </div>
+    </dialog>
+
+    <!-- ============ Examen congelado por pantalla dividida ============ -->
+    <!-- Sin método `dialog` ni botón de cerrar: solo la docente lo levanta. -->
+    <dialog id="frozenDialog" class="arcade-modal" style="border-color: var(--destructive)">
+      <div class="arcade-modal-body">
+        <div style="font-size: 2.5rem">⏸</div>
+        <h2 class="display" style="color: var(--destructive)">Examen en pausa</h2>
+        <p class="muted" id="frozenMessage" style="max-width: 42ch; margin: 0 auto 1rem"></p>
+        <p style="max-width: 42ch; margin: 0 auto 1.3rem; font-size: .95rem">
+          <strong>Tu tiempo está detenido.</strong> No pierdes minutos de examen
+          mientras esperas.
+        </p>
+        <p class="muted" style="font-size: .88rem; margin: 0">
+          <span id="frozenDots">Esperando a que tu docente reactive</span>
+        </p>
       </div>
     </dialog>
 

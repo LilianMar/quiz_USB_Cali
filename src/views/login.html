@@ -45,9 +45,31 @@
       </form>
 
       <p class="auth-footer">
+        <a href="#" id="forgotLink">¿Olvidaste tu contraseña?</a><br />
         ¿Primera vez? <a href="{{BASE}}/registro">Regístrate con el código de tu curso</a><br />
         ¿Tienes un código de restablecimiento? <a href="{{BASE}}/restablecer">Úsalo aquí</a>
       </p>
+
+    <!-- Solicitud autónoma de restablecimiento -->
+    <dialog id="forgotDialog" class="arcade-modal">
+      <form class="arcade-modal-body" id="forgotForm" method="dialog" style="text-align:left">
+        <h2 style="color:var(--primary)">Recuperar contraseña</h2>
+        <p class="muted" style="font-size:.92rem">
+          Escribe el correo con el que te registraste. Te enviaremos un enlace para
+          elegir una contraseña nueva.
+        </p>
+        <div id="forgotAlert" class="alert" role="alert" aria-live="polite"></div>
+        <div class="field">
+          <label for="forgotEmail" class="label">Correo institucional</label>
+          <input id="forgotEmail" type="email" autocomplete="email" spellcheck="false"
+                 placeholder="tucorreo@correo.usbcali.edu.co" required />
+        </div>
+        <div style="display:grid;gap:.6rem;margin-top:1.2rem">
+          <button class="btn-arcade" id="forgotSendBtn" type="submit">Enviar enlace</button>
+          <button class="btn-arcade btn-arcade--ghost" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
     </main>
 
     <button class="theme-toggle-float" id="_themeBtn" type="button" title="Cambiar modo claro/oscuro"></button>

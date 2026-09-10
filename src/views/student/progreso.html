@@ -67,6 +67,14 @@
       <div id="attemptsList">
         <div class="muted" style="text-align:center;padding:2rem 0">Cargando…</div>
       </div>
+
+      <!-- Notas calificadas por la docente (quices en papel, talleres, etc.) -->
+      <section id="manualSection" hidden style="margin-top:1.5rem">
+        <div class="db-section-hdr">
+          <span class="db-section-lbl">▸ NOTAS DEL DOCENTE</span>
+        </div>
+        <div id="manualList"></div>
+      </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Navegación principal">
@@ -203,6 +211,45 @@
 
         </div><!-- /resContent -->
       </div><!-- /res-modal-inner -->
+    </dialog>
+
+    <!-- ===== Modal de nota calificada por la docente ===== -->
+    <dialog id="mgModal" class="res-modal">
+      <div class="res-modal-inner">
+        <div class="res-modal-hdr">
+          <button class="res-back-btn" id="mgClose" type="button" aria-label="Cerrar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="res-modal-title">NOTA DEL DOCENTE</span>
+          <span></span>
+        </div>
+
+        <div class="res-hero">
+          <div class="res-hero-left">
+            <p class="res-headline" id="mgTitle">—</p>
+            <p class="res-subline" id="mgCourse">—</p>
+          </div>
+          <div class="res-hero-right">
+            <div class="res-gauge-wrap">
+              <svg class="res-gauge-svg" id="mgGaugeSvg" viewBox="0 0 120 120"></svg>
+              <div class="res-gauge-center">
+                <span class="res-pct" id="mgGrade">—</span>
+              </div>
+            </div>
+            <p class="res-gauge-label" id="mgScale">NOTA FINAL</p>
+          </div>
+        </div>
+
+        <div id="mgBreakdownWrap" hidden>
+          <p class="res-section-lbl">CÓMO SE COMPUSO</p>
+          <div class="res-topics-card"><p id="mgBreakdown" style="margin:0"></p></div>
+        </div>
+
+        <div id="mgFeedbackWrap" hidden>
+          <p class="res-section-lbl">ERRORES Y JUSTIFICACIÓN DE LA NOTA</p>
+          <div class="res-detail-panel" id="mgFeedback"></div>
+        </div>
+      </div>
     </dialog>
 
     <script type="module" src="{{BASE}}/js/pages/progreso.js"></script>

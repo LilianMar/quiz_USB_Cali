@@ -42,13 +42,29 @@ function createAttemptService({
 }) {
   /* ---------------- Consultas de estado ---------------- */
 
+  /**
+   * Segundos que le quedan al intento.
+   *
+   * Con el intento CONGELADO el reloj se detiene: se mide contra el instante en
+   * que se congelo, no contra ahora. Si no, el estudiante perderia tiempo de
+   * examen mientras espera a que lo liberen —y si la deteccion se equivoco, eso
+   * es una reclamacion de nota justificada.
+   */
   function remainingSeconds(attempt) {
     const deadline = parseSqlDate(attempt.deadline_at);
     if (!deadline) return null;
-    return Math.max(0, Math.floor((deadline.getTime() - Date.now()) / 1000));
+
+    const frozenAt = parseSqlDate(attempt.frozen_at);
+    const reference = frozenAt ? frozenAt.getTime() : Date.now();
+
+    return Math.max(0, Math.floor((deadline.getTime() - reference) / 1000));
   }
 
   function isExpired(attempt) {
+    // Un intento congelado no vence: su reloj esta detenido. Sin esta guarda,
+    // esperar a que la docente libere podria agotarle el tiempo al estudiante.
+    if (attempt.frozen_at) return false;
+
     const deadline = parseSqlDate(attempt.deadline_at);
     return Boolean(deadline && deadline.getTime() <= Date.now());
   }
@@ -558,13 +574,17 @@ function createAttemptService({
    * evaluacion para todo el grupo (hallazgo §4.2).
    */
   function buildResult(attempt, assessment) {
+    // 'after_close' ahora requiere que el docente haya publicado explicitamente
+    // (results_published_at != null), no solo que haya cerrado la evaluacion.
+    const resultsPublished = Boolean(assessment.results_published_at);
+
     const canSeeGrade =
       assessment.show_feedback !== "never" &&
-      (assessment.show_feedback !== "after_close" || assessment.status === "closed");
+      (assessment.show_feedback !== "after_close" || resultsPublished);
 
     const canSeeDetail =
       assessment.show_feedback === "immediate" ||
-      (assessment.show_feedback === "after_close" && assessment.status === "closed");
+      (assessment.show_feedback === "after_close" && resultsPublished);
 
     const base = {
       attemptId: attempt.id,
@@ -655,6 +675,61 @@ function createAttemptService({
   function processHeartbeat({ attempt, assessment, seq, clientTime, events = [], sessionId }) {
     if (attempt.status !== "in_progress") {
       return { ok: false, status: attempt.status };
+    }
+
+    /**
+     * Congelacion por pantalla dividida.
+     *
+     * Se resuelve ANTES que las vidas y por separado: congelar no descuenta una
+     * vida. Son dos decisiones distintas —detener el examen y penalizarlo— y la
+     * segunda la toma la docente viendo la evidencia, no el sistema solo.
+     */
+    const freezeEvent = events.find((e) => e.type === "split_screen_freeze");
+    if (freezeEvent && !attempt.frozen_at) {
+      for (const event of events) attemptRepo.addEvent(attempt.id, event);
+
+      attemptRepo.freeze(
+        attempt.id,
+        "Pantalla dividida o ventana redimensionada durante el examen",
+        freezeEvent.evidence || null
+      );
+
+      auditRepo.record({
+        actorId: attempt.student_id,
+        actorRole: "student",
+        action: "attempt.frozen",
+        entityType: "attempt",
+        entityId: attempt.id,
+        newValue: { evidence: freezeEvent.evidence || null },
+        ipHash: attempt.ip_hash
+      });
+
+      logger.warn({ attemptId: attempt.id }, "Intento congelado por pantalla dividida");
+
+      const frozen = attemptRepo.findById(attempt.id);
+      return {
+        ok: true,
+        frozen: true,
+        frozenReason:
+          "Detectamos que la ventana cambio de tamano o se dividio la pantalla. " +
+          "Tu examen esta en pausa y el reloj esta detenido. Avisa a tu docente para continuar.",
+        remainingSeconds: remainingSeconds(frozen),
+        livesRemaining: Math.max(0, assessment.max_violations - frozen.violations),
+        maxLives: assessment.max_violations
+      };
+    }
+
+    // Mientras siga congelado, el latido solo sirve para saber si ya lo liberaron.
+    if (attempt.frozen_at) {
+      return {
+        ok: true,
+        frozen: true,
+        frozenReason:
+          "Tu examen sigue en pausa. El reloj esta detenido hasta que tu docente lo reactive.",
+        remainingSeconds: remainingSeconds(attempt),
+        livesRemaining: Math.max(0, assessment.max_violations - attempt.violations),
+        maxLives: assessment.max_violations
+      };
     }
 
     const reasons = [];
@@ -770,6 +845,7 @@ function createAttemptService({
     return {
       ok: true,
       gameOver: false,
+      frozen: false,
       remainingSeconds: remainingSeconds(updated),
       violations: updated.violations,
       livesRemaining,
@@ -781,6 +857,55 @@ function createAttemptService({
         ? `Saliste de la evaluacion. Te quedan ${livesRemaining} vida(s).`
         : null
     };
+  }
+
+  /**
+   * Libera un intento congelado y le devuelve el tiempo detenido.
+   *
+   * Liberar y penalizar son acciones separadas: esto solo reanuda el examen. Si
+   * la docente decide ademas descontar una vida, lo hace aparte y queda como
+   * decision suya, no como efecto automatico de una deteccion.
+   */
+  function unfreezeAttempt(attemptId, { actorId = null, actorRole = "teacher" } = {}) {
+    const before = attemptRepo.findById(attemptId);
+    if (!before) throw notFound("Intento no encontrado.");
+    if (!before.frozen_at) throw conflict("Este intento no esta congelado.");
+
+    attemptRepo.unfreeze(attemptId);
+    const after = attemptRepo.findById(attemptId);
+
+    auditRepo.record({
+      actorId,
+      actorRole,
+      action: "attempt.unfrozen",
+      entityType: "attempt",
+      entityId: attemptId,
+      oldValue: { frozenAt: before.frozen_at, deadlineAt: before.deadline_at },
+      newValue: { deadlineAt: after.deadline_at, frozenSeconds: after.frozen_seconds }
+    });
+
+    return after;
+  }
+
+  /**
+   * Reanuda los intentos que llevan demasiado tiempo congelados.
+   *
+   * La docente puede no estar mirando el monitor —esta atendiendo el salon— y un
+   * estudiante congelado hasta el final del examen pierde la nota por un
+   * problema de logistica, no por su conducta. El intento se reanuda solo, con
+   * el incidente registrado para que ella lo revise despues.
+   */
+  function releaseStaleFrozen(minutes = 10) {
+    const ids = attemptRepo.listFrozenLongerThan(minutes);
+    for (const id of ids) {
+      try {
+        unfreezeAttempt(id, { actorId: null, actorRole: "system" });
+        logger.warn({ attemptId: id, minutes }, "Intento reanudado por plazo de seguridad");
+      } catch (error) {
+        logger.error({ attemptId: id, err: error.message }, "No se pudo reanudar el intento");
+      }
+    }
+    return ids.length;
   }
 
   /** Cierra todos los intentos en curso de una evaluacion (cuando el docente la cierra). */
@@ -818,6 +943,8 @@ function createAttemptService({
     finalizeAttempt,
     buildResult,
     processHeartbeat,
+    unfreezeAttempt,
+    releaseStaleFrozen,
     closeExpiredAttempts,
     closeOpenAttemptsForAssessment,
     remainingSeconds,

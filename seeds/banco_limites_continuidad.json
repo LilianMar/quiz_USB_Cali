@@ -1,0 +1,1460 @@
+{
+  "questions": [
+    {
+      "question": "Al construir una tabla de valores de \\(f(x) = x^2 + 2x - 1\\) con \\(x\\) cada vez mas cercano a \\(3\\) (por ambos lados), ¿a qué valor se aproximan los resultados?",
+      "options": [
+        "\\(14\\)",
+        "\\(9\\)",
+        "\\(3\\)",
+        "\\(11\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Evaluando: \\(f(3) = 3^2 + 2(3) - 1 = 9 + 6 - 1 = 14\\). La tabla de valores para \\(x\\) cercano a \\(3\\) (por izquierda y derecha) se aproxima a este número.",
+      "difficulty": "facil",
+      "topic": "Limites: Nocion Intuitiva y Tablas Numericas"
+    },
+    {
+      "question": "Cuando se afirma que \\(\\lim_{x\\to c} f(x) = L\\), esto significa que:",
+      "options": [
+        "\\(f(x)\\) se acerca arbitrariamente a \\(L\\) cuando \\(x\\) se acerca a \\(c\\), sin que importe necesariamente el valor de \\(f(c)\\)",
+        "\\(f(c)\\) es exactamente igual a \\(L\\)",
+        "\\(f(x) = L\\) para todo \\(x\\) cercano a \\(c\\)",
+        "\\(f\\) está definida en \\(x=c\\) y \\(f(c) = L\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "La definición intuitiva de límite describe el comportamiento de \\(f\\) cerca de \\(c\\), no necesariamente en \\(c\\); por eso el límite puede existir aunque \\(f(c)\\) no esté definida.",
+      "difficulty": "facil",
+      "topic": "Limites: Nocion Intuitiva y Tablas Numericas"
+    },
+    {
+      "question": "En una tabla de valores, \\(f(x)\\) se aproxima a \\(7\\) tanto por la izquierda como por la derecha cuando \\(x \\to -1\\), pero \\(f(-1)\\) no está definida. ¿Cuál es \\(\\lim_{x\\to -1} f(x)\\)?",
+      "options": [
+        "\\(7\\)",
+        "No existe",
+        "\\(0\\)",
+        "Depende del valor de \\(f(-1)\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "El límite depende únicamente del comportamiento de \\(f\\) cerca de \\(-1\\), no de si \\(f(-1)\\) está definida; como ambos lados se aproximan a \\(7\\), el límite es \\(7\\).",
+      "difficulty": "medio",
+      "topic": "Limites: Nocion Intuitiva y Tablas Numericas"
+    },
+    {
+      "question": "Para \\(g(x)\\) se observa que los valores por la izquierda de \\(x=2\\) tienden a \\(3.9,\\ 3.99,\\ 3.999,\\dots\\) y por la derecha a \\(4.1,\\ 4.01,\\ 4.001,\\dots\\) ¿Qué se puede concluir?",
+      "options": [
+        "\\(\\lim_{x\\to 2} g(x) = 4\\)",
+        "El límite no existe porque los valores nunca llegan exactamente a \\(4\\)",
+        "\\(g(2)\\) debe ser igual a \\(4\\)",
+        "El límite es infinito"
+      ],
+      "answerIndex": 0,
+      "explanation": "Ambas sucesiones de valores (izquierda y derecha) convergen al mismo número \\(4\\), así que el límite existe y vale \\(4\\), sin importar si \\(g(2)\\) está o no definida ni cuál sea su valor.",
+      "difficulty": "medio",
+      "topic": "Limites: Nocion Intuitiva y Tablas Numericas"
+    },
+    {
+      "question": "¿Por qué no existe \\(\\lim_{x\\to 0} \\operatorname{sen}\\left(\\dfrac{\\pi}{x}\\right)\\)?",
+      "options": [
+        "Porque \\(\\operatorname{sen}(\\pi/x)\\) oscila entre \\(-1\\) y \\(1\\) infinitas veces al acercarse \\(x\\) a \\(0\\), sin estabilizarse en un único valor",
+        "Porque \\(\\operatorname{sen}(\\pi/x)\\) tiende a infinito",
+        "Porque \\(\\operatorname{sen}(\\pi/x)\\) no está definida en ningún punto cercano a \\(0\\)",
+        "Porque el límite lateral izquierdo es \\(-1\\) y el derecho es \\(1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cuando \\(x\\to 0\\), \\(\\pi/x \\to \\pm\\infty\\), y el seno de una cantidad que crece sin límite oscila indefinidamente entre \\(-1\\) y \\(1\\); nunca se estabiliza, por lo que el límite no existe (y no es un simple caso de laterales distintos).",
+      "difficulty": "dificil",
+      "topic": "Limites: Nocion Intuitiva y Tablas Numericas"
+    },
+    {
+      "question": "El símbolo \\(\\lim_{x\\to c^{+}} f(x)\\) representa:",
+      "options": [
+        "El límite de \\(f(x)\\) cuando \\(x\\) se aproxima a \\(c\\) únicamente por valores mayores que \\(c\\)",
+        "El límite de \\(f(x)\\) cuando \\(x\\) se aproxima a \\(c\\) únicamente por valores menores que \\(c\\)",
+        "El valor de \\(f\\) en \\(c\\)",
+        "El límite cuando \\(x\\) tiende a infinito"
+      ],
+      "answerIndex": 0,
+      "explanation": "El superíndice \\(+\\) indica aproximación por la derecha (valores mayores que \\(c\\)); el superíndice \\(-\\) indicaría aproximación por la izquierda.",
+      "difficulty": "facil",
+      "topic": "Limites Laterales"
+    },
+    {
+      "question": "Para que \\(\\lim_{x\\to c} f(x)\\) exista, se requiere que:",
+      "options": [
+        "Los límites laterales izquierdo y derecho existan y sean iguales",
+        "\\(f(c)\\) esté definida",
+        "\\(f\\) sea continua en todo su dominio",
+        "El límite lateral izquierdo sea mayor que el derecho"
+      ],
+      "answerIndex": 0,
+      "explanation": "Teorema de existencia del límite: \\(\\lim_{x\\to c} f(x) = L\\) si y solo si \\(\\lim_{x\\to c^-} f(x) = \\lim_{x\\to c^+} f(x) = L\\).",
+      "difficulty": "facil",
+      "topic": "Limites Laterales"
+    },
+    {
+      "question": "Una función \\(f\\) tiene un salto en \\(x=1\\): \\(f(1) = 0\\), \\(\\lim_{x\\to 1^-} f(x) = 2\\) y \\(\\lim_{x\\to 1^+} f(x) = 0\\). ¿Existe \\(\\lim_{x\\to 1} f(x)\\)?",
+      "options": [
+        "No existe, porque los límites laterales (\\(2\\) y \\(0\\)) son distintos",
+        "Sí, y vale \\(0\\)",
+        "Sí, y vale \\(2\\)",
+        "Sí, y vale \\(1\\) (el promedio de los laterales)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Aunque \\(f(1)=0\\) coincide con el límite lateral derecho, el límite bilateral no existe porque los laterales (\\(2\\) y \\(0\\)) no coinciden.",
+      "difficulty": "medio",
+      "topic": "Limites Laterales"
+    },
+    {
+      "question": "Sea \\(f(x) = \\begin{cases} x+3 & \\text{si } x < 2 \\\\ x^2 - 1 & \\text{si } x \\ge 2 \\end{cases}\\). ¿Existe \\(\\lim_{x\\to 2} f(x)\\)?",
+      "options": [
+        "No existe, pues los límites laterales son \\(5\\) y \\(3\\)",
+        "Existe y vale \\(5\\)",
+        "Existe y vale \\(3\\)",
+        "Existe y vale \\(4\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(\\lim_{x\\to 2^-} f(x) = 2+3 = 5\\) y \\(\\lim_{x\\to 2^+} f(x) = 2^2-1 = 3\\). Como los laterales difieren, el límite no existe.",
+      "difficulty": "medio",
+      "topic": "Limites Laterales"
+    },
+    {
+      "question": "Sea \\(f(x) = \\begin{cases} 3x - k & \\text{si } x < 1 \\\\ x^2 + 2 & \\text{si } x \\ge 1 \\end{cases}\\). ¿Para qué valor de \\(k\\) existe \\(\\lim_{x\\to 1} f(x)\\)?",
+      "options": [
+        "\\(k = 0\\)",
+        "\\(k = 1\\)",
+        "\\(k = 3\\)",
+        "\\(k = -3\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(\\lim_{x\\to 1^-} f(x) = 3(1)-k = 3-k\\) y \\(\\lim_{x\\to 1^+} f(x) = 1^2+2 = 3\\). Igualando: \\(3-k = 3 \\Rightarrow k = 0\\).",
+      "difficulty": "dificil",
+      "topic": "Limites Laterales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 0} \\frac{1}{x^2} = \\)",
+      "options": [
+        "\\(+\\infty\\)",
+        "\\(-\\infty\\)",
+        "\\(0\\)",
+        "\\(1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cuando \\(x\\to 0\\), \\(x^2 \\to 0^+\\) (siempre positivo), y \\(1\\) dividido entre un número positivo cada vez más pequeño crece sin límite hacia \\(+\\infty\\).",
+      "difficulty": "facil",
+      "topic": "Limites Infinitos y Asintotas Verticales"
+    },
+    {
+      "question": "Si \\(\\lim_{x\\to c} f(x) = \\infty\\), esto indica que la gráfica de \\(f\\) tiene una asíntota ___ en \\(x=c\\).",
+      "options": [
+        "vertical",
+        "horizontal",
+        "oblicua",
+        "no hay asíntota"
+      ],
+      "answerIndex": 0,
+      "explanation": "Un límite infinito cuando \\(x\\) tiende a un valor finito \\(c\\) es precisamente la definición de asíntota vertical en \\(x=c\\).",
+      "difficulty": "facil",
+      "topic": "Limites Infinitos y Asintotas Verticales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 2} \\frac{1}{(x-2)^2} = \\)",
+      "options": [
+        "\\(+\\infty\\)",
+        "\\(-\\infty\\)",
+        "\\(0\\)",
+        "No existe"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\((x-2)^2 \\to 0^+\\) desde ambos lados (un cuadrado nunca es negativo), así que \\(\\frac{1}{(x-2)^2} \\to +\\infty\\) por izquierda y derecha; el límite (infinito) existe y coincide en ambos lados.",
+      "difficulty": "medio",
+      "topic": "Limites Infinitos y Asintotas Verticales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 3} \\frac{1}{x-3} = \\)",
+      "options": [
+        "No existe (lateral izq. \\(-\\infty\\), lateral der. \\(+\\infty\\))",
+        "\\(+\\infty\\)",
+        "\\(-\\infty\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Por la izquierda \\(x-3 \\to 0^-\\), entonces \\(\\frac{1}{x-3}\\to -\\infty\\); por la derecha \\(x-3\\to 0^+\\), entonces \\(\\frac{1}{x-3}\\to +\\infty\\). Al ser distintos (uno \\(-\\infty\\) y otro \\(+\\infty\\)), el límite bilateral no existe.",
+      "difficulty": "medio",
+      "topic": "Limites Infinitos y Asintotas Verticales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 4^{+}} \\frac{x+1}{(x-4)(x+2)} = \\)",
+      "options": [
+        "\\(+\\infty\\)",
+        "\\(-\\infty\\)",
+        "\\(5/6\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cuando \\(x\\to 4^+\\): numerador \\(\\to 5 > 0\\); \\((x-4)\\to 0^+\\) y \\((x+2)\\to 6>0\\), así que el denominador \\(\\to 0^+\\). Un número positivo entre otro que tiende a \\(0^+\\) diverge a \\(+\\infty\\).",
+      "difficulty": "dificil",
+      "topic": "Limites Infinitos y Asintotas Verticales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 2} (3x^2 - 5x + 1) = \\)",
+      "options": [
+        "\\(3\\)",
+        "\\(12\\)",
+        "\\(-3\\)",
+        "\\(2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Como es un polinomio, se aplica sustitución directa: \\(3(2)^2 - 5(2) + 1 = 12 - 10 + 1 = 3\\).",
+      "difficulty": "facil",
+      "topic": "Leyes de los Limites y Sustitucion Directa"
+    },
+    {
+      "question": "La ley de los límites que establece \\(\\lim_{x\\to c}[f(x)+g(x)] = \\lim_{x\\to c} f(x) + \\lim_{x\\to c} g(x)\\) (cuando ambos límites existen) se conoce como:",
+      "options": [
+        "ley de la suma",
+        "ley del producto",
+        "ley del cociente",
+        "ley de la potencia"
+      ],
+      "answerIndex": 0,
+      "explanation": "Es la primera de las leyes de los límites: el límite de una suma es la suma de los límites, siempre que estos existan.",
+      "difficulty": "facil",
+      "topic": "Leyes de los Limites y Sustitucion Directa"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to -1} \\frac{2x^3+4}{x^2+3} = \\)",
+      "options": [
+        "\\(1/2\\)",
+        "\\(2\\)",
+        "\\(-1/2\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "El denominador no se anula en \\(x=-1\\) (\\((-1)^2+3=4\\neq 0\\)), así que se aplica sustitución directa: \\(\\dfrac{2(-1)^3+4}{(-1)^2+3} = \\dfrac{2}{4} = \\dfrac{1}{2}\\).",
+      "difficulty": "medio",
+      "topic": "Leyes de los Limites y Sustitucion Directa"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 5} \\sqrt{2x-1} = \\)",
+      "options": [
+        "\\(3\\)",
+        "\\(9\\)",
+        "\\(\\sqrt{19}\\)",
+        "No existe porque el radicando es negativo"
+      ],
+      "answerIndex": 0,
+      "explanation": "Por la ley de la raíz, como \\(n=2\\) es par se necesita que el límite del radicando sea no negativo: \\(2(5)-1=9 \\ge 0\\), entonces \\(\\lim_{x\\to5}\\sqrt{2x-1} = \\sqrt{9} = 3\\).",
+      "difficulty": "medio",
+      "topic": "Leyes de los Limites y Sustitucion Directa"
+    },
+    {
+      "question": "Según las leyes de los límites, si \\(n\\) es par, \\(\\lim_{x\\to c}\\sqrt[n]{f(x)} = \\sqrt[n]{\\lim_{x\\to c} f(x)}\\) es válido siempre que:",
+      "options": [
+        "el límite de \\(f(x)\\) sea positivo (o \\(c\\) esté en el dominio de la raíz)",
+        "\\(f(x)\\) sea negativa cerca de \\(c\\)",
+        "\\(n\\) sea impar",
+        "\\(f(c)\\) no exista"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con índice par, la raíz solo está definida (en los reales) cuando el radicando es no negativo; por eso la ley exige que \\(\\lim_{x\\to c} f(x) \\ge 0\\) para poder aplicarla directamente.",
+      "difficulty": "dificil",
+      "topic": "Leyes de los Limites y Sustitucion Directa"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 5} \\frac{x^2-25}{x-5} = \\)",
+      "options": [
+        "\\(10\\)",
+        "\\(0\\)",
+        "\\(5\\)",
+        "\\(25\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Se factoriza: \\(\\dfrac{(x-5)(x+5)}{x-5} = x+5\\) para \\(x\\neq 5\\); evaluando en \\(5\\): \\(5+5=10\\).",
+      "difficulty": "facil",
+      "topic": "Limites: Factorizacion y Cancelacion"
+    },
+    {
+      "question": "Cuando al sustituir \\(x=c\\) se obtiene la forma indeterminada \\(0/0\\), el siguiente paso adecuado suele ser:",
+      "options": [
+        "Factorizar numerador y denominador y cancelar el factor común",
+        "Concluir que el límite no existe",
+        "Concluir que el límite es \\(0\\)",
+        "Concluir que el límite es infinito"
+      ],
+      "answerIndex": 0,
+      "explanation": "La forma \\(0/0\\) es indeterminada: no dice nada por sí sola sobre el valor del límite. Factorizar y cancelar el factor que causa la indeterminación suele revelar el valor real del límite.",
+      "difficulty": "facil",
+      "topic": "Limites: Factorizacion y Cancelacion"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to -3} \\frac{x^2+5x+6}{x+3} = \\)",
+      "options": [
+        "\\(-1\\)",
+        "\\(1\\)",
+        "\\(0\\)",
+        "No existe"
+      ],
+      "answerIndex": 0,
+      "explanation": "Factorizando: \\(\\dfrac{(x+3)(x+2)}{x+3} = x+2\\) para \\(x\\neq -3\\); evaluando: \\(-3+2 = -1\\).",
+      "difficulty": "medio",
+      "topic": "Limites: Factorizacion y Cancelacion"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 2} \\frac{x^3-8}{x-2} = \\)",
+      "options": [
+        "\\(12\\)",
+        "\\(8\\)",
+        "\\(6\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Usando la diferencia de cubos: \\(x^3-8=(x-2)(x^2+2x+4)\\), así que el límite es \\(x^2+2x+4\\) evaluado en \\(2\\): \\(4+4+4=12\\).",
+      "difficulty": "medio",
+      "topic": "Limites: Factorizacion y Cancelacion"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 1} \\frac{x^2-1}{x^3-1} = \\)",
+      "options": [
+        "\\(2/3\\)",
+        "\\(1\\)",
+        "\\(2\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Factorizando: \\(x^2-1=(x-1)(x+1)\\) y \\(x^3-1=(x-1)(x^2+x+1)\\). Cancelando: \\(\\dfrac{x+1}{x^2+x+1}\\), que en \\(x=1\\) da \\(\\dfrac{2}{3}\\).",
+      "difficulty": "dificil",
+      "topic": "Limites: Factorizacion y Cancelacion"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 0} \\frac{\\sqrt{x+16}-4}{x} = \\)",
+      "options": [
+        "\\(1/8\\)",
+        "\\(1/4\\)",
+        "\\(1/16\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Multiplicando por el conjugado \\(\\sqrt{x+16}+4\\): \\(\\dfrac{(x+16)-16}{x(\\sqrt{x+16}+4)} = \\dfrac{1}{\\sqrt{x+16}+4}\\), que en \\(x=0\\) da \\(\\dfrac{1}{4+4}=\\dfrac{1}{8}\\).",
+      "difficulty": "facil",
+      "topic": "Limites: Racionalizacion"
+    },
+    {
+      "question": "La técnica de racionalización se usa para eliminar una raíz que produce una forma \\(0/0\\), multiplicando numerador y denominador por:",
+      "options": [
+        "el conjugado de la expresión con la raíz",
+        "el recíproco de la función",
+        "el mismo denominador elevado al cuadrado",
+        "una constante arbitraria"
+      ],
+      "answerIndex": 0,
+      "explanation": "Multiplicar por el conjugado (por ejemplo, \\(\\sqrt{a}-\\sqrt{b}\\) por \\(\\sqrt{a}+\\sqrt{b}\\)) elimina la raíz del numerador o denominador vía diferencia de cuadrados, revelando el factor que causa el \\(0/0\\).",
+      "difficulty": "facil",
+      "topic": "Limites: Racionalizacion"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 4} \\frac{x-4}{\\sqrt{x}-2} = \\)",
+      "options": [
+        "\\(4\\)",
+        "\\(2\\)",
+        "\\(0\\)",
+        "\\(8\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Multiplicando por el conjugado \\(\\sqrt{x}+2\\): \\(\\dfrac{(x-4)(\\sqrt{x}+2)}{x-4} = \\sqrt{x}+2\\), que en \\(x=4\\) da \\(2+2=4\\).",
+      "difficulty": "medio",
+      "topic": "Limites: Racionalizacion"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 0} \\frac{\\sqrt{1+x}-\\sqrt{1-x}}{x} = \\)",
+      "options": [
+        "\\(1\\)",
+        "\\(2\\)",
+        "\\(0\\)",
+        "\\(1/2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Multiplicando por el conjugado \\(\\sqrt{1+x}+\\sqrt{1-x}\\), el numerador se convierte en \\((1+x)-(1-x)=2x\\), así que la expresión es \\(\\dfrac{2}{\\sqrt{1+x}+\\sqrt{1-x}}\\), que en \\(x=0\\) da \\(\\dfrac{2}{1+1}=1\\).",
+      "difficulty": "medio",
+      "topic": "Limites: Racionalizacion"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to \\infty} \\left(\\sqrt{x^2+3x}-x\\right) = \\)",
+      "options": [
+        "\\(3/2\\)",
+        "\\(0\\)",
+        "\\(3\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Racionalizando: \\(\\dfrac{(x^2+3x)-x^2}{\\sqrt{x^2+3x}+x} = \\dfrac{3x}{\\sqrt{x^2+3x}+x}\\). Dividiendo entre \\(x\\): \\(\\dfrac{3}{\\sqrt{1+3/x}+1} \\to \\dfrac{3}{1+1} = \\dfrac{3}{2}\\).",
+      "difficulty": "dificil",
+      "topic": "Limites: Racionalizacion"
+    },
+    {
+      "question": "El teorema de la compresión (sandwich) permite calcular \\(\\lim_{x\\to c} f(x)\\) cuando:",
+      "options": [
+        "\\(f\\) está acotada entre dos funciones \\(g\\) y \\(h\\) que tienen el mismo límite \\(L\\) en \\(c\\)",
+        "\\(f\\) es continua en \\(c\\)",
+        "\\(f\\) es un polinomio",
+        "\\(f\\) tiene una asíntota vertical en \\(c\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Si \\(g(x) \\le f(x) \\le h(x)\\) cerca de \\(c\\) (excepto tal vez en \\(c\\)) y \\(\\lim_{x\\to c} g(x) = \\lim_{x\\to c} h(x) = L\\), entonces \\(\\lim_{x\\to c} f(x) = L\\) también.",
+      "difficulty": "facil",
+      "topic": "Teorema de la Compresion (Sandwich)"
+    },
+    {
+      "question": "Como \\(-1 \\le \\cos(1/x) \\le 1\\) para todo \\(x\\neq 0\\), entonces \\(-x^2 \\le x^2\\cos(1/x) \\le x^2\\). ¿Cuánto vale \\(\\lim_{x\\to 0} x^2\\cos(1/x)\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(-1\\)",
+        "No existe"
+      ],
+      "answerIndex": 0,
+      "explanation": "Como \\(\\lim_{x\\to 0}(-x^2) = \\lim_{x\\to 0} x^2 = 0\\), por el teorema de la compresión la función atrapada entre ambas también tiende a \\(0\\).",
+      "difficulty": "facil",
+      "topic": "Teorema de la Compresion (Sandwich)"
+    },
+    {
+      "question": "Usando que \\(-x^4 \\le x^4\\operatorname{sen}(1/x) \\le x^4\\), ¿cuánto vale \\(\\lim_{x\\to 0} x^4\\operatorname{sen}(1/x)\\)?",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(-1\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Las funciones que acotan (\\(-x^4\\) y \\(x^4\\)) tienden ambas a \\(0\\) cuando \\(x\\to 0\\), así que por compresión el límite también es \\(0\\).",
+      "difficulty": "medio",
+      "topic": "Teorema de la Compresion (Sandwich)"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 0} x^2 \\operatorname{sen}\\left(\\frac{1}{x^2}\\right) = \\)",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\infty\\)",
+        "No existe"
+      ],
+      "answerIndex": 0,
+      "explanation": "Como \\(-x^2 \\le x^2\\operatorname{sen}(1/x^2) \\le x^2\\) y ambos extremos tienden a \\(0\\) cuando \\(x\\to 0\\), el teorema de la compresión da límite \\(0\\).",
+      "difficulty": "medio",
+      "topic": "Teorema de la Compresion (Sandwich)"
+    },
+    {
+      "question": "¿Cuál de los siguientes límites se resuelve mediante el teorema de la compresión y no por sustitución directa ni factorización?",
+      "options": [
+        "\\(\\lim_{x\\to 0} x^2\\operatorname{sen}(1/x)\\)",
+        "\\(\\lim_{x\\to 2} \\dfrac{x^2-4}{x-2}\\)",
+        "\\(\\lim_{x\\to 3} (2x+1)\\)",
+        "\\(\\lim_{x\\to 0} \\dfrac{\\sqrt{x+1}-1}{x}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(x^2\\operatorname{sen}(1/x)\\) oscila y no se puede evaluar por sustitución directa (indeterminado) ni por factorización algebraica; se necesita acotarla entre \\(-x^2\\) y \\(x^2\\) y aplicar compresión. Las otras tres se resuelven por sustitución directa o factorización/racionalización.",
+      "difficulty": "dificil",
+      "topic": "Teorema de la Compresion (Sandwich)"
+    },
+    {
+      "question": "Para que \\(f\\) sea continua en \\(x=c\\) se deben cumplir tres condiciones: \\(f(c)\\) existe, \\(\\lim_{x\\to c} f(x)\\) existe, y...",
+      "options": [
+        "\\(\\lim_{x\\to c} f(x) = f(c)\\)",
+        "\\(f'(c)\\) existe",
+        "\\(f(c) = 0\\)",
+        "\\(f\\) es un polinomio"
+      ],
+      "answerIndex": 0,
+      "explanation": "La tercera condición de continuidad es que el valor del límite coincida exactamente con el valor de la función en ese punto.",
+      "difficulty": "facil",
+      "topic": "Continuidad en un Punto"
+    },
+    {
+      "question": "¿Es \\(f(x) = x^2 - 3x + 2\\) continua en \\(x=1\\)?",
+      "options": [
+        "Sí, porque los polinomios son continuos en todo \\(\\mathbb{R}\\)",
+        "No, porque \\(f(1) = 0\\)",
+        "No, porque el límite no existe",
+        "Sí, pero solo lateralmente"
+      ],
+      "answerIndex": 0,
+      "explanation": "Todo polinomio es continuo en cada número real, así que \\(f\\) es continua en \\(x=1\\) (de hecho \\(f(1)=0\\), pero eso no afecta la continuidad).",
+      "difficulty": "facil",
+      "topic": "Continuidad en un Punto"
+    },
+    {
+      "question": "Sea \\(f(x) = \\dfrac{x^2-1}{x-1}\\) para \\(x\\neq 1\\), con \\(f(1) = 3\\). ¿Es \\(f\\) continua en \\(x=1\\)?",
+      "options": [
+        "No es continua, pues \\(\\lim_{x\\to 1} f(x) = 2 \\neq f(1) = 3\\)",
+        "Sí es continua, pues \\(f(1)\\) está definida",
+        "No es continua porque el límite no existe",
+        "Sí, porque el límite y \\(f(1)\\) son iguales"
+      ],
+      "answerIndex": 0,
+      "explanation": "Factorizando, \\(\\lim_{x\\to 1} f(x) = \\lim_{x\\to 1}(x+1) = 2\\). Como \\(f(1)=3 \\neq 2\\), la tercera condición de continuidad falla.",
+      "difficulty": "medio",
+      "topic": "Continuidad en un Punto"
+    },
+    {
+      "question": "¿Para qué valor de \\(k\\) es continua en \\(x=2\\) la función \\(f(x) = \\begin{cases} kx+1 & \\text{si } x\\le 2 \\\\ x^2-3 & \\text{si } x>2\\end{cases}\\)?",
+      "options": [
+        "\\(k=0\\)",
+        "\\(k=1\\)",
+        "\\(k=-1\\)",
+        "\\(k=2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(f(2) = 2k+1\\) (rama \\(\\le 2\\)) y \\(\\lim_{x\\to 2^+} f(x) = 2^2-3 = 1\\). Igualando: \\(2k+1=1 \\Rightarrow k=0\\).",
+      "difficulty": "medio",
+      "topic": "Continuidad en un Punto"
+    },
+    {
+      "question": "¿Qué valor de \\(m\\) hace continua en \\(x=4\\) a \\(f(x) = \\begin{cases} \\dfrac{x^2-16}{x-4} & \\text{si } x\\neq 4 \\\\ m & \\text{si } x=4 \\end{cases}\\)?",
+      "options": [
+        "\\(m=8\\)",
+        "\\(m=4\\)",
+        "\\(m=16\\)",
+        "\\(m=0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Factorizando: \\(\\lim_{x\\to4}\\dfrac{x^2-16}{x-4} = \\lim_{x\\to4}(x+4) = 8\\). Para continuidad se necesita \\(m = 8\\).",
+      "difficulty": "dificil",
+      "topic": "Continuidad en un Punto"
+    },
+    {
+      "question": "Una discontinuidad se llama 'removible' o 'evitable' en \\(x=c\\) cuando:",
+      "options": [
+        "el límite en \\(c\\) existe pero no coincide con \\(f(c)\\) (o \\(f(c)\\) no está definida)",
+        "los límites laterales en \\(c\\) son distintos",
+        "la función tiende a infinito en \\(c\\)",
+        "\\(f\\) es continua en \\(c\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Si el límite existe pero difiere de \\(f(c)\\), o \\(f(c)\\) simplemente no existe, basta con (re)definir \\(f(c)\\) igual al límite para 'reparar' la discontinuidad; por eso se llama removible.",
+      "difficulty": "facil",
+      "topic": "Tipos de Discontinuidad"
+    },
+    {
+      "question": "Una discontinuidad de salto ocurre cuando:",
+      "options": [
+        "los límites laterales existen pero son diferentes entre sí",
+        "el límite es infinito",
+        "\\(f(c)\\) no existe pero el límite bilateral sí",
+        "la función oscila sin estabilizarse"
+      ],
+      "answerIndex": 0,
+      "explanation": "En una discontinuidad de salto, ambos límites laterales existen (son números finitos) pero no coinciden, por lo que el límite bilateral no existe y la gráfica 'salta' de un valor a otro.",
+      "difficulty": "facil",
+      "topic": "Tipos de Discontinuidad"
+    },
+    {
+      "question": "Clasifique la discontinuidad de \\(f(x) = \\dfrac{x-5}{(x-5)(x+1)}\\) en \\(x=5\\).",
+      "options": [
+        "Removible (evitable)",
+        "De salto",
+        "Infinita",
+        "No hay discontinuidad"
+      ],
+      "answerIndex": 0,
+      "explanation": "Simplificando (para \\(x\\neq5\\)): \\(f(x) = \\dfrac{1}{x+1}\\), cuyo límite en \\(x=5\\) es \\(\\dfrac{1}{6}\\), un número finito. Como el factor \\((x-5)\\) se cancela, la discontinuidad es removible (un 'hueco').",
+      "difficulty": "medio",
+      "topic": "Tipos de Discontinuidad"
+    },
+    {
+      "question": "Clasifique la discontinuidad de \\(g(x) = \\dfrac{1}{x+2}\\) en \\(x=-2\\).",
+      "options": [
+        "Infinita",
+        "Removible",
+        "De salto",
+        "No hay discontinuidad"
+      ],
+      "answerIndex": 0,
+      "explanation": "El denominador se anula en \\(x=-2\\) sin que ningún factor se cancele con el numerador (constante \\(1\\)), así que \\(g(x) \\to \\pm\\infty\\): es una discontinuidad infinita (asíntota vertical).",
+      "difficulty": "medio",
+      "topic": "Tipos de Discontinuidad"
+    },
+    {
+      "question": "Sea \\(h(x) = \\begin{cases} x+1 & \\text{si } x<3 \\\\ 5 & \\text{si } x=3 \\\\ 2x-2 & \\text{si } x>3 \\end{cases}\\). Clasifique la discontinuidad en \\(x=3\\).",
+      "options": [
+        "Removible, pues \\(\\lim_{x\\to3} h(x) = 4 \\neq h(3) = 5\\)",
+        "De salto, pues los laterales son distintos",
+        "Infinita",
+        "No hay discontinuidad, \\(h\\) es continua"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(\\lim_{x\\to3^-}h(x)=3+1=4\\) y \\(\\lim_{x\\to3^+}h(x)=2(3)-2=4\\): ambos laterales coinciden, así que el límite bilateral existe y vale \\(4\\). Pero \\(h(3)=5\\neq4\\), así que la discontinuidad es removible, no de salto.",
+      "difficulty": "dificil",
+      "topic": "Tipos de Discontinuidad"
+    },
+    {
+      "question": "El Teorema del Valor Intermedio garantiza que si \\(f\\) es continua en \\([a,b]\\) y \\(N\\) está entre \\(f(a)\\) y \\(f(b)\\), entonces:",
+      "options": [
+        "existe al menos un \\(c\\in(a,b)\\) tal que \\(f(c)=N\\)",
+        "\\(f(c)=0\\) para todo \\(c\\)",
+        "\\(f\\) es continua en toda la recta real",
+        "\\(f(a)=f(b)\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "El TVI asegura la existencia de al menos un punto \\(c\\) en el intervalo donde \\(f\\) toma cualquier valor intermedio \\(N\\) entre \\(f(a)\\) y \\(f(b)\\); no garantiza unicidad ni da un método para encontrarlo.",
+      "difficulty": "facil",
+      "topic": "Teorema del Valor Intermedio (TVI)"
+    },
+    {
+      "question": "Una condición indispensable para aplicar el TVI a \\(f\\) en \\([a,b]\\) es que \\(f\\) sea:",
+      "options": [
+        "continua en el intervalo cerrado \\([a,b]\\)",
+        "derivable en \\((a,b)\\)",
+        "un polinomio de grado \\(2\\)",
+        "positiva en todo el intervalo"
+      ],
+      "answerIndex": 0,
+      "explanation": "El TVI requiere continuidad de \\(f\\) en todo el intervalo cerrado \\([a,b]\\); sin continuidad, el teorema no garantiza nada.",
+      "difficulty": "facil",
+      "topic": "Teorema del Valor Intermedio (TVI)"
+    },
+    {
+      "question": "Sea \\(f(x) = x^2-2x-3\\). ¿Garantiza el TVI una raíz de \\(f\\) en \\((2,4)\\)?",
+      "options": [
+        "Sí, porque \\(f(2)=-3\\) y \\(f(4)=5\\) cambian de signo",
+        "No, porque \\(f\\) no es continua",
+        "No, porque \\(f(2)=f(4)\\)",
+        "Sí, porque \\(f\\) es siempre positiva"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(f\\) es un polinomio, luego continuo en \\([2,4]\\). Como \\(f(2)=-3<0\\) y \\(f(4)=5>0\\), y \\(0\\) está entre ambos valores, el TVI garantiza un \\(c\\in(2,4)\\) con \\(f(c)=0\\) (de hecho, \\(c=3\\)).",
+      "difficulty": "medio",
+      "topic": "Teorema del Valor Intermedio (TVI)"
+    },
+    {
+      "question": "Sea \\(f(x) = x^3-4x+1\\). ¿Garantiza el TVI una raíz de \\(f\\) en \\((0,1)\\)?",
+      "options": [
+        "Sí, pues \\(f(0)=1>0\\) y \\(f(1)=-2<0\\)",
+        "No, pues ambos valores son positivos",
+        "No aplica pues \\(f\\) no es un polinomio",
+        "Sí, pero solo si \\(f\\) es una función par"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(f\\) es continua por ser polinomio. \\(f(0)=1\\) y \\(f(1)=1-4+1=-2\\): como cambian de signo, el TVI garantiza al menos una raíz en \\((0,1)\\).",
+      "difficulty": "medio",
+      "topic": "Teorema del Valor Intermedio (TVI)"
+    },
+    {
+      "question": "Sea \\(f(x) = \\cos(x) - x\\). ¿Garantiza el TVI una solución de \\(\\cos(x)=x\\) en \\((0,1)\\)?",
+      "options": [
+        "Sí, pues \\(f(0)=1>0\\) y \\(f(1)=\\cos(1)-1<0\\)",
+        "No, pues \\(\\cos(x)\\) no es continua",
+        "No, pues \\(f(0)=f(1)\\)",
+        "Sí, porque \\(f\\) es decreciente en todo \\(\\mathbb{R}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(f\\) es continua (diferencia de funciones continuas). \\(f(0)=\\cos(0)-0=1>0\\) y \\(f(1)=\\cos(1)-1\\approx 0.540-1<0\\). El cambio de signo garantiza, por TVI, una solución de \\(f(x)=0\\) (es decir, \\(\\cos x = x\\)) en \\((0,1)\\).",
+      "difficulty": "dificil",
+      "topic": "Teorema del Valor Intermedio (TVI)"
+    },
+    {
+      "question": "La derivada de \\(f\\) en \\(x=a\\) se define como:",
+      "options": [
+        "\\(\\displaystyle\\lim_{h\\to 0} \\frac{f(a+h)-f(a)}{h}\\)",
+        "\\(\\displaystyle\\lim_{h\\to 0} \\frac{f(a+h)+f(a)}{h}\\)",
+        "\\(f(a+h)-f(a)\\)",
+        "\\(\\dfrac{f(a)}{a}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(f'(a)\\) es el límite del cociente incremental (o de diferencias) cuando el incremento \\(h\\) tiende a \\(0\\); es la razón de cambio instantánea de \\(f\\) en \\(a\\).",
+      "difficulty": "facil",
+      "topic": "La Derivada como Limite"
+    },
+    {
+      "question": "El valor \\(f'(a)\\) representa geométricamente:",
+      "options": [
+        "la pendiente de la recta tangente a la gráfica de \\(f\\) en el punto \\((a, f(a))\\)",
+        "el valor de \\(f\\) en \\(a\\)",
+        "el área bajo la curva de \\(f\\)",
+        "la pendiente de una recta secante entre dos puntos cualesquiera"
+      ],
+      "answerIndex": 0,
+      "explanation": "La derivada es el límite de las pendientes de rectas secantes cuando el segundo punto se acerca a \\(a\\); ese límite es la pendiente de la recta tangente en \\((a,f(a))\\).",
+      "difficulty": "facil",
+      "topic": "La Derivada como Limite"
+    },
+    {
+      "question": "Usando la definición de límite, calcule \\(f'(2)\\) para \\(f(x) = x^2\\).",
+      "options": [
+        "\\(4\\)",
+        "\\(2\\)",
+        "\\(8\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(f'(2) = \\lim_{h\\to0}\\dfrac{(2+h)^2-4}{h} = \\lim_{h\\to0}\\dfrac{4h+h^2}{h} = \\lim_{h\\to0}(4+h) = 4\\).",
+      "difficulty": "medio",
+      "topic": "La Derivada como Limite"
+    },
+    {
+      "question": "Con \\(f(x)=x^2\\) y \\(f'(2)=4\\), ¿cuál es la ecuación de la recta tangente a la gráfica de \\(f\\) en el punto \\((2,4)\\)?",
+      "options": [
+        "\\(y = 4x-4\\)",
+        "\\(y = 4x+4\\)",
+        "\\(y = 2x\\)",
+        "\\(y = 4x-2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Usando punto-pendiente: \\(y - 4 = 4(x-2) \\Rightarrow y = 4x-8+4 = 4x-4\\).",
+      "difficulty": "medio",
+      "topic": "La Derivada como Limite"
+    },
+    {
+      "question": "Usando la definición de límite, calcule \\(f'(3)\\) para \\(f(x) = \\dfrac{1}{x}\\).",
+      "options": [
+        "\\(-1/9\\)",
+        "\\(1/9\\)",
+        "\\(-1/3\\)",
+        "\\(1/3\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(f'(3)=\\lim_{h\\to0}\\dfrac{\\frac{1}{3+h}-\\frac{1}{3}}{h} = \\lim_{h\\to0}\\dfrac{\\frac{3-(3+h)}{3(3+h)}}{h} = \\lim_{h\\to0}\\dfrac{-1}{3(3+h)} = -\\dfrac{1}{9}\\).",
+      "difficulty": "dificil",
+      "topic": "La Derivada como Limite"
+    },
+    {
+      "question": "En cinemática, la posición de un objeto es \\(s(t) = 2t^2\\) (en \\(\\mu\\)m). ¿Cuál es la velocidad instantánea en \\(t=3\\)?",
+      "options": [
+        "\\(12\\ \\mu\\text{m/s}\\)",
+        "\\(6\\ \\mu\\text{m/s}\\)",
+        "\\(18\\ \\mu\\text{m/s}\\)",
+        "\\(4\\ \\mu\\text{m/s}\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "La velocidad instantánea es la derivada de la posición: \\(v(t)=s'(t)=4t\\). Evaluando en \\(t=3\\): \\(v(3) = 12\\ \\mu\\text{m/s}\\).",
+      "difficulty": "facil",
+      "topic": "Aplicaciones de la Derivada en Ingenieria"
+    },
+    {
+      "question": "En una aplicación biomédica, el volumen de un fluido es \\(V(t) = 0.5t^2\\) (en litros). ¿Cuál es la razón de cambio instantánea del volumen en \\(t=1\\)?",
+      "options": [
+        "\\(1\\) L/s",
+        "\\(0.5\\) L/s",
+        "\\(2\\) L/s",
+        "\\(0\\) L/s"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(V'(t) = t\\), así que \\(V'(1) = 1\\) L/s.",
+      "difficulty": "facil",
+      "topic": "Aplicaciones de la Derivada en Ingenieria"
+    },
+    {
+      "question": "Un modelo biológico de crecimiento es \\(M(t) = \\sqrt{t}\\) (en gramos). Usando \\(M'(t) = \\dfrac{1}{2\\sqrt{t}}\\), ¿cuál es la razón de cambio en \\(t=4\\)?",
+      "options": [
+        "\\(1/4\\) g/h",
+        "\\(1/2\\) g/h",
+        "\\(4\\) g/h",
+        "\\(2\\) g/h"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(M'(4) = \\dfrac{1}{2\\sqrt{4}} = \\dfrac{1}{2(2)} = \\dfrac{1}{4}\\) g/h.",
+      "difficulty": "medio",
+      "topic": "Aplicaciones de la Derivada en Ingenieria"
+    },
+    {
+      "question": "El costo industrial de producir \\(q\\) unidades es \\(C(q) = 0.5q^2+20q\\) (en miles de pesos). ¿Cuál es el costo marginal (razón de cambio) en \\(q=10\\)?",
+      "options": [
+        "\\(30\\) (miles de pesos por unidad)",
+        "\\(20\\)",
+        "\\(10\\)",
+        "\\(40\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "El costo marginal es \\(C'(q) = q+20\\). Evaluando: \\(C'(10) = 10+20 = 30\\).",
+      "difficulty": "medio",
+      "topic": "Aplicaciones de la Derivada en Ingenieria"
+    },
+    {
+      "question": "En un modelo agroindustrial, la humedad del suelo es \\(H(t) = 30-2t^2\\) (en \\%), con \\(H'(t)=-4t\\). ¿Qué significa que \\(H'(2) = -8\\)?",
+      "options": [
+        "La humedad disminuye a razón de \\(8\\%\\) por hora cuando \\(t=2\\)",
+        "La humedad es del \\(8\\%\\) en \\(t=2\\)",
+        "La humedad aumenta a razón de \\(8\\%\\) por hora",
+        "\\(H(2) = 8\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "El signo negativo indica que \\(H\\) está decreciendo, y la magnitud \\(8\\) es la rapidez de ese cambio: en el instante \\(t=2\\), la humedad cae a razón de \\(8\\) puntos porcentuales por hora.",
+      "difficulty": "dificil",
+      "topic": "Aplicaciones de la Derivada en Ingenieria"
+    },
+    {
+      "question": "Para calcular \\(\\lim_{x\\to\\infty}\\) de una función racional, el comportamiento depende principalmente de comparar:",
+      "options": [
+        "el grado del numerador con el grado del denominador",
+        "los coeficientes principales solamente",
+        "el número de términos de cada polinomio",
+        "el signo de los términos independientes"
+      ],
+      "answerIndex": 0,
+      "explanation": "Los tres 'hechos básicos' de los límites al infinito de racionales comparan grados: si el grado del numerador es menor, igual o mayor que el del denominador, el límite es \\(0\\), el cociente de coeficientes principales, o \\(\\pm\\infty\\), respectivamente.",
+      "difficulty": "facil",
+      "topic": "Limites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\frac{7x+3}{2x-1} = \\)",
+      "options": [
+        "\\(7/2\\)",
+        "\\(0\\)",
+        "\\(\\infty\\)",
+        "\\(1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Numerador y denominador tienen el mismo grado (\\(1\\)); el límite es el cociente de los coeficientes principales: \\(7/2\\).",
+      "difficulty": "facil",
+      "topic": "Limites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\frac{4x+5}{2x^2-3x+1} = \\)",
+      "options": [
+        "\\(0\\)",
+        "\\(2\\)",
+        "\\(\\infty\\)",
+        "\\(-2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "El grado del denominador (\\(2\\)) es mayor que el del numerador (\\(1\\)), así que el límite es \\(0\\).",
+      "difficulty": "medio",
+      "topic": "Limites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\frac{3x^3-x}{x^2+7} = \\)",
+      "options": [
+        "\\(+\\infty\\)",
+        "\\(3\\)",
+        "\\(0\\)",
+        "\\(-\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "El grado del numerador (\\(3\\)) es mayor que el del denominador (\\(2\\)); dividiendo, el término dominante se comporta como \\(3x \\to +\\infty\\) cuando \\(x\\to\\infty\\).",
+      "difficulty": "medio",
+      "topic": "Limites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to-\\infty} \\frac{2x^3+x}{4x^3-5x^2+1} = \\)",
+      "options": [
+        "\\(1/2\\)",
+        "\\(-1/2\\)",
+        "\\(0\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Numerador y denominador son de igual grado (\\(3\\)); el límite es el cociente de coeficientes principales \\(2/4=1/2\\), y como ambos son del mismo grado (impar), el signo se mantiene igual sin importar si \\(x\\to+\\infty\\) o \\(x\\to-\\infty\\).",
+      "difficulty": "dificil",
+      "topic": "Limites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "Al calcular límites al infinito con raíces cuadradas, se debe recordar que \\(\\sqrt{x^2} = \\)",
+      "options": [
+        "\\(|x|\\), que equivale a \\(-x\\) cuando \\(x\\to-\\infty\\)",
+        "\\(x\\), siempre",
+        "\\(x^2\\)",
+        "\\(-|x|\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Por definición \\(\\sqrt{x^2}=|x|\\). Cuando \\(x\\to-\\infty\\), \\(x\\) es negativo, así que \\(|x|=-x\\); olvidar este signo es un error frecuente ('la trampa del radical').",
+      "difficulty": "facil",
+      "topic": "Limites al Infinito: Radicales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to+\\infty} \\frac{\\sqrt{4x^2+1}}{3x+2} = \\)",
+      "options": [
+        "\\(2/3\\)",
+        "\\(-2/3\\)",
+        "\\(4/3\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Para \\(x\\to+\\infty\\), \\(\\sqrt{x^2}=x\\) (positivo). Dividiendo numerador y denominador entre \\(x\\): \\(\\dfrac{\\sqrt{4+1/x^2}}{3+2/x} \\to \\dfrac{\\sqrt{4}}{3} = \\dfrac{2}{3}\\).",
+      "difficulty": "medio",
+      "topic": "Limites al Infinito: Radicales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to-\\infty} \\frac{\\sqrt{4x^2+1}}{3x+2} = \\)",
+      "options": [
+        "\\(-2/3\\)",
+        "\\(2/3\\)",
+        "\\(0\\)",
+        "\\(-4/3\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Para \\(x\\to-\\infty\\), \\(\\sqrt{x^2}=|x|=-x\\). Dividiendo entre \\(x\\) (negativo) con cuidado del signo: \\(\\dfrac{-\\sqrt{4+1/x^2}}{3+2/x} \\to \\dfrac{-2}{3}\\).",
+      "difficulty": "medio",
+      "topic": "Limites al Infinito: Radicales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to+\\infty} \\left(\\sqrt{x^2+2x}-x\\right) = \\)",
+      "options": [
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(2\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Racionalizando: \\(\\dfrac{(x^2+2x)-x^2}{\\sqrt{x^2+2x}+x} = \\dfrac{2x}{\\sqrt{x^2+2x}+x}\\). Dividiendo entre \\(x>0\\): \\(\\dfrac{2}{\\sqrt{1+2/x}+1} \\to \\dfrac{2}{2}=1\\).",
+      "difficulty": "dificil",
+      "topic": "Limites al Infinito: Radicales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to-\\infty} \\left(\\sqrt{x^2+2x}-x\\right) = \\)",
+      "options": [
+        "\\(+\\infty\\)",
+        "\\(-\\infty\\)",
+        "\\(1\\)",
+        "\\(-1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Al racionalizar se obtiene \\(\\dfrac{2x}{\\sqrt{x^2+2x}+x}\\), pero ahora \\(x\\to-\\infty\\) y \\(\\sqrt{x^2+2x}=|x|\\sqrt{1+2/x} = -x\\sqrt{1+2/x}\\) (pues \\(x<0\\)). El denominador \\(\\sqrt{x^2+2x}+x \\approx -x-x=-2x \\to +\\infty\\) más lentamente que el crecimiento del numerador negativo grande en valor absoluto; analizando cuidadosamente (o con la expansión \\(\\sqrt{x^2+2x}\\approx -x-1\\) para \\(x\\) muy negativo), la expresión completa tiende a \\(+\\infty\\).",
+      "difficulty": "dificil",
+      "topic": "Limites al Infinito: Radicales"
+    },
+    {
+      "question": "La expresión '\\(\\infty - \\infty\\)' es una forma indeterminada porque:",
+      "options": [
+        "el resultado depende de qué tan rápido crece cada término; no se puede determinar directamente",
+        "siempre es igual a \\(0\\)",
+        "siempre es igual a \\(\\infty\\)",
+        "nunca ocurre en límites de funciones racionales o con radicales"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cuando dos cantidades crecen sin límite, su diferencia puede tender a \\(0\\), a un número finito, o a \\(\\pm\\infty\\), dependiendo de la situación concreta; por eso se necesita manipulación algebraica (combinar fracciones o racionalizar) antes de evaluar.",
+      "difficulty": "facil",
+      "topic": "Limites al Infinito: Forma Infinito Menos Infinito"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\left(\\frac{x^2+3}{x+1}-x\\right) = \\)",
+      "options": [
+        "\\(-1\\)",
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(3\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Combinando en una sola fracción: \\(\\dfrac{(x^2+3)-x(x+1)}{x+1} = \\dfrac{3-x}{x+1}\\), que al dividir entre \\(x\\) tiende a \\(-1\\).",
+      "difficulty": "medio",
+      "topic": "Limites al Infinito: Forma Infinito Menos Infinito"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\left(\\frac{2x^2+1}{x-1}-2x\\right) = \\)",
+      "options": [
+        "\\(2\\)",
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(-2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Combinando: \\(\\dfrac{(2x^2+1)-2x(x-1)}{x-1} = \\dfrac{2x+1}{x-1}\\), que tiende a \\(2\\) (cociente de coeficientes principales).",
+      "difficulty": "medio",
+      "topic": "Limites al Infinito: Forma Infinito Menos Infinito"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to-\\infty} \\left(\\frac{x^2-1}{x+2}-x\\right) = \\)",
+      "options": [
+        "\\(-2\\)",
+        "\\(2\\)",
+        "\\(0\\)",
+        "\\(-1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Combinando: \\(\\dfrac{(x^2-1)-x(x+2)}{x+2} = \\dfrac{-2x-1}{x+2}\\), cuyo límite (cociente de coeficientes principales) es \\(-2\\), sin importar si \\(x\\to+\\infty\\) o \\(x\\to-\\infty\\).",
+      "difficulty": "dificil",
+      "topic": "Limites al Infinito: Forma Infinito Menos Infinito"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\left(\\sqrt{x^2+4x}-(x+1)\\right) = \\)",
+      "options": [
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(2\\)",
+        "\\(-1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Racionalizando: \\(\\dfrac{(x^2+4x)-(x+1)^2}{\\sqrt{x^2+4x}+(x+1)} = \\dfrac{2x-1}{\\sqrt{x^2+4x}+x+1}\\). Dividiendo entre \\(x\\): \\(\\dfrac{2-1/x}{\\sqrt{1+4/x}+1+1/x} \\to \\dfrac{2}{2}=1\\).",
+      "difficulty": "dificil",
+      "topic": "Limites al Infinito: Forma Infinito Menos Infinito"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} e^{-x} = \\)",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\infty\\)",
+        "\\(-\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cuando \\(x\\to\\infty\\), \\(-x\\to-\\infty\\), y \\(e^{\\text{algo que tiende a }-\\infty}\\) tiende a \\(0\\).",
+      "difficulty": "facil",
+      "topic": "Limites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to-\\infty} e^{x} = \\)",
+      "options": [
+        "\\(0\\)",
+        "\\(\\infty\\)",
+        "\\(1\\)",
+        "\\(-\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "A diferencia de \\(x\\to\\infty\\) (donde \\(e^x\\to\\infty\\)), cuando \\(x\\to-\\infty\\) la función exponencial decae hacia \\(0\\).",
+      "difficulty": "facil",
+      "topic": "Limites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\frac{\\ln x}{x} = \\)",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\infty\\)",
+        "\\(-\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "El logaritmo crece mucho más lentamente que cualquier potencia positiva de \\(x\\) (incluida \\(x^1\\)), así que el cociente tiende a \\(0\\).",
+      "difficulty": "medio",
+      "topic": "Limites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\frac{5^x}{5^x+2^x} = \\)",
+      "options": [
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(1/2\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dividiendo numerador y denominador entre \\(5^x\\): \\(\\dfrac{1}{1+(2/5)^x} \\to \\dfrac{1}{1+0}=1\\), pues \\((2/5)^x\\to0\\).",
+      "difficulty": "medio",
+      "topic": "Limites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\left[\\ln(3x+1)-\\ln(x+2)\\right] = \\)",
+      "options": [
+        "\\(\\ln 3\\)",
+        "\\(\\ln 1\\)",
+        "\\(\\ln(3/2)\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Usando propiedades de logaritmos: \\(\\ln(3x+1)-\\ln(x+2) = \\ln\\!\\left(\\dfrac{3x+1}{x+2}\\right)\\), y como \\(\\dfrac{3x+1}{x+2}\\to 3\\), el límite es \\(\\ln 3\\).",
+      "difficulty": "dificil",
+      "topic": "Limites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "Los dos límites trigonométricos fundamentales son \\(\\lim_{x\\to0}\\frac{\\operatorname{sen} x}{x}=1\\) y \\(\\lim_{x\\to0}\\frac{1-\\cos x}{x} = \\)",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\infty\\)",
+        "\\(1/2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Este límite se obtiene a partir de los fundamentales: \\(\\dfrac{1-\\cos x}{x} = \\dfrac{1-\\cos x}{x^2}\\cdot x \\to \\dfrac{1}{2}\\cdot 0 = 0\\).",
+      "difficulty": "facil",
+      "topic": "Limites Trigonometricos Fundamentales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 0} \\frac{\\operatorname{sen}(8x)}{x} = \\)",
+      "options": [
+        "\\(8\\)",
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Usando \\(\\lim_{x\\to0}\\frac{\\operatorname{sen}(kx)}{x}=k\\) (consecuencia del límite fundamental con cambio de variable \\(u=kx\\)): con \\(k=8\\), el límite es \\(8\\).",
+      "difficulty": "facil",
+      "topic": "Limites Trigonometricos Fundamentales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 0} \\frac{\\operatorname{sen}(6x)}{\\operatorname{sen}(9x)} = \\)",
+      "options": [
+        "\\(2/3\\)",
+        "\\(3/2\\)",
+        "\\(6\\)",
+        "\\(9\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(\\dfrac{\\operatorname{sen}(6x)}{\\operatorname{sen}(9x)} = \\dfrac{\\operatorname{sen}(6x)/(6x)}{\\operatorname{sen}(9x)/(9x)} \\cdot \\dfrac{6x}{9x} \\to 1\\cdot\\dfrac{6}{9} = \\dfrac{2}{3}\\).",
+      "difficulty": "medio",
+      "topic": "Limites Trigonometricos Fundamentales"
+    },
+    {
+      "question": "Usando que \\(\\lim_{\\theta\\to0}\\frac{1-\\cos\\theta}{\\theta^2}=\\frac{1}{2}\\), calcule \\(\\displaystyle\\lim_{x\\to 0} \\frac{1-\\cos(2x)}{x^2}\\).",
+      "options": [
+        "\\(2\\)",
+        "\\(1/2\\)",
+        "\\(4\\)",
+        "\\(1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con \\(\\theta=2x\\): \\(\\dfrac{1-\\cos(2x)}{x^2} = 4\\cdot\\dfrac{1-\\cos(2x)}{(2x)^2} \\to 4\\cdot\\dfrac{1}{2}=2\\).",
+      "difficulty": "medio",
+      "topic": "Limites Trigonometricos Fundamentales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 0} \\frac{x^2}{1-\\cos(3x)} = \\)",
+      "options": [
+        "\\(2/9\\)",
+        "\\(9/2\\)",
+        "\\(2/3\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Primero, \\(\\dfrac{1-\\cos(3x)}{x^2} = 9\\cdot\\dfrac{1-\\cos(3x)}{(3x)^2} \\to 9\\cdot\\dfrac{1}{2}=\\dfrac{9}{2}\\). El límite pedido es el recíproco: \\(\\dfrac{1}{9/2} = \\dfrac{2}{9}\\).",
+      "difficulty": "dificil",
+      "topic": "Limites Trigonometricos Fundamentales"
+    },
+    {
+      "question": "Para calcular \\(\\lim_{x\\to 0} \\dfrac{\\operatorname{sen}(7x)}{x}\\), una estrategia útil es hacer el cambio de variable \\(u=7x\\), de modo que:",
+      "options": [
+        "\\(\\dfrac{\\operatorname{sen}(7x)}{x} = 7\\cdot\\dfrac{\\operatorname{sen} u}{u}\\), y cuando \\(x\\to0\\), \\(u\\to 0\\)",
+        "\\(u = x/7\\) y el límite se vuelve \\(1/7\\)",
+        "no se puede aplicar cambio de variable a límites trigonométricos",
+        "\\(u=\\operatorname{sen}(x)\\) simplifica directamente la expresión"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con \\(u=7x\\), \\(x=u/7\\), entonces \\(\\dfrac{\\operatorname{sen}(7x)}{x} = \\dfrac{\\operatorname{sen} u}{u/7} = 7\\cdot\\dfrac{\\operatorname{sen} u}{u}\\), y como \\(x\\to0 \\Leftrightarrow u\\to0\\), se puede usar el límite fundamental \\(\\frac{\\operatorname{sen} u}{u}\\to1\\).",
+      "difficulty": "facil",
+      "topic": "Limites Trigonometricos: Cambio de Variable"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 0} \\frac{\\operatorname{sen}(4x)}{\\tan(4x)} = \\)",
+      "options": [
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(4\\)",
+        "\\(-1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Como \\(\\tan(4x)=\\dfrac{\\operatorname{sen}(4x)}{\\cos(4x)}\\), la expresión se simplifica a \\(\\cos(4x)\\), que en \\(x=0\\) vale \\(\\cos(0)=1\\).",
+      "difficulty": "medio",
+      "topic": "Limites Trigonometricos: Cambio de Variable"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to 0} \\frac{\\tan(5x)}{\\operatorname{sen}(2x)} = \\)",
+      "options": [
+        "\\(5/2\\)",
+        "\\(2/5\\)",
+        "\\(5\\)",
+        "\\(2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Escribiendo \\(\\dfrac{\\tan(5x)}{\\operatorname{sen}(2x)} = \\dfrac{\\tan(5x)/(5x)}{\\operatorname{sen}(2x)/(2x)}\\cdot\\dfrac{5x}{2x} \\to 1\\cdot\\dfrac{5}{2} = \\dfrac{5}{2}\\).",
+      "difficulty": "medio",
+      "topic": "Limites Trigonometricos: Cambio de Variable"
+    },
+    {
+      "question": "Con el cambio de variable \\(u = x - \\pi/2\\), calcule \\(\\displaystyle\\lim_{x\\to \\pi/2} \\frac{\\cos x}{x-\\pi/2}\\).",
+      "options": [
+        "\\(-1\\)",
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(\\pi/2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con \\(u=x-\\pi/2\\), \\(\\cos x = \\cos(u+\\pi/2) = -\\operatorname{sen} u\\), y \\(u\\to0\\) cuando \\(x\\to\\pi/2\\). La expresión se convierte en \\(\\dfrac{-\\operatorname{sen} u}{u} \\to -1\\).",
+      "difficulty": "dificil",
+      "topic": "Limites Trigonometricos: Cambio de Variable"
+    },
+    {
+      "question": "Con el cambio de variable \\(u=x-2\\), calcule \\(\\displaystyle\\lim_{x\\to 2} \\frac{\\operatorname{sen}(x-2)}{x^2-4}\\).",
+      "options": [
+        "\\(1/4\\)",
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(4\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Con \\(u=x-2\\): \\(x^2-4=(x-2)(x+2)=u(u+4)\\), así que la expresión es \\(\\dfrac{\\operatorname{sen} u}{u(u+4)} = \\dfrac{\\operatorname{sen} u}{u}\\cdot\\dfrac{1}{u+4} \\to 1\\cdot\\dfrac{1}{4} = \\dfrac{1}{4}\\).",
+      "difficulty": "dificil",
+      "topic": "Limites Trigonometricos: Cambio de Variable"
+    },
+    {
+      "question": "Un estudiante calcula \\(\\lim_{x\\to5}(2x^2-3x+4)\\) sustituyendo directamente y obtiene \\(39\\). ¿Es correcto este resultado?",
+      "options": [
+        "Sí, es correcto: al ser un polinomio, la sustitución directa es válida y da \\(39\\)",
+        "No, el resultado correcto es \\(35\\)",
+        "No, hay que factorizar antes de sustituir",
+        "No, el límite no existe porque \\(x=5\\) no está en el dominio"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(2(5)^2-3(5)+4 = 50-15+4=39\\). Como es un polinomio (continuo en todo \\(\\mathbb{R}\\)), la sustitución directa es válida y el resultado es correcto.",
+      "difficulty": "facil",
+      "topic": "Leyes de los Limites y Sustitucion Directa"
+    },
+    {
+      "question": "Al calcular \\(\\lim_{x\\to2}\\dfrac{x^2-4}{x-2}\\), un estudiante sustituye directamente \\(x=2\\) y concluye que el límite no existe porque obtiene \\(0/0\\). ¿Cuál es el error y el valor correcto del límite?",
+      "options": [
+        "El error es no factorizar antes: \\(\\dfrac{(x-2)(x+2)}{x-2}=x+2\\), así el límite sí existe y vale \\(4\\)",
+        "El estudiante tiene razón: el límite no existe",
+        "El límite es \\(0\\)",
+        "El límite es infinito"
+      ],
+      "answerIndex": 0,
+      "explanation": "La forma \\(0/0\\) solo indica que hay que seguir trabajando (factorizar y cancelar), no que el límite no exista. Simplificando: \\(\\lim_{x\\to2}(x+2)=4\\).",
+      "difficulty": "medio",
+      "topic": "Limites: Factorizacion y Cancelacion"
+    },
+    {
+      "question": "¿Qué factor se debe cancelar para resolver \\(\\lim_{x\\to3}\\dfrac{x^2-9}{x-3}\\), y cuál es el valor del límite?",
+      "options": [
+        "Se cancela \\((x-3)\\) y el límite vale \\(6\\)",
+        "Se cancela \\((x+3)\\) y el límite vale \\(6\\)",
+        "Se cancela \\((x-3)\\) y el límite vale \\(9\\)",
+        "No hay ningún factor que se pueda cancelar"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(x^2-9=(x-3)(x+3)\\), así que el factor común con el denominador es \\((x-3)\\); al cancelarlo queda \\(x+3\\), que en \\(x=3\\) vale \\(6\\).",
+      "difficulty": "facil",
+      "topic": "Limites: Factorizacion y Cancelacion"
+    },
+    {
+      "question": "Verifique la siguiente afirmación factorizando: \\(\\lim_{x\\to1}\\dfrac{x^2+x-2}{x-1} = 3\\).",
+      "options": [
+        "Verdadero: \\(\\dfrac{(x-1)(x+2)}{x-1}=x+2 \\to 3\\)",
+        "Falso: el límite es \\(1\\)",
+        "Falso: el límite no existe",
+        "Falso: el límite es \\(2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(x^2+x-2=(x-1)(x+2)\\); cancelando el factor \\((x-1)\\) queda \\(x+2\\), que evaluado en \\(x=1\\) da \\(3\\). La afirmación es verdadera.",
+      "difficulty": "medio",
+      "topic": "Limites: Factorizacion y Cancelacion"
+    },
+    {
+      "question": "Un ingeniero necesita evaluar \\(\\dfrac{\\sqrt{x+4}-2}{x}\\) cuando \\(x\\) se acerca a \\(0\\) (por ejemplo, para aproximar una tasa de cambio). ¿A qué valor tiende esta expresión?",
+      "options": [
+        "\\(1/4\\)",
+        "\\(1/2\\)",
+        "\\(4\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Racionalizando: \\(\\dfrac{(x+4)-4}{x(\\sqrt{x+4}+2)} = \\dfrac{1}{\\sqrt{x+4}+2}\\), que en \\(x=0\\) da \\(\\dfrac{1}{2+2}=\\dfrac{1}{4}\\).",
+      "difficulty": "medio",
+      "topic": "Limites: Racionalizacion"
+    },
+    {
+      "question": "En un problema aplicado, la expresión \\(\\dfrac{\\sqrt{t^2+9}-3}{t^2}\\) describe el error de cierta aproximación cuando \\(t\\to0\\). Calcule ese límite.",
+      "options": [
+        "\\(1/6\\)",
+        "\\(1/3\\)",
+        "\\(1/9\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Racionalizando: \\(\\dfrac{(t^2+9)-9}{t^2(\\sqrt{t^2+9}+3)} = \\dfrac{1}{\\sqrt{t^2+9}+3}\\), que en \\(t=0\\) da \\(\\dfrac{1}{3+3}=\\dfrac{1}{6}\\).",
+      "difficulty": "dificil",
+      "topic": "Limites: Racionalizacion"
+    },
+    {
+      "question": "Se afirma que el valor de \\(c\\) que hace continua en \\(x=0\\) a \\(f(x) = \\begin{cases} 4c+4 & \\text{si } x < 0 \\\\ 8-2c & \\text{si } x \\ge 0 \\end{cases}\\) es \\(c = 2/3\\). ¿Es correcto?",
+      "options": [
+        "Sí: igualando \\(4c+4=8-2c\\) se obtiene \\(6c=4\\), es decir \\(c=2/3\\)",
+        "No, el valor correcto es \\(c=1\\)",
+        "No, el valor correcto es \\(c=4\\)",
+        "No, la función es continua para cualquier valor de \\(c\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Para continuidad en \\(x=0\\) los dos valores constantes deben coincidir: \\(4c+4=8-2c \\Rightarrow 6c=4 \\Rightarrow c=\\dfrac{2}{3}\\). La afirmación es correcta.",
+      "difficulty": "medio",
+      "topic": "Continuidad en un Punto"
+    },
+    {
+      "question": "Un estudiante afirma que la ecuación \\(x^3-x-1=0\\) tiene al menos una solución en el intervalo \\((1,2)\\), basándose en que \\(f(1)=-1\\) y \\(f(2)=5\\). ¿Es válido este razonamiento?",
+      "options": [
+        "Sí, porque \\(f\\) es continua (polinomio) y cambia de signo entre \\(1\\) y \\(2\\), así el TVI garantiza una raíz",
+        "No, porque el TVI solo aplica a intervalos abiertos",
+        "No, porque \\(f\\) no es continua",
+        "No, porque se necesita que \\(f(1)=f(2)\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(f(x)=x^3-x-1\\) es un polinomio (continuo en \\([1,2]\\)). Como \\(f(1)=-1<0\\) y \\(f(2)=5>0\\), el cambio de signo garantiza, por el TVI, al menos una raíz en \\((1,2)\\). El razonamiento del estudiante es correcto.",
+      "difficulty": "dificil",
+      "topic": "Teorema del Valor Intermedio (TVI)"
+    },
+    {
+      "question": "Verifique: \\(\\lim_{x\\to0}\\dfrac{\\tan x}{x}=1\\). ¿Es correcta esta afirmación?",
+      "options": [
+        "Sí: \\(\\dfrac{\\tan x}{x} = \\dfrac{\\operatorname{sen}x}{x}\\cdot\\dfrac{1}{\\cos x} \\to 1\\cdot 1 = 1\\)",
+        "No, el límite correcto es \\(0\\)",
+        "No, el límite no existe",
+        "No, el límite es infinito"
+      ],
+      "answerIndex": 0,
+      "explanation": "Descomponiendo \\(\\tan x = \\operatorname{sen}x/\\cos x\\), el límite se separa en el límite fundamental (\\(\\to1\\)) multiplicado por \\(1/\\cos(0)=1\\), dando \\(1\\). La afirmación es correcta.",
+      "difficulty": "facil",
+      "topic": "Limites Trigonometricos Fundamentales"
+    },
+    {
+      "question": "Complete: \\(\\displaystyle\\lim_{x\\to0}\\dfrac{\\operatorname{sen}(5x)}{x} = \\underline{\\phantom{XX}}\\)",
+      "options": [
+        "\\(5\\)",
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(1/5\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Usando \\(\\lim_{x\\to0}\\frac{\\operatorname{sen}(kx)}{x}=k\\) con \\(k=5\\), el resultado es \\(5\\).",
+      "difficulty": "medio",
+      "topic": "Limites Trigonometricos Fundamentales"
+    },
+    {
+      "question": "¿Cuál es el valor de \\(\\lim_{x\\to0}\\dfrac{\\operatorname{sen}(3x)}{\\operatorname{sen}(7x)}\\)?",
+      "options": [
+        "\\(3/7\\)",
+        "\\(7/3\\)",
+        "\\(21\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Escribiendo cada seno como \\(\\frac{\\operatorname{sen}(kx)}{kx}\\cdot kx\\) y usando que ambos factores \\(\\frac{\\operatorname{sen}(kx)}{kx}\\to1\\), queda el cociente de los coeficientes: \\(3/7\\).",
+      "difficulty": "medio",
+      "topic": "Limites Trigonometricos Fundamentales"
+    },
+    {
+      "question": "¿Verdadero o falso? \\(\\displaystyle\\lim_{x\\to0}\\dfrac{1-\\cos(4x)}{x^2} = 8\\).",
+      "options": [
+        "Verdadero: con \\(\\theta=4x\\) en \\(\\frac{1-\\cos\\theta}{\\theta^2}\\to\\frac{1}{2}\\), se obtiene \\(16\\cdot\\frac{1}{2}=8\\)",
+        "Falso, el valor correcto es \\(4\\)",
+        "Falso, el límite no existe",
+        "Falso, el valor correcto es \\(1/2\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(\\dfrac{1-\\cos(4x)}{x^2} = 16\\cdot\\dfrac{1-\\cos(4x)}{(4x)^2} \\to 16\\cdot\\dfrac{1}{2}=8\\). La afirmación es verdadera.",
+      "difficulty": "dificil",
+      "topic": "Limites Trigonometricos Fundamentales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to0} x\\cot(x) = \\)",
+      "options": [
+        "\\(1\\)",
+        "\\(0\\)",
+        "\\(\\infty\\)",
+        "\\(-1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(x\\cot x = \\dfrac{x\\cos x}{\\operatorname{sen}x} = \\dfrac{x}{\\operatorname{sen}x}\\cdot\\cos x \\to 1\\cdot1 = 1\\).",
+      "difficulty": "medio",
+      "topic": "Limites Trigonometricos: Cambio de Variable"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to-\\infty} e^{x^3} = \\)",
+      "options": [
+        "\\(0\\)",
+        "\\(\\infty\\)",
+        "\\(1\\)",
+        "No existe"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cuando \\(x\\to-\\infty\\), \\(x^3\\to-\\infty\\) también, y \\(e\\) elevado a algo que tiende a \\(-\\infty\\) tiende a \\(0\\).",
+      "difficulty": "medio",
+      "topic": "Limites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\frac{2^x}{2^x+3^x} = \\)",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(1/2\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dividiendo entre \\(3^x\\): \\(\\dfrac{(2/3)^x}{(2/3)^x+1} \\to \\dfrac{0}{0+1}=0\\), pues \\((2/3)^x\\to0\\) al ser la base menor que \\(1\\).",
+      "difficulty": "dificil",
+      "topic": "Limites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\left[\\ln(2x)-\\ln(x)\\right] = \\)",
+      "options": [
+        "\\(\\ln 2\\)",
+        "\\(\\ln 1 = 0\\)",
+        "\\(\\infty\\)",
+        "\\(\\ln(2x)\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Por propiedades de logaritmos, \\(\\ln(2x)-\\ln(x)=\\ln\\!\\left(\\dfrac{2x}{x}\\right) = \\ln 2\\) para todo \\(x>0\\); es una constante, así que el límite es simplemente \\(\\ln 2\\).",
+      "difficulty": "facil",
+      "topic": "Limites al Infinito: Exponenciales y Logaritmos"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\frac{3x^2-x-2}{5x^2+4x+1} = \\)",
+      "options": [
+        "\\(3/5\\)",
+        "\\(5/3\\)",
+        "\\(0\\)",
+        "\\(\\infty\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Numerador y denominador tienen igual grado (\\(2\\)); el límite es el cociente de coeficientes principales: \\(3/5\\).",
+      "difficulty": "medio",
+      "topic": "Limites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\frac{x^2+x}{3-x} = \\)",
+      "options": [
+        "\\(-\\infty\\)",
+        "\\(+\\infty\\)",
+        "\\(0\\)",
+        "\\(-1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "El grado del numerador (\\(2\\)) supera al del denominador (\\(1\\)); para \\(x\\) grande, la expresión se comporta como \\(\\dfrac{x^2}{-x}=-x\\), que tiende a \\(-\\infty\\).",
+      "difficulty": "dificil",
+      "topic": "Limites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\frac{5x+2}{x^2-1} = \\)",
+      "options": [
+        "\\(0\\)",
+        "\\(5\\)",
+        "\\(\\infty\\)",
+        "\\(-5\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "El grado del denominador (\\(2\\)) es mayor que el del numerador (\\(1\\)), así que el límite es \\(0\\).",
+      "difficulty": "facil",
+      "topic": "Limites al Infinito: Funciones Racionales"
+    },
+    {
+      "question": "\\(\\displaystyle\\lim_{x\\to\\infty} \\left(\\sqrt{x^2+1}-x\\right) = \\)",
+      "options": [
+        "\\(0\\)",
+        "\\(1\\)",
+        "\\(\\infty\\)",
+        "\\(-1\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Racionalizando: \\(\\dfrac{(x^2+1)-x^2}{\\sqrt{x^2+1}+x} = \\dfrac{1}{\\sqrt{x^2+1}+x}\\), y como el denominador crece sin límite, la fracción tiende a \\(0\\).",
+      "difficulty": "dificil",
+      "topic": "Limites al Infinito: Radicales"
+    },
+    {
+      "question": "La función \\(g(x) = \\dfrac{\\sqrt{9x^2+1}}{4x-2}\\) tiene dos asíntotas horizontales distintas (una para \\(x\\to+\\infty\\) y otra para \\(x\\to-\\infty\\)). ¿Cuáles son?",
+      "options": [
+        "\\(y=3/4\\) (cuando \\(x\\to+\\infty\\)) y \\(y=-3/4\\) (cuando \\(x\\to-\\infty\\))",
+        "\\(y=3/4\\) en ambos casos",
+        "\\(y=-3/4\\) en ambos casos",
+        "\\(y=9/4\\) y \\(y=-9/4\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "Para \\(x\\to+\\infty\\), \\(\\sqrt{x^2}=x\\), dando \\(\\lim = 3/4\\). Para \\(x\\to-\\infty\\), \\(\\sqrt{x^2}=-x\\), lo que invierte el signo y da \\(\\lim=-3/4\\): dos asíntotas horizontales distintas, una clásica 'trampa' de los límites al infinito con radicales.",
+      "difficulty": "dificil",
+      "topic": "Limites al Infinito: Radicales"
+    },
+    {
+      "question": "En la tabla de valores de \\(f(x)=x^2-x+2\\) para \\(x\\) cada vez más cercano a \\(2\\), los valores se aproximan a:",
+      "options": [
+        "\\(4\\)",
+        "\\(2\\)",
+        "\\(8\\)",
+        "\\(0\\)"
+      ],
+      "answerIndex": 0,
+      "explanation": "\\(f(2) = 2^2-2+2 = 4-2+2=4\\). La tabla de valores (por ambos lados) se aproxima a este número.",
+      "difficulty": "medio",
+      "topic": "Limites: Nocion Intuitiva y Tablas Numericas"
+    }
+  ]
+}

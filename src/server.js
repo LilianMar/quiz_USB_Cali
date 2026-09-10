@@ -50,6 +50,14 @@ function start() {
     try {
       const cerrados = services.attemptService.closeExpiredAttempts();
       if (cerrados > 0) logger.info({ cerrados }, "Intentos vencidos cerrados");
+
+      // Plazo de seguridad de la congelacion: si la docente esta atendiendo el
+      // salon y no ve el aviso, el estudiante no puede quedarse detenido hasta
+      // que acabe el examen. Se reanuda solo y el incidente queda registrado.
+      const reanudados = services.attemptService.releaseStaleFrozen(10);
+      if (reanudados > 0) {
+        logger.warn({ reanudados }, "Intentos reanudados por plazo de seguridad");
+      }
     } catch (error) {
       // Un fallo del barrido no puede tumbar el servidor a mitad de un examen.
       logger.error({ err: error }, "Fallo el barrido de intentos vencidos");

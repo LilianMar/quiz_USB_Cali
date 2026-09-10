@@ -31,3 +31,46 @@ form.addEventListener("submit", async (event) => {
 });
 
 document.getElementById("email").focus();
+
+/* ---------------- Recuperar contraseña ---------------- */
+
+const forgotDialog = document.getElementById("forgotDialog");
+const forgotForm = document.getElementById("forgotForm");
+const forgotAlert = document.getElementById("forgotAlert");
+const forgotEmail = document.getElementById("forgotEmail");
+
+document.getElementById("forgotLink").addEventListener("click", (event) => {
+  event.preventDefault();
+  hideAlert(forgotAlert);
+  // Si ya escribió el correo arriba, no se lo hacemos escribir dos veces.
+  forgotEmail.value = document.getElementById("email").value.trim();
+  forgotDialog.showModal();
+  forgotEmail.focus();
+});
+
+forgotDialog.querySelector("[data-close]").addEventListener("click", () => forgotDialog.close());
+
+forgotForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  hideAlert(forgotAlert);
+
+  const email = forgotEmail.value.trim();
+  if (!email) {
+    showAlert(forgotAlert, "Escribe tu correo.");
+    return;
+  }
+
+  const restore = busy(document.getElementById("forgotSendBtn"), "Enviando...");
+
+  try {
+    const data = await post("/api/v1/auth/forgot-password", { email });
+    // El servidor responde lo mismo exista o no la cuenta, a propósito: decir
+    // "ese correo no está registrado" permitiría averiguar quién estudia aquí.
+    showAlert(forgotAlert, data.message, "success");
+    forgotForm.reset();
+  } catch (error) {
+    showAlert(forgotAlert, error.message, "error", error.details);
+  } finally {
+    restore();
+  }
+});

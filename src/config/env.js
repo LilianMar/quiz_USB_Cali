@@ -58,7 +58,16 @@ const schema = z.object({
   SESSION_HOURS: z.coerce.number().int().min(1).max(24).default(8),
 
   // Permite desactivar la exigencia de cookie segura en desarrollo local sin HTTPS.
-  COOKIE_SECURE: booleanish.optional()
+  COOKIE_SECURE: booleanish.optional(),
+
+  // --- Correo saliente ---
+  // Todo opcional: sin SMTP la plataforma arranca igual y el restablecimiento
+  // autonomo queda desactivado (la docente sigue entregando el codigo en mano).
+  SMTP_HOST: z.string().trim().optional(),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
+  SMTP_USER: z.string().trim().optional(),
+  SMTP_PASS: z.string().optional(),
+  MAIL_FROM: z.string().trim().optional()
 });
 
 function formatIssues(error) {
@@ -102,7 +111,15 @@ function load(source = process.env) {
     uploadDir: path.resolve(ROOT_DIR, env.UPLOAD_DIR),
     // En produccion la cookie segura no es negociable; en desarrollo se puede
     // desactivar para trabajar sobre http://localhost.
-    cookieSecure: isProduction ? true : env.COOKIE_SECURE ?? false
+    cookieSecure: isProduction ? true : env.COOKIE_SECURE ?? false,
+    appUrl: env.APP_URL.replace(/\/+$/, ""),
+    smtp: {
+      host: env.SMTP_HOST || null,
+      port: env.SMTP_PORT,
+      user: env.SMTP_USER || null,
+      pass: env.SMTP_PASS || null,
+      from: env.MAIL_FROM || env.SMTP_USER || null
+    }
   });
 }
 

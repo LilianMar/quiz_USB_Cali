@@ -1,6 +1,7 @@
 import { get, post } from "../api.js";
 import { el, showAlert, hideAlert, busy, renderHud, renderWatermark, requireSession } from "../ui.js";
 import { renderMath } from "../math.js";
+import { createSplitScreenDetector } from "../split-screen.js";
 
 /**
  * Motor de evaluación del estudiante.
@@ -21,6 +22,7 @@ const questionCard = document.getElementById("questionCard");
 const resultCard = document.getElementById("resultCard");
 const lifeDialog = document.getElementById("lifeDialog");
 const gameOverDialog = document.getElementById("gameOverDialog");
+const frozenDialog = document.getElementById("frozenDialog");
 
 const state = {
   attemptId: null,
@@ -35,6 +37,8 @@ const state = {
   timerId: null,
   heartbeatId: null,
   focusLostAt: 0,
+  frozen: false,
+  detector: null,
   lives: 5,
   maxLives: 5,
   showFeedback: "after_close",
@@ -169,6 +173,47 @@ function showLifeLost(outcome) {
   if (!lifeDialog.open) lifeDialog.showModal();
 }
 
+/* ---------------- Congelación por pantalla dividida ---------------- */
+
+/**
+ * El examen queda detenido hasta que la docente lo libere.
+ *
+ * A diferencia de la pérdida de vida, aquí el estudiante NO tiene botón: el
+ * diálogo se abre sin `close` disponible y el reloj local se para. La única
+ * salida es que el servidor conteste `frozen: false` en un latido posterior.
+ */
+function enterFrozen(outcome) {
+  if (state.frozen) return;
+  state.frozen = true;
+
+  pauseQuiz();
+  if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+  if (lifeDialog.open) lifeDialog.close();
+
+  document.getElementById("frozenMessage").textContent =
+    outcome.frozenReason || "Tu examen está en pausa.";
+  if (!frozenDialog.open) frozenDialog.showModal();
+}
+
+/** El servidor dice que ya lo liberaron: se reanuda donde estaba. */
+function exitFrozen(outcome) {
+  if (!state.frozen) return;
+  state.frozen = false;
+
+  if (frozenDialog.open) frozenDialog.close();
+  if (typeof outcome.remainingSeconds === "number") {
+    state.remainingSeconds = outcome.remainingSeconds;
+  }
+
+  // La geometría actual pasa a ser la nueva referencia. Sin esto, un estudiante
+  // al que se libera mientras sigue en pantalla dividida se volvería a congelar
+  // en el acto y quedaría atrapado en un bucle.
+  state.detector?.rebaseline();
+
+  resumeQuiz();
+  startTimers();
+}
+
 async function sendHeartbeat() {
   if (state.finished || !state.attemptId) return;
 
@@ -193,6 +238,10 @@ async function sendHeartbeat() {
     }
 
     if (outcome.gameOver) return handleGameOver();
+
+    if (outcome.frozen) return enterFrozen(outcome);
+    if (state.frozen && outcome.frozen === false) exitFrozen(outcome);
+
     if (outcome.lifeLost) showLifeLost(outcome);
   } catch {
     // Si falla, los eventos vuelven a la cola para el siguiente latido.
@@ -229,6 +278,41 @@ function tick() {
 function startTimers() {
   if (!state.timerId) state.timerId = setInterval(tick, 1000);
   if (!state.heartbeatId) state.heartbeatId = setInterval(sendHeartbeat, 10_000);
+  startSplitScreenWatch();
+}
+
+/**
+ * Arranca la vigilancia de pantalla dividida.
+ *
+ * La referencia se toma aquí, con el examen ya en pantalla: si se tomara antes
+ * de renderizar, cualquier ajuste de la propia página contaría como reducción.
+ *
+ * Solo `onConfirmed` congela. `viewport_shrink` y `viewport_restored` se envían
+ * como telemetría —quedan en el monitor para que la docente vea el patrón— pero
+ * no detienen nada por sí solos.
+ */
+function startSplitScreenWatch() {
+  if (state.detector || !state.attemptId) return;
+
+  state.detector = createSplitScreenDetector({
+    onShrink(evidence) {
+      queueEvent("viewport_shrink");
+      state.pendingEvents.at(-1).evidence = evidence;
+    },
+    onRestored(evidence) {
+      queueEvent("viewport_restored", evidence.shrunkForMs);
+    },
+    onConfirmed(evidence) {
+      queueEvent("split_screen_freeze");
+      const ev = state.pendingEvents.at(-1);
+      if (ev) ev.evidence = { ...evidence, questionPosition: state.item?.position ?? null };
+      // Se envía de inmediato: esperar al latido de los 10 s le regalaría al
+      // estudiante ese margen con el examen todavía activo.
+      sendHeartbeat();
+    }
+  });
+
+  state.detector.start();
 }
 
 function stopTimers() {

@@ -215,7 +215,33 @@ const heartbeatSchema = z.object({
         type: z.string().trim().max(40),
         occurredAt: z.string().trim().max(40).optional(),
         elapsedSeconds: z.coerce.number().int().min(0).max(86400).default(0),
-        durationMs: z.coerce.number().int().min(0).max(86_400_000).optional()
+        durationMs: z.coerce.number().int().min(0).max(86_400_000).optional(),
+
+        /**
+         * Contexto de la deteccion geometrica: dimensiones antes y despues,
+         * cuanto se sostuvo, y en que pregunta estaba. Es lo que la docente
+         * mira para decidir si congelar fue correcto.
+         *
+         * `passthrough` no: se acotan los campos a proposito. El cliente no
+         * decide que se guarda de el, y sin la lista el evento seria un hueco
+         * por donde meter cualquier cosa en la base.
+         */
+        evidence: z
+          .object({
+            ratio: z.coerce.number().min(0).max(10).optional(),
+            width: z.coerce.number().int().min(0).max(20000).optional(),
+            height: z.coerce.number().int().min(0).max(20000).optional(),
+            baselineWidth: z.coerce.number().int().min(0).max(20000).nullable().optional(),
+            baselineHeight: z.coerce.number().int().min(0).max(20000).nullable().optional(),
+            screenWidth: z.coerce.number().int().min(0).max(20000).optional(),
+            screenHeight: z.coerce.number().int().min(0).max(20000).optional(),
+            visualHeight: z.coerce.number().int().min(0).max(20000).nullable().optional(),
+            sustainedMs: z.coerce.number().int().min(0).max(86_400_000).optional(),
+            shrunkForMs: z.coerce.number().int().min(0).max(86_400_000).optional(),
+            questionPosition: z.coerce.number().int().min(0).max(1000).nullable().optional(),
+            occurredAt: z.string().trim().max(40).optional()
+          })
+          .optional()
       })
     )
     .max(50)

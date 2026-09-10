@@ -32,3 +32,10 @@ reference/legacy/
 
 # Respaldos: nunca al repositorio, contienen datos personales.
 backups/
+
+# Archivos de notas que llegan de fuera (Excel de la docente).
+# Mismo criterio que arriba: son nombres + calificaciones + retroalimentacion
+# individual de estudiantes reales. Se importan y se quedan en la base, no en
+# el repositorio.
+notas/
+*.xlsx

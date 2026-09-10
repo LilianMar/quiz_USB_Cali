@@ -28,6 +28,8 @@ const { createAuditRepo } = require("./repositories/audit.repo");
 const { createAuthService } = require("./services/auth.service");
 const { createAccountService } = require("./services/account.service");
 const { createRosterService } = require("./services/roster.service");
+const { createMailerService } = require("./services/mailer.service");
+const { createPendingGradesService } = require("./services/pendingGrades.service");
 const { createAttemptService } = require("./services/assessment/attempt.service");
 const { createGradingService } = require("./services/grading/grading.service");
 const { createDiagnosticService } = require("./services/diagnostic/diagnostic.service");
@@ -197,15 +199,18 @@ function buildApp({ config, db, logger }) {
   const guards = createAccessGuards({ courseRepo, enrollmentRepo });
 
   const authService = createAuthService({ userRepo, auditRepo, logger });
+  const pendingGradesService = createPendingGradesService({ db, auditRepo, logger });
   const accountService = createAccountService({
     userRepo,
     courseRepo,
     enrollmentRepo,
     tokenRepo,
     auditRepo,
+    pendingGradesService,
     db
   });
   const rosterService = createRosterService({ userRepo, enrollmentRepo, auditRepo, db });
+  const mailerService = createMailerService({ config, logger });
 
   // Los procedimientos se guardan FUERA del webroot: express.static no los ve.
   const storage = createStorage({
@@ -336,7 +341,10 @@ function buildApp({ config, db, logger }) {
 
   // API v1: núcleo de la Fase 1
   const v1 = express.Router();
-  v1.use("/auth", createAuthRoutes({ authService, accountService, userRepo, auditRepo }));
+  v1.use(
+    "/auth",
+    createAuthRoutes({ authService, accountService, userRepo, auditRepo, mailerService, logger })
+  );
   v1.use(createCourseRoutes({ courseRepo, userRepo, enrollmentRepo, auditRepo, guards }));
   v1.use(
     createStudentRoutes({

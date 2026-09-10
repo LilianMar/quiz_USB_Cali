@@ -64,6 +64,12 @@ function createAssessmentRepo(db) {
     setStatus: db.prepare(
       "UPDATE assessments SET status = ?, updated_at = datetime('now') WHERE id = ?"
     ),
+    publishResults: db.prepare(
+      "UPDATE assessments SET results_published_at = datetime('now'), updated_at = datetime('now') WHERE id = ?"
+    ),
+    unpublishResults: db.prepare(
+      "UPDATE assessments SET results_published_at = NULL, updated_at = datetime('now') WHERE id = ?"
+    ),
     setSebKey: db.prepare(
       "UPDATE assessments SET seb_config_key = ?, updated_at = datetime('now') WHERE id = ?"
     ),
@@ -221,6 +227,16 @@ function createAssessmentRepo(db) {
 
     setStatus(id, status) {
       stmts.setStatus.run(status, id);
+      return shape(stmts.byId.get(id));
+    },
+
+    publishResults(id) {
+      stmts.publishResults.run(id);
+      return shape(stmts.byId.get(id));
+    },
+
+    unpublishResults(id) {
+      stmts.unpublishResults.run(id);
       return shape(stmts.byId.get(id));
     },
 

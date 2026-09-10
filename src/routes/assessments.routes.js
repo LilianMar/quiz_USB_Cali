@@ -11,6 +11,7 @@ const {
 const { notFound, badRequest, conflict } = require("../lib/httpError");
 const seb = require("../services/assessment/seb");
 const watermark = require("../services/assessment/watermark");
+const { toCsv } = require("../lib/csvSafe");
 
 /**
  * Evaluaciones: creacion, contenido, publicacion y monitoreo en vivo.
@@ -493,6 +494,49 @@ function createAssessmentRoutes({
     }
   );
 
+  /* Publicar / ocultar resultados independientemente del estado de la evaluacion. */
+  router.post(
+    "/assessments/:assessmentId/publish-results",
+    requireStaff(),
+    ownedAssessment,
+    (req, res, next) => {
+      try {
+        if (req.assessment.status !== "closed") {
+          throw badRequest("Solo se pueden publicar resultados de evaluaciones cerradas.");
+        }
+        const updated = assessmentRepo.publishResults(req.assessment.id);
+        auditRepo.recordFromRequest(req, {
+          action: "assessment.results_published",
+          entityType: "assessment",
+          entityId: updated.id,
+          newValue: { results_published_at: updated.results_published_at }
+        });
+        res.json(shape(updated));
+      } catch (error) {
+        next(error);
+      }
+    }
+  );
+
+  router.post(
+    "/assessments/:assessmentId/unpublish-results",
+    requireStaff(),
+    ownedAssessment,
+    (req, res, next) => {
+      try {
+        const updated = assessmentRepo.unpublishResults(req.assessment.id);
+        auditRepo.recordFromRequest(req, {
+          action: "assessment.results_unpublished",
+          entityType: "assessment",
+          entityId: updated.id
+        });
+        res.json(shape(updated));
+      } catch (error) {
+        next(error);
+      }
+    }
+  );
+
   /* ---------------- Monitoreo ---------------- */
 
   router.get(
@@ -529,6 +573,52 @@ function createAssessmentRoutes({
     }
   );
 
+  /* Exportar resultados como CSV. */
+  router.get(
+    "/assessments/:assessmentId/export-csv",
+    requireStaff(),
+    ownedAssessment,
+    (req, res, next) => {
+      try {
+        const a = req.assessment;
+        const attempts = attemptRepo.listForAssessment(a.id);
+
+        const header = [
+          "Nombre", "Correo", "Estado", "Iniciado", "Entregado",
+          "Respuestas correctas", "Total preguntas", "Nota", "Escala",
+          "Infracciones", "Marcado"
+        ];
+
+        const rows = attempts.map((t) => {
+          const answered = attemptRepo.answeredPositions(t.id).length;
+          const total    = attemptRepo.countItems(t.id);
+          return [
+            t.full_name,
+            t.email,
+            t.status,
+            t.started_at  ? t.started_at.replace("T", " ").slice(0, 16)  : "",
+            t.submitted_at ? t.submitted_at.replace("T", " ").slice(0, 16) : "",
+            t.raw_score ?? "",
+            total,
+            t.answer_grade ?? "",
+            t.max_score ?? "",
+            t.violations ?? 0,
+            t.flagged ? "Sí" : "No"
+          ];
+        });
+
+        const slug = a.title.replace(/[^a-z0-9]/gi, "_").toLowerCase().slice(0, 40);
+        const filename = `resultados_${slug}_${a.id}.csv`;
+
+        res.setHeader("Content-Type", "text/csv; charset=utf-8");
+        res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+        res.send(toCsv(header, rows));
+      } catch (error) {
+        next(error);
+      }
+    }
+  );
+
   /**
    * Reinicia la evaluacion de UN estudiante.
    *
@@ -548,6 +638,64 @@ function createAssessmentRoutes({
    * El intento anterior NO se borra: queda en la base con sus respuestas y su
    * telemetria. Borrarlo destruiria la evidencia de lo que si alcanzo a hacer.
    */
+  /**
+   * Libera un intento congelado por pantalla dividida.
+   *
+   * Solo reanuda: no descuenta vidas ni anula nada. La penalizacion, si la
+   * docente decide que la hubo, es una accion aparte —y esa separacion es lo que
+   * permite liberar rapido a quien fue un falso positivo sin dejarlo marcado.
+   */
+  router.post("/attempts/:attemptId/liberar", requireStaff(), (req, res, next) => {
+    try {
+      const attempt = attemptRepo.findById(Number(req.params.attemptId));
+      if (!attempt) throw notFound("Intento no encontrado.");
+
+      const assessment = assessmentRepo.findWithCourse(attempt.assessment_id);
+      if (!assessment || assessment.teacher_id !== req.session.userId) {
+        throw notFound("Intento no encontrado.");
+      }
+
+      const updated = attemptService.unfreezeAttempt(attempt.id, {
+        actorId: req.session.userId,
+        actorRole: req.session.role
+      });
+
+      res.json({
+        ok: true,
+        attemptId: updated.id,
+        frozenSeconds: updated.frozen_seconds,
+        deadlineAt: updated.deadline_at,
+        message: `Intento reactivado. Se le devolvieron ${updated.frozen_seconds} segundos.`
+      });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  /** Intentos congelados ahora mismo, para el panel de monitoreo. */
+  router.get(
+    "/assessments/:assessmentId/congelados",
+    requireStaff(),
+    ownedAssessment,
+    (req, res, next) => {
+      try {
+        const rows = attemptRepo.listFrozenForAssessment(req.assessment.id).map((r) => ({
+          attemptId: r.id,
+          studentId: r.student_id,
+          studentName: r.full_name,
+          email: r.email,
+          frozenAt: r.frozen_at,
+          reason: r.frozen_reason,
+          freezeCount: r.freeze_count,
+          evidence: r.frozen_evidence ? JSON.parse(r.frozen_evidence) : null
+        }));
+        res.json({ frozen: rows });
+      } catch (error) {
+        next(error);
+      }
+    }
+  );
+
   router.post("/attempts/:attemptId/reiniciar", requireStaff(), (req, res, next) => {
     try {
       const attempt = attemptRepo.findById(Number(req.params.attemptId));

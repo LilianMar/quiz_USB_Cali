@@ -77,13 +77,68 @@ function createAttemptRepo(db) {
     /** Intentos vencidos que siguen abiertos: los cierra el barrido periodico. */
     expired: db.prepare(`
       SELECT id FROM attempts
-      WHERE status = 'in_progress' AND deadline_at <= datetime('now')
+      WHERE status = 'in_progress'
+        AND deadline_at <= datetime('now')
+        AND frozen_at IS NULL
     `),
 
     /** Intentos en curso para una evaluacion: se usan al cerrarla manualmente. */
     inProgressForAssessment: db.prepare(`
       SELECT id FROM attempts
       WHERE assessment_id = ? AND status = 'in_progress'
+    `),
+
+    /* ---- Congelacion por pantalla dividida ---- */
+
+    freeze: db.prepare(`
+      UPDATE attempts
+      SET frozen_at = datetime('now'),
+          frozen_reason = @reason,
+          frozen_evidence = @evidence,
+          freeze_count = freeze_count + 1
+      WHERE id = @id AND frozen_at IS NULL AND status = 'in_progress'
+    `),
+
+    /**
+     * Liberar: se le devuelve al estudiante el tiempo que estuvo detenido
+     * corriendo `deadline_at` hacia adelante los mismos segundos.
+     */
+    unfreeze: db.prepare(`
+      UPDATE attempts
+      SET deadline_at = CASE
+            WHEN deadline_at IS NULL THEN NULL
+            ELSE datetime(deadline_at, '+' || CAST(
+              (julianday('now') - julianday(frozen_at)) * 86400 AS INTEGER) || ' seconds')
+          END,
+          frozen_seconds = frozen_seconds + CAST(
+            (julianday('now') - julianday(frozen_at)) * 86400 AS INTEGER),
+          frozen_at = NULL,
+          frozen_reason = NULL,
+          frozen_evidence = NULL
+      WHERE id = ? AND frozen_at IS NOT NULL
+    `),
+
+    frozenForAssessment: db.prepare(`
+      SELECT a.id, a.student_id, a.frozen_at, a.frozen_reason, a.frozen_evidence,
+             a.freeze_count, u.full_name, u.email
+      FROM attempts a JOIN users u ON u.id = a.student_id
+      WHERE a.assessment_id = ? AND a.frozen_at IS NOT NULL
+      ORDER BY a.frozen_at
+    `),
+
+    /**
+     * Intentos congelados hace mas de N minutos sin que nadie los libere.
+     *
+     * Existe porque la docente puede no estar mirando el monitor: un estudiante
+     * congelado hasta que termine el examen es una nota perdida por un problema
+     * de logistica, no por su conducta. El barrido los reanuda y deja el
+     * incidente registrado.
+     */
+    frozenLongerThan: db.prepare(`
+      SELECT id FROM attempts
+      WHERE frozen_at IS NOT NULL
+        AND status = 'in_progress'
+        AND (julianday('now') - julianday(frozen_at)) * 1440 >= ?
     `),
 
     finalize: db.prepare(`
@@ -296,6 +351,16 @@ function createAttemptRepo(db) {
     listExpired: () => stmts.expired.all().map((r) => r.id),
     listInProgressForAssessment: (assessmentId) =>
       stmts.inProgressForAssessment.all(assessmentId).map((r) => r.id),
+
+    freeze: (id, reason, evidence) =>
+      stmts.freeze.run({
+        id,
+        reason: String(reason || "").slice(0, 280),
+        evidence: evidence ? JSON.stringify(evidence).slice(0, 2000) : null
+      }).changes > 0,
+    unfreeze: (id) => stmts.unfreeze.run(id).changes > 0,
+    listFrozenForAssessment: (assessmentId) => stmts.frozenForAssessment.all(assessmentId),
+    listFrozenLongerThan: (minutes) => stmts.frozenLongerThan.all(minutes).map((r) => r.id),
 
     finalize({ id, status, rawScore, maxScore, answerGrade }) {
       stmts.finalize.run({

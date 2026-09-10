@@ -62,6 +62,14 @@ const resetPasswordSchema = z.object({
   newPassword: password
 });
 
+/**
+ * Solicitud autonoma de restablecimiento. Solo el correo: cualquier otro dato
+ * que se pidiera aqui seria un dato mas que filtrar sin ganar nada.
+ */
+const forgotPasswordSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(160)
+});
+
 const joinSchema = z.object({ enrollCode });
 
 /* ---------------- Periodos ---------------- */
@@ -148,6 +156,7 @@ module.exports = {
   registerSchema,
   changePasswordSchema,
   resetPasswordSchema,
+  forgotPasswordSchema,
   joinSchema,
   termSchema,
   courseSchema,

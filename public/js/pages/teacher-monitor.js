@@ -7,6 +7,7 @@ import {
   showAlert,
   hideAlert,
   busy,
+  formatDate,
   messageRow,
   renderTopbar,
   requireSession
@@ -93,8 +94,81 @@ function attemptRow(attempt) {
   ]);
 }
 
+/**
+ * Exámenes congelados por pantalla dividida.
+ *
+ * Se pinta arriba y con su propio bloque porque es lo único de esta pantalla
+ * con una persona esperando al otro lado. Liberar es UN clic: si hace falta
+ * confirmar y escribir un motivo, la fila de estudiantes esperando crece.
+ */
+async function loadFrozen() {
+  const card = document.getElementById("frozenCard");
+  let frozen = [];
+  try {
+    ({ frozen } = await get(`/api/v1/assessments/${assessmentId}/congelados`));
+  } catch {
+    card.hidden = true;
+    return;
+  }
+
+  if (!frozen.length) {
+    card.hidden = true;
+    return;
+  }
+
+  document.getElementById("frozenCount").textContent = `(${frozen.length})`;
+
+  document.getElementById("frozenList").replaceChildren(
+    ...frozen.map((f) => {
+      const desde = f.frozenAt ? formatDate(f.frozenAt) : "—";
+      const ev = f.evidence || {};
+      const geo = ev.width && ev.height
+        ? `${ev.width}×${ev.height} (era ${ev.baselineWidth}×${ev.baselineHeight})`
+        : "sin datos de geometría";
+
+      const btn = el("button", {
+        class: "btn primary",
+        type: "button",
+        text: "Reactivar"
+      });
+      btn.addEventListener("click", async () => {
+        const restore = busy(btn, "Reactivando...");
+        try {
+          const r = await post(`/api/v1/attempts/${f.attemptId}/liberar`, {});
+          showAlert(alertBox, r.message, "success");
+          await load();
+        } catch (error) {
+          showAlert(alertBox, error.message);
+          restore();
+        }
+      });
+
+      return el("div", {
+        style:
+          "display:flex;justify-content:space-between;align-items:center;gap:1rem;" +
+          "padding:.7rem 0;border-bottom:1px solid var(--border,#ddd)"
+      }, [
+        el("div", {}, [
+          el("strong", { text: f.studentName }),
+          el("p", {
+            class: "muted",
+            style: "margin:.2rem 0 0;font-size:.85rem",
+            text: `Desde ${desde} · ${geo}` +
+              (f.freezeCount > 1 ? ` · ${f.freezeCount}.ª vez` : "") +
+              (ev.questionPosition !== null && ev.questionPosition !== undefined
+                ? ` · pregunta ${ev.questionPosition + 1}` : "")
+          })
+        ]),
+        btn
+      ]);
+    })
+  );
+  card.hidden = false;
+}
+
 async function load() {
   hideAlert(alertBox);
+  loadFrozen();
 
   try {
     const { assessment, attempts } = await get(`/api/v1/assessments/${assessmentId}/attempts`);

@@ -18,7 +18,40 @@ const { ROLES } = require("../config/constants");
  * lo que permite operar sin servidor SMTP (ver PLAN.md §15, H-011). La
  * verificacion de correo queda como refuerzo opcional, no como requisito.
  */
-function createAccountService({ userRepo, courseRepo, enrollmentRepo, tokenRepo, auditRepo, db }) {
+function createAccountService({
+  userRepo,
+  courseRepo,
+  enrollmentRepo,
+  tokenRepo,
+  auditRepo,
+  pendingGradesService,
+  db
+}) {
+  /**
+   * Aplica las notas que esperaban a esta persona, sin poder romper nada.
+   *
+   * Resolver pendientes es un extra sobre matricularse: si falla, el estudiante
+   * TIENE que quedar matriculado igual. Por eso el error se registra y se sigue
+   * —la nota queda pendiente y la docente la ve en su lista— en vez de propagarse
+   * y abortar un registro que ya estaba bien.
+   */
+  function safeResolvePending({ studentId, courseId, fullName }) {
+    if (!pendingGradesService) return [];
+    try {
+      return pendingGradesService.resolveForStudent({ studentId, courseId, fullName });
+    } catch (error) {
+      auditRepo.record({
+        actorId: studentId,
+        actorRole: ROLES.STUDENT,
+        action: "grade.pending_resolve_failed",
+        entityType: "user",
+        entityId: studentId,
+        newValue: { courseId, error: error.message }
+      });
+      return [];
+    }
+  }
+
   /**
    * Registro de estudiante con codigo de matricula.
    * Crear la cuenta y matricularla ocurren en la misma transaccion: una cuenta
@@ -91,7 +124,16 @@ function createAccountService({ userRepo, courseRepo, enrollmentRepo, tokenRepo,
       ipHash
     });
 
-    return { user, group };
+    // Si alguien importo notas de esta persona antes de que tuviera cuenta, se
+    // aplican ahora. Va fuera de la transaccion de creacion a proposito: un
+    // fallo aqui no puede impedir que el registro se complete.
+    const pending = safeResolvePending({
+      studentId: user.id,
+      courseId: group.course_id,
+      fullName: user.full_name
+    });
+
+    return { user, group, pendingGrades: pending };
   }
 
   /** Matricula a un estudiante ya registrado en otro grupo, con codigo. */
@@ -124,7 +166,14 @@ function createAccountService({ userRepo, courseRepo, enrollmentRepo, tokenRepo,
       ipHash
     });
 
-    return { enrollment, group };
+    const student = userRepo.findById(studentId);
+    const pending = safeResolvePending({
+      studentId,
+      courseId: group.course_id,
+      fullName: student ? student.full_name : ""
+    });
+
+    return { enrollment, group, pendingGrades: pending };
   }
 
   /** Cambio de contrasena por el propio usuario. Exige la actual. */

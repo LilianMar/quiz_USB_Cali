@@ -8,11 +8,19 @@ const {
   loginSchema,
   registerSchema,
   changePasswordSchema,
-  resetPasswordSchema
+  resetPasswordSchema,
+  forgotPasswordSchema
 } = require("../schemas/core.schema");
 const { ROLES } = require("../config/constants");
 
-function createAuthRoutes({ authService, accountService, userRepo, auditRepo }) {
+function createAuthRoutes({
+  authService,
+  accountService,
+  userRepo,
+  auditRepo,
+  mailerService,
+  logger
+}) {
   const router = express.Router();
 
   /**
@@ -141,6 +149,61 @@ function createAuthRoutes({ authService, accountService, userRepo, auditRepo }) 
         await destroySession(req);
 
         res.json({ ok: true, message: "Contrasena actualizada. Inicia sesion de nuevo." });
+      } catch (error) {
+        next(error);
+      }
+    }
+  );
+
+  /**
+   * Solicitud autonoma de restablecimiento: el estudiante pide su propio enlace.
+   *
+   * LA RESPUESTA ES SIEMPRE LA MISMA, exista o no la cuenta.
+   *
+   * Si contestara "ese correo no esta registrado", cualquiera podria averiguar
+   * quien estudia aqui probando direcciones —y con el formato institucional
+   * `inicial+apellido@correo.usbcali.edu.co` eso es enumerar un listado completo
+   * en una tarde. Por el mismo motivo no se distingue un fallo de envio: todo
+   * termina en el mismo mensaje.
+   *
+   * La entrega en mano por parte de la docente SIGUE existiendo
+   * (`POST /students/:id/reset-password`) y es la via correcta cuando el correo
+   * registrado es justo el que esta mal escrito.
+   */
+  const MISMA_RESPUESTA = {
+    ok: true,
+    message:
+      "Si el correo esta registrado, recibiras un enlace para restablecer tu contrasena. Revisa tambien la carpeta de correo no deseado."
+  };
+
+  router.post(
+    "/forgot-password",
+    accountLimiter(),
+    validate({ body: forgotPasswordSchema }),
+    async (req, res, next) => {
+      try {
+        const email = String(req.body.email).trim().toLowerCase();
+        const user = userRepo.findByEmail(email);
+
+        // Solo estudiantes: el personal docente se restablece por otra via.
+        if (user && user.role === ROLES.STUDENT) {
+          const { token } = accountService.issuePasswordReset({
+            studentId: user.id,
+            actorId: user.id,          // se lo pide a si mismo
+            actorRole: ROLES.STUDENT,
+            ipHash: req.ipHash
+          });
+
+          // No se espera al envio para responder ni se propaga su error:
+          // el tiempo de respuesta tambien filtraria si la cuenta existe.
+          mailerService
+            .sendPasswordReset({ to: user.email, fullName: user.full_name, token })
+            .catch((error) =>
+              logger.error({ err: error.message }, "Fallo el correo de restablecimiento")
+            );
+        }
+
+        res.json(MISMA_RESPUESTA);
       } catch (error) {
         next(error);
       }
